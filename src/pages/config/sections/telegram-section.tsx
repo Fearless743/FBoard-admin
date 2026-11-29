@@ -81,7 +81,7 @@ function TelegramSectionBody({ data }: { data: Record<string, unknown> }) {
       </div>
       <div className="rounded-lg border bg-muted/30 p-4">
         <p className="text-sm font-medium">{t("settings.telegram.webhook.title")}</p>
-        <p className="mt-1 text-xs text-muted-foreground">
+        <p className="mt-1 text-sm text-muted-foreground">
           {isCustom
             ? t("settings.telegram.webhook.target_custom", { url: webhookBase })
             : t("settings.telegram.webhook.target_default")}
@@ -91,9 +91,9 @@ function TelegramSectionBody({ data }: { data: Record<string, unknown> }) {
           {setting ? t("settings.telegram.webhook.setting") : t("settings.telegram.webhook.button")}
         </Button>
         {debug && (
-          <div className="mt-3 rounded border bg-background p-3 text-xs">
+          <div className="mt-3 rounded border bg-background p-3 text-sm">
             <p className="mb-1 font-medium">{t("settings.telegram.webhook.debug.title")}</p>
-            <div className="space-y-0.5 font-mono text-muted-foreground">
+            <div className="space-y-1 font-mono text-muted-foreground">
               <p>
                 <span className="text-foreground">{t("settings.telegram.webhook.debug.url")}:</span>{" "}
                 {debug.webhook_url}

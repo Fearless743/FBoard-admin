@@ -5,6 +5,17 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+/**
+ * Radix 浮层把「点击提示条」当作点击浮层外部，导致关 toast 时把弹窗一起关掉。
+ * 用这个判断拦下来自 sonner 的 outside 事件（关闭按钮 / 操作按钮）。
+ */
+export function isSonnerInteraction(event: Event): boolean {
+  const detail = (event as CustomEvent)?.detail;
+  const original = detail?.originalEvent as Event | undefined;
+  const target = (original?.target ?? event.target) as HTMLElement | null;
+  return !!target?.closest?.("[data-sonner-toast], [data-sonner-toaster]");
+}
+
 /** 字节转可读流量 */
 export function formatBytes(bytes: number, decimals = 2): string {
   if (!bytes || bytes <= 0) return "0 B";

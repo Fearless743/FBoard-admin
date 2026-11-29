@@ -33,7 +33,7 @@ export function StatCard({
   return (
     <div
       className={cn(
-        "rounded-lg border bg-card p-5 shadow-sm transition-colors",
+        "rounded-lg border bg-card p-5 transition-colors",
         highlight && "border-primary/50",
         onClick && "cursor-pointer hover:bg-muted/50",
         className,
@@ -47,7 +47,7 @@ export function StatCard({
         {icon && (
           <div
             className={cn(
-              "rounded-md p-1.5",
+              "rounded-md p-2",
               iconClassName ?? "bg-primary/10 text-primary",
             )}
           >
@@ -65,16 +65,16 @@ export function StatCard({
       {delta !== undefined && (
         <div
           className={cn(
-            "mt-2 flex items-center gap-1 text-xs",
+            "mt-2 flex items-center gap-1 text-sm",
             up ? "text-emerald-600 dark:text-emerald-400" : "text-destructive"
           )}
         >
-          {up ? <TrendingUp className="h-3.5 w-3.5" /> : <TrendingDown className="h-3.5 w-3.5" />}
+          {up ? <TrendingUp className="h-4 w-4" /> : <TrendingDown className="h-4 w-4" />}
           <span>{Math.abs(delta).toFixed(1)}%</span>
           {deltaLabel && <span className="text-muted-foreground">{deltaLabel}</span>}
         </div>
       )}
-      {footer && <div className="mt-2 text-xs text-muted-foreground">{footer}</div>}
+      {footer && <div className="mt-2 text-sm text-muted-foreground">{footer}</div>}
     </div>
   );
 }

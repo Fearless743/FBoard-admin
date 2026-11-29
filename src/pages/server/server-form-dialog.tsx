@@ -98,21 +98,21 @@ function FormField({
   children: ReactNode;
 }) {
   return (
-    <div className={cn("space-y-1.5", className)}>
+    <div className={cn("space-y-2", className)}>
       <Label className="text-sm">
         {label}
-        {required ? <span className="ml-0.5 text-destructive">*</span> : null}
+        {required ? <span className="ml-1 text-destructive">*</span> : null}
         {!required && optionalText ? (
-          <span className="ml-1 text-xs font-normal text-muted-foreground">
+          <span className="ml-1 text-sm font-normal text-muted-foreground">
             {optionalText}
           </span>
         ) : null}
       </Label>
       {children}
       {error ? (
-        <p className="text-xs text-destructive">{error}</p>
+        <p className="text-sm text-destructive">{error}</p>
       ) : hint ? (
-        <p className="text-xs text-muted-foreground">{hint}</p>
+        <p className="text-sm text-muted-foreground">{hint}</p>
       ) : null}
     </div>
   );
@@ -468,7 +468,7 @@ export function ServerFormDialog({
               </DialogTitle>
               <DialogDescription>
                 {t("server.manage.description")}
-                <span className="mt-1 block text-xs text-muted-foreground">
+                <span className="mt-1 block text-sm text-muted-foreground">
                   {t("server.form.required_fields_hint")}
                 </span>
               </DialogDescription>
@@ -498,11 +498,11 @@ export function ServerFormDialog({
                 )}
               />
               {errors.type ? (
-                <p className="text-xs text-destructive">
+                <p className="text-sm text-destructive">
                   {t("server.form.type.select_error")}
                 </p>
               ) : (
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-sm text-muted-foreground">
                   <span className="text-destructive">*</span>{" "}
                   {t("server.form.required_mark")}
                 </p>
@@ -596,7 +596,7 @@ export function ServerFormDialog({
                     : undefined
                 }
               >
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-2">
                   <div className="flex-1">
                     <Input
                       type="text"
@@ -821,11 +821,11 @@ export function ServerFormDialog({
                 optionalText={t("server.form.tags.optional")}
                 hint={t("server.form.tags.hint")}
               >
-                <div className="flex flex-wrap items-center gap-1.5 rounded-md border border-input bg-transparent px-3 py-1.5 text-sm focus-within:ring-1 focus-within:ring-ring">
+                <div className="flex flex-wrap items-center gap-2 rounded-md border border-input bg-transparent px-3 py-2 text-sm focus-within:ring-1 focus-within:ring-ring">
                   {tags.map((tag, i) => (
                     <span
                       key={i}
-                      className="inline-flex items-center gap-1 rounded-md bg-secondary px-2 py-0.5 text-xs font-medium"
+                      className="inline-flex items-center gap-1 rounded-md bg-secondary px-2 py-1 text-sm font-medium"
                     >
                       {tag}
                       <button
@@ -868,7 +868,7 @@ export function ServerFormDialog({
                   render={({ field }) => (
                     <div className="flex flex-wrap gap-2 rounded-md border p-2">
                       {groups.length === 0 && (
-                        <span className="text-xs text-muted-foreground">
+                        <span className="text-sm text-muted-foreground">
                           {t("server.form.groups.empty")}
                         </span>
                       )}
@@ -886,7 +886,7 @@ export function ServerFormDialog({
                               )
                             }
                             className={
-                              "rounded-md border px-2.5 py-1 text-xs transition-colors " +
+                              "rounded-md border px-3 py-1 text-sm transition-colors " +
                               (active
                                 ? "border-primary bg-primary text-primary-foreground"
                                 : "hover:bg-accent")
@@ -913,7 +913,7 @@ export function ServerFormDialog({
                   render={({ field }) => (
                     <div className="flex flex-wrap gap-2 rounded-md border p-2">
                       {routes.length === 0 && (
-                        <span className="text-xs text-muted-foreground">
+                        <span className="text-sm text-muted-foreground">
                           {t("server.form.routes.empty")}
                         </span>
                       )}
@@ -931,7 +931,7 @@ export function ServerFormDialog({
                               )
                             }
                             className={
-                              "rounded-md border px-2.5 py-1 text-xs transition-colors " +
+                              "rounded-md border px-3 py-1 text-sm transition-colors " +
                               (active
                                 ? "border-primary bg-primary text-primary-foreground"
                                 : "hover:bg-accent")
@@ -954,7 +954,7 @@ export function ServerFormDialog({
                   <h4 className="text-sm font-medium">
                     {t("server.form.protocolSection")}
                   </h4>
-                  <span className="text-[11px] text-muted-foreground">
+                  <span className="text-sm text-muted-foreground">
                     <span className="text-destructive">*</span>{" "}
                     {t("server.form.required_mark")}
                   </span>
@@ -971,7 +971,7 @@ export function ServerFormDialog({
                     validationRules={currentDef?.validation_rules || {}}
                   />
                 ) : (
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-sm text-muted-foreground">
                     {t("server.form.type.configHint")}
                   </p>
                 )}
@@ -1104,7 +1104,7 @@ function ProtocolConfigFields({
           return (
             <div key={key} className="space-y-2 rounded-md border p-3">
               <Label className="text-sm font-medium">{fieldName}</Label>
-              {desc && <p className="text-xs text-muted-foreground">{desc}</p>}
+              {desc && <p className="text-sm text-muted-foreground">{desc}</p>}
               <ProtocolConfigFields
                 fields={field.fields}
                 prefix={fieldPath}
@@ -1128,7 +1128,7 @@ function ProtocolConfigFields({
               <div>
                 <Label className="text-sm font-normal">{fieldName}</Label>
                 {desc && (
-                  <p className="text-xs text-muted-foreground">{desc}</p>
+                  <p className="text-sm text-muted-foreground">{desc}</p>
                 )}
               </div>
               <Controller
@@ -1193,15 +1193,15 @@ function ProtocolConfigFields({
 
           if (isMulti) {
             return (
-              <div key={key} className="space-y-1.5">
+              <div key={key} className="space-y-2">
                 <Label>
                   {fieldName}
                   {requiredFor(fieldPath) ? (
-                    <span className="ml-0.5 text-destructive">*</span>
+                    <span className="ml-1 text-destructive">*</span>
                   ) : null}
                 </Label>
                 {desc && (
-                  <p className="text-xs text-muted-foreground">{desc}</p>
+                  <p className="text-sm text-muted-foreground">{desc}</p>
                 )}
                 <Controller
                   control={control}
@@ -1229,7 +1229,7 @@ function ProtocolConfigFields({
                   }}
                 />
                 {errorFor(fieldPath) ? (
-                  <p className="text-xs text-destructive">{errorFor(fieldPath)}</p>
+                  <p className="text-sm text-destructive">{errorFor(fieldPath)}</p>
                 ) : null}
               </div>
             );
@@ -1240,12 +1240,12 @@ function ProtocolConfigFields({
             key === "network" && !prefix && hasNetworkSettingsField;
 
           return (
-            <div key={key} className="space-y-1.5">
+            <div key={key} className="space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <Label>
                   {fieldName}
                   {requiredFor(fieldPath) ? (
-                    <span className="ml-0.5 text-destructive">*</span>
+                    <span className="ml-1 text-destructive">*</span>
                   ) : null}
                 </Label>
                 {showNetworkSettingsBtn && (
@@ -1253,14 +1253,14 @@ function ProtocolConfigFields({
                     type="button"
                     variant="link"
                     size="sm"
-                    className="h-auto p-0 text-xs"
+                    className="h-auto p-0 text-sm"
                     onClick={() => setNetworkSettingsOpen(true)}
                   >
                     {t("server.network_settings.edit_protocol_config")}
                   </Button>
                 )}
               </div>
-              {desc && <p className="text-xs text-muted-foreground">{desc}</p>}
+              {desc && <p className="text-sm text-muted-foreground">{desc}</p>}
               <Controller
                 control={control}
                 name={`protocol_settings.${fieldPath}`}
@@ -1302,7 +1302,7 @@ function ProtocolConfigFields({
                 }}
               />
               {errorFor(fieldPath) ? (
-                <p className="text-xs text-destructive">{errorFor(fieldPath)}</p>
+                <p className="text-sm text-destructive">{errorFor(fieldPath)}</p>
               ) : null}
             </div>
           );
@@ -1310,14 +1310,14 @@ function ProtocolConfigFields({
 
         if (field.type === "integer" || field.type === "number") {
           return (
-            <div key={key} className="space-y-1.5">
+            <div key={key} className="space-y-2">
               <Label>
                 {fieldName}
                 {requiredFor(fieldPath) ? (
-                  <span className="ml-0.5 text-destructive">*</span>
+                  <span className="ml-1 text-destructive">*</span>
                 ) : null}
               </Label>
-              {desc && <p className="text-xs text-muted-foreground">{desc}</p>}
+              {desc && <p className="text-sm text-muted-foreground">{desc}</p>}
               <Input
                 type="number"
                 placeholder={field.placeholder || t("common.inputField", { name: fieldName })}
@@ -1333,7 +1333,7 @@ function ProtocolConfigFields({
                 })}
               />
               {errorFor(fieldPath) ? (
-                <p className="text-xs text-destructive">{errorFor(fieldPath)}</p>
+                <p className="text-sm text-destructive">{errorFor(fieldPath)}</p>
               ) : null}
             </div>
           );
@@ -1341,15 +1341,15 @@ function ProtocolConfigFields({
 
         if (field.type === "array" || field.type === "object") {
           return (
-            <div key={key} className="space-y-1.5">
+            <div key={key} className="space-y-2">
               <Label>{fieldName}</Label>
-              {desc && <p className="text-xs text-muted-foreground">{desc}</p>}
+              {desc && <p className="text-sm text-muted-foreground">{desc}</p>}
               <Controller
                 control={control}
                 name={`protocol_settings.${fieldPath}`}
                 render={({ field: controllerField }) => (
                   <textarea
-                    className="flex w-full min-h-[60px] rounded-md border border-input bg-transparent px-3 py-2 text-xs font-mono"
+                    className="flex w-full min-h-[60px] rounded-md border border-input bg-transparent px-3 py-2 text-sm font-mono"
                     value={
                       controllerField.value
                         ? JSON.stringify(controllerField.value, null, 2)
@@ -1371,14 +1371,14 @@ function ProtocolConfigFields({
 
         if (key === "public_key" && prefix === "reality_settings") {
           return (
-            <div key={key} className="space-y-1.5">
+            <div key={key} className="space-y-2">
               <Label>
                 {fieldName}
                 {requiredFor(fieldPath) ? (
-                  <span className="ml-0.5 text-destructive">*</span>
+                  <span className="ml-1 text-destructive">*</span>
                 ) : null}
               </Label>
-              {desc && <p className="text-xs text-muted-foreground">{desc}</p>}
+              {desc && <p className="text-sm text-muted-foreground">{desc}</p>}
               <div className="relative">
                 <Input
                   placeholder={field.placeholder || t("common.inputField", { name: fieldName })}
@@ -1434,7 +1434,7 @@ function ProtocolConfigFields({
                 </Button>
               </div>
               {errorFor(fieldPath) ? (
-                <p className="text-xs text-destructive">{errorFor(fieldPath)}</p>
+                <p className="text-sm text-destructive">{errorFor(fieldPath)}</p>
               ) : null}
             </div>
           );
@@ -1446,14 +1446,14 @@ function ProtocolConfigFields({
           (prefix === "ech" || prefix.endsWith(".ech"))
         ) {
           return (
-            <div key={key} className="space-y-1.5">
+            <div key={key} className="space-y-2">
               <Label>
                 {fieldName}
                 {requiredFor(fieldPath) ? (
-                  <span className="ml-0.5 text-destructive">*</span>
+                  <span className="ml-1 text-destructive">*</span>
                 ) : null}
               </Label>
-              {desc && <p className="text-xs text-muted-foreground">{desc}</p>}
+              {desc && <p className="text-sm text-muted-foreground">{desc}</p>}
               <div className="relative">
                 <Controller
                   control={control}
@@ -1471,7 +1471,7 @@ function ProtocolConfigFields({
                   render={({ field: controllerField }) => (
                     <textarea
                       className={cn(
-                        "flex w-full min-h-[140px] rounded-md border border-input bg-transparent px-3 py-2 pr-10 text-xs font-mono",
+                        "flex w-full min-h-[140px] rounded-md border border-input bg-transparent px-3 py-2 pr-10 text-sm font-mono",
                         errorFor(fieldPath) && "border-destructive",
                       )}
                       placeholder={
@@ -1543,7 +1543,7 @@ function ProtocolConfigFields({
                 </Button>
               </div>
               {errorFor(fieldPath) ? (
-                <p className="text-xs text-destructive">{errorFor(fieldPath)}</p>
+                <p className="text-sm text-destructive">{errorFor(fieldPath)}</p>
               ) : null}
             </div>
           );
@@ -1552,21 +1552,21 @@ function ProtocolConfigFields({
         // Mieru 流量特征伪装：与 Reality 公钥同款 — 输入框内嵌刷新按钮生成 Base64
         if (key === "traffic_pattern" && !prefix) {
           return (
-            <div key={key} className="space-y-1.5">
+            <div key={key} className="space-y-2">
               <Label>
                 {fieldName}
                 {requiredFor(fieldPath) ? (
-                  <span className="ml-0.5 text-destructive">*</span>
+                  <span className="ml-1 text-destructive">*</span>
                 ) : null}
               </Label>
-              {desc && <p className="text-xs text-muted-foreground">{desc}</p>}
+              {desc && <p className="text-sm text-muted-foreground">{desc}</p>}
               <div className="relative">
                 <Input
                   placeholder={
                     field.placeholder ||
                     t("common.inputField", { name: fieldName })
                   }
-                  className="pr-10 font-mono text-xs"
+                  className="pr-10 font-mono text-sm"
                   {...register(`protocol_settings.${fieldPath}`, {
                     ...(requiredFor(fieldPath)
                       ? {
@@ -1604,7 +1604,7 @@ function ProtocolConfigFields({
                 </Button>
               </div>
               {errorFor(fieldPath) ? (
-                <p className="text-xs text-destructive">{errorFor(fieldPath)}</p>
+                <p className="text-sm text-destructive">{errorFor(fieldPath)}</p>
               ) : null}
             </div>
           );
@@ -1613,21 +1613,21 @@ function ProtocolConfigFields({
         // TrustTunnel ClientRandom Auth Key：输入框内嵌刷新按钮，一键生成 16 字节随机 hex（纯前端生成）
         if (key === "client_random_auth_key" && !prefix) {
           return (
-            <div key={key} className="space-y-1.5">
+            <div key={key} className="space-y-2">
               <Label>
                 {fieldName}
                 {requiredFor(fieldPath) ? (
-                  <span className="ml-0.5 text-destructive">*</span>
+                  <span className="ml-1 text-destructive">*</span>
                 ) : null}
               </Label>
-              {desc && <p className="text-xs text-muted-foreground">{desc}</p>}
+              {desc && <p className="text-sm text-muted-foreground">{desc}</p>}
               <div className="relative">
                 <Input
                   placeholder={
                     field.placeholder ||
                     t("common.inputField", { name: fieldName })
                   }
-                  className="pr-10 font-mono text-xs"
+                  className="pr-10 font-mono text-sm"
                   {...register(`protocol_settings.${fieldPath}`, {
                     ...(requiredFor(fieldPath)
                       ? {
@@ -1659,7 +1659,7 @@ function ProtocolConfigFields({
                 </Button>
               </div>
               {errorFor(fieldPath) ? (
-                <p className="text-xs text-destructive">{errorFor(fieldPath)}</p>
+                <p className="text-sm text-destructive">{errorFor(fieldPath)}</p>
               ) : null}
             </div>
           );
@@ -1668,14 +1668,14 @@ function ProtocolConfigFields({
         // Sudoku master public key：与 Reality 公钥同款 — 输入框内嵌刷新按钮，一键填公私钥
         if (key === "master_public_key" && !prefix) {
           return (
-            <div key={key} className="space-y-1.5">
+            <div key={key} className="space-y-2">
               <Label>
                 {fieldName}
                 {requiredFor(fieldPath) ? (
-                  <span className="ml-0.5 text-destructive">*</span>
+                  <span className="ml-1 text-destructive">*</span>
                 ) : null}
               </Label>
-              {desc && <p className="text-xs text-muted-foreground">{desc}</p>}
+              {desc && <p className="text-sm text-muted-foreground">{desc}</p>}
               <div className="relative">
                 <Input
                   placeholder={
@@ -1725,7 +1725,7 @@ function ProtocolConfigFields({
                 </Button>
               </div>
               {errorFor(fieldPath) ? (
-                <p className="text-xs text-destructive">{errorFor(fieldPath)}</p>
+                <p className="text-sm text-destructive">{errorFor(fieldPath)}</p>
               ) : null}
             </div>
           );
@@ -1737,20 +1737,20 @@ function ProtocolConfigFields({
           const ns = "server.dynamic_form.vless.encryption";
           const side = isServer ? "server" : "client";
           return (
-            <div key={key} className="space-y-1.5">
+            <div key={key} className="space-y-2">
               <Label>
                 {t(`${ns}.${side}_label`)}
                 {requiredFor(fieldPath) ? (
-                  <span className="ml-0.5 text-destructive">*</span>
+                  <span className="ml-1 text-destructive">*</span>
                 ) : null}
               </Label>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-sm text-muted-foreground">
                 {t(`${ns}.${side}_description`)}
               </p>
               <div className="relative">
                 <Input
                   placeholder={t(`${ns}.${side}_placeholder`)}
-                  className="pr-10 font-mono text-xs"
+                  className="pr-10 font-mono text-sm"
                   {...register(`protocol_settings.${fieldPath}`, {
                     ...(requiredFor(fieldPath)
                       ? {
@@ -1802,7 +1802,7 @@ function ProtocolConfigFields({
                 </Button>
               </div>
               {errorFor(fieldPath) ? (
-                <p className="text-xs text-destructive">{errorFor(fieldPath)}</p>
+                <p className="text-sm text-destructive">{errorFor(fieldPath)}</p>
               ) : null}
             </div>
           );
@@ -1821,12 +1821,12 @@ function ProtocolConfigFields({
         if (isMultilineString) {
           const isPaddingScheme = key === "padding_scheme";
           return (
-            <div key={key} className="space-y-1.5">
+            <div key={key} className="space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <Label>
                   {fieldName}
                   {requiredFor(fieldPath) ? (
-                    <span className="ml-0.5 text-destructive">*</span>
+                    <span className="ml-1 text-destructive">*</span>
                   ) : null}
                 </Label>
                 {isPaddingScheme && (
@@ -1834,7 +1834,7 @@ function ProtocolConfigFields({
                     type="button"
                     variant="outline"
                     size="sm"
-                    className="h-7 shrink-0 px-2 text-xs"
+                    className="h-7 shrink-0 px-2 text-sm"
                     disabled={generatingKey === "anytls-padding"}
                     onClick={async () => {
                       setGeneratingKey("anytls-padding");
@@ -1855,15 +1855,15 @@ function ProtocolConfigFields({
                     }}
                   >
                     {generatingKey === "anytls-padding" ? (
-                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      <Loader2 className="h-4 w-4 animate-spin" />
                     ) : (
-                      <RefreshCw className="h-3.5 w-3.5" />
+                      <RefreshCw className="h-4 w-4" />
                     )}
                     {t("server.dynamic_form.anytls.padding_scheme.generate")}
                   </Button>
                 )}
               </div>
-              {desc && <p className="text-xs text-muted-foreground">{desc}</p>}
+              {desc && <p className="text-sm text-muted-foreground">{desc}</p>}
               <Controller
                 control={control}
                 name={`protocol_settings.${fieldPath}`}
@@ -1880,7 +1880,7 @@ function ProtocolConfigFields({
                 render={({ field: controllerField }) => (
                   <textarea
                     className={cn(
-                      "flex w-full min-h-[140px] rounded-md border border-input bg-transparent px-3 py-2 text-xs font-mono",
+                      "flex w-full min-h-[140px] rounded-md border border-input bg-transparent px-3 py-2 text-sm font-mono",
                       errorFor(fieldPath) && "border-destructive",
                     )}
                     placeholder={
@@ -1901,21 +1901,21 @@ function ProtocolConfigFields({
                 )}
               />
               {errorFor(fieldPath) ? (
-                <p className="text-xs text-destructive">{errorFor(fieldPath)}</p>
+                <p className="text-sm text-destructive">{errorFor(fieldPath)}</p>
               ) : null}
             </div>
           );
         }
 
         return (
-          <div key={key} className="space-y-1.5">
+          <div key={key} className="space-y-2">
             <Label>
               {fieldName}
               {requiredFor(fieldPath) ? (
-                <span className="ml-0.5 text-destructive">*</span>
+                <span className="ml-1 text-destructive">*</span>
               ) : null}
             </Label>
-            {desc && <p className="text-xs text-muted-foreground">{desc}</p>}
+            {desc && <p className="text-sm text-muted-foreground">{desc}</p>}
             <Input
               placeholder={field.placeholder || t("common.inputField", { name: fieldName })}
               {...register(`protocol_settings.${fieldPath}`, {
@@ -1929,7 +1929,7 @@ function ProtocolConfigFields({
               })}
             />
             {errorFor(fieldPath) ? (
-              <p className="text-xs text-destructive">{errorFor(fieldPath)}</p>
+              <p className="text-sm text-destructive">{errorFor(fieldPath)}</p>
             ) : null}
           </div>
         );
@@ -1986,7 +1986,7 @@ function MultiSelect({
   );
 
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-2">
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <Button

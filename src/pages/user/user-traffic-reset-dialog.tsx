@@ -76,7 +76,7 @@ export function UserTrafficResetDialog({ open, onOpenChange, user, onDone }: Pro
           <TabsContent value="reset" className="mt-4 space-y-4">
             <div className="rounded-md border bg-muted/30 p-3">
               <p className="mb-2 text-sm font-medium">{t("user.traffic_reset.user_info")}</p>
-              <div className="grid grid-cols-2 gap-2 text-xs">
+              <div className="grid grid-cols-2 gap-2 text-sm">
                 <span className="text-muted-foreground">{t("user.columns.email")}</span>
                 <span className="font-medium">{user.email}</span>
                 <span className="text-muted-foreground">{t("user.columns.used_traffic")}</span>
@@ -86,12 +86,12 @@ export function UserTrafficResetDialog({ open, onOpenChange, user, onDone }: Pro
 
             <div className="rounded-md border border-amber-500/30 bg-amber-500/5 p-3">
               <div className="flex items-start gap-2">
-                <AlertTriangle className="mt-0.5 h-4 w-4 text-amber-600" />
+                <AlertTriangle className="mt-1 h-4 w-4 text-amber-600" />
                 <div className="space-y-1">
                   <p className="text-sm font-medium text-amber-700 dark:text-amber-500">
                     {t("user.traffic_reset.warning.title")}
                   </p>
-                  <ul className="space-y-0.5 text-xs text-amber-700/80 dark:text-amber-500/80">
+                  <ul className="space-y-1 text-sm text-amber-700/80 dark:text-amber-500/80">
                     <li>• {t("user.traffic_reset.warning.irreversible")}</li>
                     <li>• {t("user.traffic_reset.warning.reset_to_zero")}</li>
                     <li>• {t("user.traffic_reset.warning.logged")}</li>
@@ -100,7 +100,7 @@ export function UserTrafficResetDialog({ open, onOpenChange, user, onDone }: Pro
               </div>
             </div>
 
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>{t("user.traffic_reset.reason.label")}</Label>
               <Textarea
                 rows={3}
@@ -108,7 +108,7 @@ export function UserTrafficResetDialog({ open, onOpenChange, user, onDone }: Pro
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
               />
-              <p className="text-xs text-muted-foreground">
+              <p className="text-sm text-muted-foreground">
                 {t("user.traffic_reset.reason.optional")}
               </p>
             </div>
@@ -125,10 +125,10 @@ export function UserTrafficResetDialog({ open, onOpenChange, user, onDone }: Pro
                 <span className="font-medium">{history?.last_reset ? formatDate(history.last_reset) : t("user.traffic_reset.history.never")}</span>
               </div>
             </div>
-            <p className="text-xs text-muted-foreground">{t("user.traffic_reset.history.recent_records")}</p>
+            <p className="text-sm text-muted-foreground">{t("user.traffic_reset.history.recent_records")}</p>
             <div className="space-y-2">
               {(history?.records || []).slice(0, 10).map((r: any, i: number) => (
-                <div key={i} className="rounded-md border p-2 text-xs">
+                <div key={i} className="rounded-md border p-2 text-sm">
                   <div className="flex justify-between">
                     <span>{formatDate(r.reset_at)}</span>
                     <Badge>{r.reset_type}</Badge>

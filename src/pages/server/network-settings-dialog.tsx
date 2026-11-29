@@ -252,7 +252,7 @@ export function NetworkSettingsDialog({
               {t("server.network_settings.edit_protocol_config")}
             </DialogTitle>
             {network ? (
-              <Badge variant="outline" className="text-[10px]">
+              <Badge variant="outline" className="text-sm">
                 {network}
               </Badge>
             ) : null}
@@ -273,10 +273,10 @@ export function NetworkSettingsDialog({
                 type="button"
                 variant="link"
                 size="sm"
-                className="h-auto p-0 text-xs"
+                className="h-auto p-0 text-sm"
                 onClick={() => setShowSaveForm((v) => !v)}
               >
-                <BookmarkPlus className="h-3.5 w-3.5" />
+                <BookmarkPlus className="h-4 w-4" />
                 {t("server.network_settings.save_as_template")}
               </Button>
             </div>
@@ -316,7 +316,7 @@ export function NetworkSettingsDialog({
                     disabled={saving}
                     onClick={() => void handleSaveAsTemplate()}
                   >
-                    {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+                    {saving && <Loader2 className="h-4 w-4 animate-spin" />}
                     {t("server.network_settings.save_template")}
                   </Button>
                 </div>
@@ -324,22 +324,22 @@ export function NetworkSettingsDialog({
             )}
 
             {templatesLoading ? (
-              <div className="flex items-center justify-center gap-2 rounded-md border border-dashed px-3 py-6 text-xs text-muted-foreground">
-                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              <div className="flex items-center justify-center gap-2 rounded-md border border-dashed px-3 py-6 text-sm text-muted-foreground">
+                <Loader2 className="h-4 w-4 animate-spin" />
                 {t("common.loading")}
               </div>
             ) : customTemplates.length === 0 && builtinTemplates.length === 0 ? (
-              <p className="text-xs text-muted-foreground rounded-md border border-dashed px-3 py-4 text-center">
+              <p className="text-sm text-muted-foreground rounded-md border border-dashed px-3 py-4 text-center">
                 {t("server.network_settings.templates_empty")}
               </p>
             ) : (
               <div className="space-y-3">
                 {customTemplates.length > 0 && (
-                  <div className="space-y-1.5">
-                    <p className="text-[11px] font-medium text-muted-foreground">
+                  <div className="space-y-2">
+                    <p className="text-sm font-medium text-muted-foreground">
                       {t("server.network_settings.templates_custom")}
                     </p>
-                    <div className="space-y-1.5">
+                    <div className="space-y-2">
                       {customTemplates.map((tmpl) => (
                         <TemplateRow
                           key={`db-${tmpl.id}`}
@@ -359,11 +359,11 @@ export function NetworkSettingsDialog({
                   </div>
                 )}
                 {builtinTemplates.length > 0 && (
-                  <div className="space-y-1.5">
-                    <p className="text-[11px] font-medium text-muted-foreground">
+                  <div className="space-y-2">
+                    <p className="text-sm font-medium text-muted-foreground">
                       {t("server.network_settings.templates_builtin")}
                     </p>
-                    <div className="space-y-1.5">
+                    <div className="space-y-2">
                       {builtinTemplates.map((tmpl) => (
                         <TemplateRow
                           key={`builtin-${tmpl.id}`}
@@ -389,7 +389,7 @@ export function NetworkSettingsDialog({
             </Label>
             <Textarea
               className={cn(
-                "min-h-[220px] font-mono text-xs",
+                "min-h-[220px] font-mono text-sm",
                 error && "border-destructive",
               )}
               value={text}
@@ -402,9 +402,9 @@ export function NetworkSettingsDialog({
               )}
             />
             {error ? (
-              <p className="text-xs text-destructive">{error}</p>
+              <p className="text-sm text-destructive">{error}</p>
             ) : (
-              <p className="text-xs text-muted-foreground">
+              <p className="text-sm text-muted-foreground">
                 {t("server.network_settings.validation.must_be_object")}
               </p>
             )}
@@ -449,22 +449,22 @@ function TemplateRow({
 }) {
   return (
     <div className="flex items-start justify-between gap-3 rounded-md border px-3 py-2">
-      <div className="min-w-0 space-y-0.5">
-        <div className="flex flex-wrap items-center gap-1.5">
+      <div className="min-w-0 space-y-1">
+        <div className="flex flex-wrap items-center gap-2">
           <span className="text-sm font-medium truncate">{name}</span>
           {network ? (
-            <Badge variant="outline" className="text-[10px]">
+            <Badge variant="outline" className="text-sm">
               {network}
             </Badge>
           ) : null}
           {builtin ? (
-            <Badge variant="secondary" className="text-[10px]">
+            <Badge variant="secondary" className="text-sm">
               {t("server.network_settings.builtin")}
             </Badge>
           ) : null}
         </div>
         {description ? (
-          <p className="text-xs text-muted-foreground line-clamp-2">
+          <p className="text-sm text-muted-foreground line-clamp-2">
             {description}
           </p>
         ) : null}
@@ -481,9 +481,9 @@ function TemplateRow({
             onClick={onDelete}
           >
             {deleting ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
-              <Trash2 className="h-3.5 w-3.5" />
+              <Trash2 className="h-4 w-4" />
             )}
           </Button>
         ) : null}
@@ -494,7 +494,7 @@ function TemplateRow({
           className="h-7"
           onClick={onApply}
         >
-          <Check className="h-3.5 w-3.5" />
+          <Check className="h-4 w-4" />
           {t("server.network_settings.use_template_btn")}
         </Button>
       </div>

@@ -68,10 +68,15 @@ export default {
           border: "hsl(var(--sidebar-border))",
         },
       },
+      // 设计规格：圆角统一落在 8–40px，按组件层级递增（见 DESIGN.md）
       borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        DEFAULT: "8px",
+        sm: "8px",
+        md: "8px",
+        lg: "12px",
+        xl: "16px",
+        "2xl": "24px",
+        "3xl": "32px",
       },
       keyframes: {
         "accordion-down": {

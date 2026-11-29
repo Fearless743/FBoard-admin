@@ -99,7 +99,7 @@ export function Header({ onMobileMenu }: { onMobileMenu: () => void }) {
       >
         <Search className="h-4 w-4" />
         <span className="flex-1 text-left">{t("search.placeholder")}</span>
-        <kbd className="rounded border bg-muted px-1.5 py-0.5 text-[10px] font-medium">
+        <kbd className="rounded border bg-muted px-2 py-1 text-sm font-medium">
           ⌘K
         </kbd>
       </button>
@@ -179,7 +179,7 @@ export function Header({ onMobileMenu }: { onMobileMenu: () => void }) {
             <DropdownMenuLabel>
               <div className="flex flex-col">
                 <span className="text-sm font-medium">{user?.email}</span>
-                <span className="text-xs font-normal text-muted-foreground">
+                <span className="text-sm font-normal text-muted-foreground">
                   {(user?.is_admin ? t("user.status.admin") : "") ||
                     (user?.is_staff ? t("user.status.staff") : "")}
                 </span>

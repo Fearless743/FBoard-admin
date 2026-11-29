@@ -300,12 +300,7 @@ export function CouponListPage() {
                 const typeBadge = (
                   <Badge
                     variant="outline"
-                    className={cn(
-                      "max-w-full whitespace-nowrap px-1.5 py-0.5 text-[11px] font-normal leading-5 sm:px-2 sm:text-xs",
-                      c.type === 1
-                        ? "border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300"
-                        : "border-violet-500/30 bg-violet-500/10 text-violet-700 dark:text-violet-300",
-                    )}
+                    className="max-w-full whitespace-nowrap border-border/60 bg-muted/40 px-2 py-1 text-sm font-normal leading-5 text-foreground"
                   >
                     <span className="truncate">
                       {t(`coupon.table.toolbar.types.${c.type}`)}
@@ -321,7 +316,7 @@ export function CouponListPage() {
                 const codeCell = (
                   <div className="flex min-w-0 items-center gap-1">
                     <span
-                      className="truncate font-mono text-xs"
+                      className="truncate font-mono text-sm"
                       title={c.code}
                     >
                       {c.code || "—"}
@@ -377,8 +372,8 @@ export function CouponListPage() {
                       />
                     </TableCell>
                     <TableCell className="min-w-0 align-top sm:align-middle">
-                      <div className="min-w-0 space-y-1.5">
-                        <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+                      <div className="min-w-0 space-y-2">
+                        <div className="flex min-w-0 flex-wrap items-center gap-2">
                           <span className="md:hidden">
                             <IdBadge id={c.id} compact />
                           </span>
@@ -390,9 +385,9 @@ export function CouponListPage() {
                           </p>
                         </div>
                         {/* 窄屏：显示开关 / 类型 / 券码 / 有效期 并入名称列 */}
-                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 sm:hidden">
-                          <div className="flex items-center gap-1.5">
-                            <span className="text-[11px] text-muted-foreground">
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 sm:hidden">
+                          <div className="flex items-center gap-2">
+                            <span className="text-sm text-muted-foreground">
                               {t("coupon.table.columns.show")}
                             </span>
                             <Switch
@@ -404,7 +399,7 @@ export function CouponListPage() {
                           {typeBadge}
                         </div>
                         <div className="md:hidden">{codeCell}</div>
-                        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px]">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
                           <span className={cn("md:hidden", validity.className)}>
                             {validity.label}
                           </span>
@@ -425,12 +420,12 @@ export function CouponListPage() {
                       {c.limit_use ?? "∞"}
                     </TableCell>
                     <TableCell className="hidden md:table-cell">
-                      <span className={cn("text-xs", validity.className)}>
+                      <span className={cn("text-sm", validity.className)}>
                         {validity.label}
                       </span>
                     </TableCell>
                     <TableCell className="text-right align-top sm:align-middle">
-                      <div className="flex items-center justify-end gap-0.5 sm:gap-1">
+                      <div className="flex items-center justify-end gap-1 sm:gap-1 transition-opacity md:pointer-events-none md:opacity-0 md:group-hover:pointer-events-auto md:group-hover:opacity-100 md:group-focus-within:pointer-events-auto md:group-focus-within:opacity-100 md:has-[[data-state=open]]:pointer-events-auto md:has-[[data-state=open]]:opacity-100">
                         <Button
                           size="icon"
                           variant="ghost"
@@ -652,12 +647,12 @@ function CouponFormDialog({
           <DialogTitle>{coupon ? t("coupon.form.edit") : t("coupon.form.add")}</DialogTitle>
         </DialogHeader>
         <div className="flex-1 min-h-0 overflow-y-auto space-y-3 px-6 py-4">
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label>{t("coupon.form.name.label")}</Label>
             <Input value={name} onChange={(e) => setName(e.target.value)} />
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-2">
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>{t("coupon.form.type.label")}</Label>
               <Select value={String(type)} onValueChange={(v) => setType(Number(v) as 1 | 2)}>
                 <SelectTrigger>
@@ -669,7 +664,7 @@ function CouponFormDialog({
                 </SelectContent>
               </Select>
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>{t("coupon.form.value.placeholder")}</Label>
               <Input
                 type="number"
@@ -679,39 +674,39 @@ function CouponFormDialog({
               />
             </div>
           </div>
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label>{t("coupon.form.code.label")}</Label>
             <Input value={code} onChange={(e) => setCode(e.target.value)} placeholder={t("coupon.form.code.placeholder")} />
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-2">
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>{t("coupon.form.limitUse.label")}</Label>
               <Input type="number" value={limitUse} onChange={(e) => setLimitUse(e.target.value)} />
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>{t("coupon.form.limitUseWithUser.label")}</Label>
               <Input type="number" value={limitUseWithUser} onChange={(e) => setLimitUseWithUser(e.target.value)} />
             </div>
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-2">
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>
                 {t("coupon.form.validity.label")} ({t("common.start")})
               </Label>
               <Input type="datetime-local" value={startedAt} onChange={(e) => setStartedAt(e.target.value)} />
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>
                 {t("coupon.form.validity.label")} ({t("common.end")})
               </Label>
               <Input type="datetime-local" value={endedAt} onChange={(e) => setEndedAt(e.target.value)} />
             </div>
           </div>
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label>{t("coupon.form.limitPlan.label")}</Label>
             <div className="max-h-40 overflow-y-auto rounded-md border p-2 space-y-1">
               {plans.length === 0 ? (
-                <p className="text-xs text-muted-foreground">{t("coupon.form.limitPlan.empty")}</p>
+                <p className="text-sm text-muted-foreground">{t("coupon.form.limitPlan.empty")}</p>
               ) : (
                 plans.map((p) => (
                   <label key={p.id} className="flex items-center gap-2 text-sm">
@@ -728,10 +723,10 @@ function CouponFormDialog({
                 ))
               )}
             </div>
-            <p className="text-xs text-muted-foreground">{t("coupon.form.limitPlan.description")}</p>
+            <p className="text-sm text-muted-foreground">{t("coupon.form.limitPlan.description")}</p>
           </div>
 
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label>{t("coupon.form.limitPeriod.label")}</Label>
             <div className="grid grid-cols-2 gap-2 rounded-md border p-2">
               {[
@@ -759,11 +754,11 @@ function CouponFormDialog({
                 </label>
               ))}
             </div>
-            <p className="text-xs text-muted-foreground">{t("coupon.form.limitPeriod.description")}</p>
+            <p className="text-sm text-muted-foreground">{t("coupon.form.limitPeriod.description")}</p>
           </div>
 
           {!coupon && (
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>{t("coupon.form.generateCount.label")}</Label>
               <Input type="number" min={1} value={generateCount} onChange={(e) => setGenerateCount(e.target.value)} />
             </div>

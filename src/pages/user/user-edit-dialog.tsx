@@ -367,10 +367,10 @@ function Field({
   error?: string;
 }) {
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-2">
       <Label className="text-sm">{label}</Label>
       {children}
-      {error && <p className="text-xs text-destructive">{error}</p>}
+      {error && <p className="text-sm text-destructive">{error}</p>}
     </div>
   );
 }
@@ -416,7 +416,7 @@ function BanField({
                   >
                     {label}
                   </Label>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-sm text-muted-foreground">
                     {banned
                       ? t("user.edit.form.banned_hint")
                       : t("user.edit.form.normal_hint")}

@@ -390,7 +390,7 @@ export function ServerListPage() {
             <Button
               variant="ghost"
               size="sm"
-              className="ml-auto h-7 gap-1 text-xs"
+              className="ml-auto h-7 gap-1 text-sm"
               onClick={() => {
                 setMachineId(null);
                 setSearchParams((prev) => {
@@ -467,12 +467,12 @@ export function ServerListPage() {
                   <TableHead className="w-14">{t("server.columns.nodeId")}</TableHead>
                   <TableHead className="w-16 text-center">{t("server.columns.show")}</TableHead>
                   <TableHead>{t("server.columns.node")}</TableHead>
-                  <TableHead>{t("server.columns.deployment.title")}</TableHead>
+                  <TableHead className="whitespace-nowrap">{t("server.columns.deployment.title")}</TableHead>
                   <TableHead className="w-[200px]">{t("server.columns.address")}</TableHead>
-                  <TableHead className="text-right">{t("server.columns.rate.title")}</TableHead>
+                  <TableHead className="whitespace-nowrap text-right">{t("server.columns.rate.title")}</TableHead>
                   <TableHead>{t("server.columns.groups.title")}</TableHead>
-                  <TableHead className="text-right">{t("server.columns.traffic.title")}</TableHead>
-                  <TableHead className="w-24 text-center">
+                  <TableHead className="whitespace-nowrap text-right">{t("server.columns.traffic.title")}</TableHead>
+                  <TableHead className="w-32 whitespace-nowrap text-center">
                     <button
                       type="button"
                       onClick={toggleOnlineSort}
@@ -481,7 +481,7 @@ export function ServerListPage() {
                         defaultValue: "按在线人数排序",
                       })}
                       className={cn(
-                        "inline-flex items-center justify-center gap-1 text-xs font-medium transition-colors hover:text-foreground",
+                        "inline-flex items-center justify-center gap-1 text-sm font-medium transition-colors hover:text-foreground",
                         dragEnabled && "cursor-not-allowed opacity-50 hover:text-muted-foreground",
                         activeOnlineSort
                           ? "text-foreground"
@@ -491,12 +491,12 @@ export function ServerListPage() {
                       <span>{t("server.columns.onlineUsers.title")}</span>
                       {activeOnlineSort ? (
                         isOnlineAsc ? (
-                          <ArrowUp className="h-3.5 w-3.5 shrink-0" />
+                          <ArrowUp className="h-4 w-4 shrink-0" />
                         ) : (
-                          <ArrowDown className="h-3.5 w-3.5 shrink-0" />
+                          <ArrowDown className="h-4 w-4 shrink-0" />
                         )
                       ) : (
-                        <ArrowUpDown className="h-3.5 w-3.5 shrink-0 text-muted-foreground/70" />
+                        <ArrowUpDown className="h-4 w-4 shrink-0 text-muted-foreground/70" />
                       )}
                     </button>
                   </TableHead>
@@ -533,7 +533,7 @@ export function ServerListPage() {
                       <DragCell />
                       <TableCell><IdBadge id={String(rowId) + (n.parent_id ? "->" + n.parent_id : "")} /></TableCell>
                       <TableCell className="font-medium">
-                        <div className="space-y-0.5">
+                        <div className="space-y-1">
                           <p className="font-medium">{n.name}</p>
                           <Badge variant={isVirtual ? "secondary" : "outline"}>
                             {isVirtual
@@ -595,19 +595,19 @@ export function ServerListPage() {
                         </div>
                       </div>
                     </TableCell>
-                    <TableCell className="text-xs">
+                    <TableCell className="text-sm">
                       {n.machine_id ? (
-                        <div className="flex items-center gap-1.5">
-                          <span>{machinesMap[n.machine_id] || `#${n.machine_id}`}</span>
+                        <div className="flex items-center gap-2">
+                          <span className="shrink-0 whitespace-nowrap">{machinesMap[n.machine_id] || `#${n.machine_id}`}</span>
                           {(() => {
                             const machine = machineList.find((m: any) => m.id === n.machine_id);
                             const online = machine?.is_online ?? machine?.is_active;
                             return online ? (
-                              <Badge variant="success" className="gap-1 text-[10px] px-1.5 py-0">
+                              <Badge variant="success" className="shrink-0 gap-1 whitespace-nowrap px-2 py-0">
                                 <Wifi className="h-3 w-3" /> {t("server.columns.deployment.online")}
                               </Badge>
                             ) : (
-                              <Badge variant="secondary" className="gap-1 text-[10px] px-1.5 py-0">
+                              <Badge variant="secondary" className="shrink-0 gap-1 whitespace-nowrap px-2 py-0">
                                 <WifiOff className="h-3 w-3" /> {t("server.columns.deployment.offline")}
                               </Badge>
                             );
@@ -619,7 +619,7 @@ export function ServerListPage() {
                     </TableCell>
                     <TableCell className="max-w-[200px]">
                       <div className="flex items-center gap-1">
-                        <code className="truncate rounded bg-muted px-1.5 py-0.5 text-xs font-mono">
+                        <code className="truncate rounded bg-muted px-2 py-1 text-sm font-mono">
                           {n.host}:{n.port}
                         </code>
                         <Button
@@ -641,14 +641,14 @@ export function ServerListPage() {
                       </div>
                     </TableCell>
                     <TableCell className="text-right tabular-nums">{n.rate}×</TableCell>
-                    <TableCell className="text-xs text-muted-foreground">
+                    <TableCell className="text-sm text-muted-foreground">
                       {(n.group_ids || []).length ? (n.group_ids || []).map((id: number) => (
-                        <Badge key={id} variant="outline" className="mr-1 text-[10px]">
+                        <Badge key={id} variant="outline" className="mr-1 text-sm">
                           {groupsMap[id] || `#${id}`}
                         </Badge>
                       )) : t("server.columns.groups.empty")}
                     </TableCell>
-                    <TableCell className="text-right text-xs">
+                    <TableCell className="text-right text-sm">
                       <div className="flex flex-col items-end gap-1">
                         <span className="tabular-nums text-muted-foreground">
                           {trafficLimit > 0
@@ -656,8 +656,8 @@ export function ServerListPage() {
                             : `${formatBytes(trafficUsed)} / ∞`}
                         </span>
                         {trafficLimit > 0 && (
-                          <div className="flex w-24 items-center gap-1.5">
-                            <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
+                          <div className="flex w-24 items-center gap-2">
+                            <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted">
                               <div
                                 className={`h-full rounded-full ${
                                   trafficPctNum >= 90
@@ -669,21 +669,21 @@ export function ServerListPage() {
                                 style={{ width: `${Math.max(trafficPctNum, trafficPctNum > 0 ? 2 : 0)}%` }}
                               />
                             </div>
-                            <span className="w-8 text-right text-[10px] tabular-nums text-muted-foreground">
+                            <span className="w-8 text-right text-sm tabular-nums text-muted-foreground">
                               {trafficPct}%
                             </span>
                           </div>
                         )}
                       </div>
                     </TableCell>
-                    <TableCell className="text-center tabular-nums text-xs">
+                    <TableCell className="text-center tabular-nums text-sm">
                       {n.online != null ? (
-                        <Badge variant={n.online > 0 ? "success" : "secondary"} className="text-[10px] px-1.5">
+                        <Badge variant={n.online > 0 ? "success" : "secondary"} className="text-sm px-2">
                           {n.online}
                         </Badge>
                       ) : "—"}
                     </TableCell>
-                    <TableCell className="text-right">
+                    <TableCell className="text-right transition-opacity md:pointer-events-none md:opacity-0 md:group-hover:pointer-events-auto md:group-hover:opacity-100 md:group-focus-within:pointer-events-auto md:group-focus-within:opacity-100 md:has-[[data-state=open]]:pointer-events-auto md:has-[[data-state=open]]:opacity-100">
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                           <Button variant="ghost" size="icon" className="h-8 w-8">

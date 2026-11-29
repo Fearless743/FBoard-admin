@@ -184,7 +184,7 @@ export function NoticeListPage() {
                     }} />
                   </TableCell>
                   <TableCell className="text-right">
-                    <div className="flex items-center justify-end gap-1">
+                    <div className="flex items-center justify-end gap-1 transition-opacity md:pointer-events-none md:opacity-0 md:group-hover:pointer-events-auto md:group-hover:opacity-100 md:group-focus-within:pointer-events-auto md:group-focus-within:opacity-100 md:has-[[data-state=open]]:pointer-events-auto md:has-[[data-state=open]]:opacity-100">
                       <Button
                         size="icon"
                         variant="ghost"
@@ -358,7 +358,7 @@ function NoticeFormDialog({
               <Skeleton className="h-10 w-full" />
             </div>
           ) : (<>
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label>{t("notice.form.fields.title.label")}</Label>
             <Input
               value={title}
@@ -366,11 +366,11 @@ function NoticeFormDialog({
               placeholder={t("notice.form.fields.title.placeholder")}
             />
           </div>
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label>{t("notice.form.fields.content.label")}</Label>
             <Textarea rows={5} value={content} onChange={(e) => setContent(e.target.value)} />
           </div>
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label>{t("notice.form.fields.img_url.label")}</Label>
             <Input
               value={imgUrl}
@@ -378,7 +378,7 @@ function NoticeFormDialog({
               placeholder={t("notice.form.fields.img_url.placeholder")}
             />
           </div>
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label>{t("notice.form.fields.tags.label")}</Label>
             <div className="flex gap-2">
               <Input
@@ -400,13 +400,13 @@ function NoticeFormDialog({
               </Button>
             </div>
             {tags.length > 0 && (
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-2">
                 {tags.map((tag, i) => (
                   <Badge key={`${tag}-${i}`} variant="secondary" className="gap-1 pr-1">
                     {tag}
                     <button
                       type="button"
-                      className="ml-0.5 rounded-sm p-0.5 hover:bg-muted-foreground/20"
+                      className="ml-1 rounded-sm p-1 hover:bg-muted-foreground/20"
                       onClick={() => removeTag(i)}
                     >
                       <X className="h-3 w-3" />

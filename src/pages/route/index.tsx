@@ -93,7 +93,7 @@ export function RouteListPage() {
               </TableRow>
             ) : (
               list.map((r) => (
-                <TableRow key={r.id}>
+                <TableRow key={r.id} className="group">
                   <TableCell><IdBadge id={r.id} /></TableCell>
                   <TableCell className="font-medium">{r.remarks}</TableCell>
                   <TableCell>
@@ -103,11 +103,7 @@ export function RouteListPage() {
                       className={
                         r.action === "block"
                           ? "h-auto max-w-full whitespace-nowrap border-destructive/30 bg-destructive/10 font-normal text-destructive"
-                          : r.action === "direct"
-                            ? "h-auto max-w-full whitespace-nowrap border-emerald-500/30 bg-emerald-500/10 font-normal text-emerald-700 dark:text-emerald-300"
-                            : r.action === "dns"
-                              ? "h-auto max-w-full whitespace-nowrap border-sky-500/30 bg-sky-500/10 font-normal text-sky-700 dark:text-sky-300"
-                              : "h-auto max-w-full whitespace-nowrap border-violet-500/30 bg-violet-500/10 font-normal text-violet-700 dark:text-violet-300"
+                          : "h-auto max-w-full whitespace-nowrap border-border/60 bg-muted/40 font-normal text-foreground"
                       }
                     >
                       {/* 列表用短标签，完整说明放 title；避免长文案撑破 / 溢出 tag */}
@@ -116,11 +112,11 @@ export function RouteListPage() {
                       })}
                     </Badge>
                   </TableCell>
-                  <TableCell className="text-xs text-muted-foreground">
+                  <TableCell className="text-sm text-muted-foreground">
                     {t("route.columns.matchRules", { count: (r.match || []).length })}
                   </TableCell>
                   <TableCell className="text-right">
-                    <div className="flex items-center justify-end gap-1">
+                    <div className="flex items-center justify-end gap-1 transition-opacity md:pointer-events-none md:opacity-0 md:group-hover:pointer-events-auto md:group-hover:opacity-100 md:group-focus-within:pointer-events-auto md:group-focus-within:opacity-100 md:has-[[data-state=open]]:pointer-events-auto md:has-[[data-state=open]]:opacity-100">
                       <Button
                         size="icon"
                         variant="ghost"
@@ -232,7 +228,7 @@ function RouteFormDialog({
           </DialogTitle>
         </DialogHeader>
         <div className="flex-1 min-h-0 overflow-y-auto space-y-3 px-6 py-4">
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label>{t("route.form.remarks")}</Label>
             <Input
               value={remarks}
@@ -240,7 +236,7 @@ function RouteFormDialog({
               placeholder={t("route.form.remarksPlaceholder")}
             />
           </div>
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label>{t("route.form.match")}</Label>
             <Textarea
               rows={4}
@@ -249,7 +245,7 @@ function RouteFormDialog({
               placeholder={t("route.form.matchPlaceholder")}
             />
           </div>
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label>{t("route.form.action")}</Label>
             <Select value={action} onValueChange={(v: any) => setAction(v)}>
               <SelectTrigger>
@@ -265,7 +261,7 @@ function RouteFormDialog({
             </Select>
           </div>
           {action === "dns" && (
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>{t("route.form.dns")}</Label>
               <Input
                 value={actionValue}
@@ -275,7 +271,7 @@ function RouteFormDialog({
             </div>
           )}
           {action === "proxy" && (
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>{t("route.form.proxy")}</Label>
               <Input
                 value={actionValue}

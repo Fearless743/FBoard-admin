@@ -26,11 +26,11 @@ function FailedJobCard({ job }: { job: FailedJobItem }) {
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
             <span className="truncate font-medium text-sm">{job.name.split("\\").pop()}</span>
-            <Badge variant="destructive" className="shrink-0 text-[10px] px-1.5 py-0">
+            <Badge variant="destructive" className="shrink-0 text-sm px-2 py-0">
               {job.status}
             </Badge>
           </div>
-          <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-muted-foreground">
+          <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-1">
               <Server className="h-3 w-3" />
               {job.queue}
@@ -43,7 +43,7 @@ function FailedJobCard({ job }: { job: FailedJobItem }) {
         </div>
       </div>
       <div className="mt-2 rounded bg-muted/50 p-2">
-        <p className="text-xs text-muted-foreground leading-relaxed break-all max-h-20 overflow-hidden relative">
+        <p className="text-sm text-muted-foreground leading-relaxed break-all max-h-20 overflow-hidden relative">
           {job.exception?.split("\n")[0] ||
             t("dashboard.queue.details.noException")}
         </p>

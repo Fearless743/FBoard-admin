@@ -194,7 +194,7 @@ function ServerSectionBody({ data }: { data: Record<string, unknown> }) {
             value={values.server_ws_url}
             onChange={(v) => set("server_ws_url", v)}
           />
-          <p className="text-xs text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             {t("settings.server.server_ws_enable.supported_clients")}
           </p>
         </SwitchGroup>

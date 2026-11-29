@@ -117,14 +117,14 @@ export function SubscribeTemplateSection() {
             <TabsTrigger key={key} value={client} className="gap-2">
               {t(`settings.subscribe_template.${client}.title`)}
               {dirtyClients.has(client) && (
-                <span className="h-1.5 w-1.5 rounded-full bg-amber-500" aria-label="unsaved" />
+                <span className="h-2 w-2 rounded-full bg-amber-500" aria-label="unsaved" />
               )}
             </TabsTrigger>
           ))}
         </TabsList>
         {KEYS.map(({ key, client, lang }) => (
           <TabsContent key={key} value={client} className="space-y-2">
-            <p className="text-xs text-muted-foreground">
+            <p className="text-sm text-muted-foreground">
               {t(`settings.subscribe_template.${client}.description`)}
             </p>
             {active === client && (
@@ -142,7 +142,7 @@ export function SubscribeTemplateSection() {
         ))}
       </Tabs>
       {activeDirty && (
-        <p className="text-xs text-muted-foreground">
+        <p className="text-sm text-muted-foreground">
           {t("settings.subscribe_template.unsaved_hint")}
         </p>
       )}

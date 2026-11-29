@@ -126,7 +126,7 @@ export function Pagination({
     <div
       className={cn(
         "flex flex-col gap-3 border-t bg-muted/20 px-4 py-3 sm:flex-row sm:items-center sm:justify-between",
-        compact && "gap-2 px-3 py-2.5",
+        compact && "gap-2 px-3 py-3",
         className,
       )}
     >
@@ -134,7 +134,7 @@ export function Pagination({
       <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
         <span className="tabular-nums">{summary}</span>
         {!compact && totalPages > 1 && (
-          <span className="hidden text-xs text-muted-foreground/80 sm:inline">
+          <span className="hidden text-sm text-muted-foreground/80 sm:inline">
             {t("common.table.pagination.pageOf", {
               page: safePage,
               total: totalPages,
@@ -157,7 +157,7 @@ export function Pagination({
               <SelectTrigger
                 className={cn(
                   "h-8 w-[72px] border-border/80 bg-background shadow-none",
-                  compact && "h-7 w-[64px] text-xs",
+                  compact && "h-7 w-[64px] text-sm",
                 )}
               >
                 <SelectValue />
@@ -175,7 +175,7 @@ export function Pagination({
 
         <div
           className={cn(
-            "inline-flex items-center gap-0.5 rounded-lg border border-border/80 bg-background p-0.5 shadow-sm",
+            "inline-flex items-center gap-1 rounded-lg border border-border/80 bg-background p-1",
             compact && "gap-0",
           )}
           role="navigation"
@@ -200,7 +200,7 @@ export function Pagination({
             <ChevronLeft className="h-4 w-4" />
           </NavButton>
 
-          <div className="mx-0.5 hidden items-center gap-0.5 sm:flex">
+          <div className="mx-1 hidden items-center gap-1 sm:flex">
             {pageTokens.map((token) => {
               if (token === "ellipsis") {
                 ellipsisSeq += 1;
@@ -210,7 +210,7 @@ export function Pagination({
                     className="flex h-7 w-7 items-center justify-center text-muted-foreground"
                     aria-hidden
                   >
-                    <MoreHorizontal className="h-3.5 w-3.5" />
+                    <MoreHorizontal className="h-4 w-4" />
                   </span>
                 );
               }
@@ -222,9 +222,9 @@ export function Pagination({
                   variant={active ? "default" : "ghost"}
                   size="icon"
                   className={cn(
-                    "h-7 w-7 text-xs tabular-nums",
-                    compact && "h-6 w-6 text-[11px]",
-                    active && "pointer-events-none shadow-sm",
+                    "h-7 w-7 text-sm tabular-nums",
+                    compact && "h-6 w-6 text-sm",
+                    active && "pointer-events-none",
                   )}
                   onClick={() => go(token)}
                   aria-current={active ? "page" : undefined}
@@ -242,8 +242,8 @@ export function Pagination({
           {/* 窄屏：数字页码简化为「当前 / 总页」 */}
           <span
             className={cn(
-              "min-w-[3.5rem] px-1.5 text-center text-xs tabular-nums text-muted-foreground sm:hidden",
-              compact && "min-w-[3rem] text-[11px]",
+              "min-w-[3.5rem] px-2 text-center text-sm tabular-nums text-muted-foreground sm:hidden",
+              compact && "min-w-[3rem] text-sm",
             )}
           >
             {safePage} / {totalPages}

@@ -83,7 +83,7 @@ export function UserAssignOrderDialog({ open, onOpenChange, user, onDone }: Prop
           </DialogDescription>
         </DialogHeader>
         <div className="flex-1 min-h-0 overflow-y-auto space-y-3 px-6 py-4">
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label>{t("order.dialog.fields.subscriptionPlan")}</Label>
             <Select value={planId} onValueChange={setPlanId}>
               <SelectTrigger>
@@ -98,7 +98,7 @@ export function UserAssignOrderDialog({ open, onOpenChange, user, onDone }: Prop
               </SelectContent>
             </Select>
           </div>
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label>{t("order.dialog.fields.orderPeriod")}</Label>
             <Select value={period} onValueChange={setPeriod}>
               <SelectTrigger>
@@ -124,7 +124,7 @@ export function UserAssignOrderDialog({ open, onOpenChange, user, onDone }: Prop
               </SelectContent>
             </Select>
           </div>
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label>
               {t("order.dialog.fields.paymentAmount")} ({t("common.currency.yuan")})
             </Label>

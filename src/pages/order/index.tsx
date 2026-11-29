@@ -119,11 +119,11 @@ const typeKey: Record<number, string> = {
 
 /** 类型徽章样式：弱色区分，不抢状态列视觉 */
 const typeTone: Record<number, string> = {
-  1: "border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300",
-  2: "border-violet-500/30 bg-violet-500/10 text-violet-700 dark:text-violet-300",
-  3: "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300",
-  4: "border-cyan-500/30 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300",
-  5: "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+  1: "border-border/60 bg-muted/40 text-foreground",
+  2: "border-border/60 bg-muted/40 text-foreground",
+  3: "border-border/60 bg-muted/40 text-foreground",
+  4: "border-border/60 bg-muted/40 text-foreground",
+  5: "border-border/60 bg-muted/40 text-foreground",
 };
 
 const commissionKey: Record<number, string> = {
@@ -436,13 +436,13 @@ export function OrderListPage() {
 
       <div className="mb-4 space-y-2">
         {qs.user_id && (
-          <Badge variant="secondary" className="h-8 gap-1.5 pl-2.5 pr-1 font-normal">
+          <Badge variant="secondary" className="h-8 gap-2 pl-3 pr-1 font-normal">
             <span className="text-muted-foreground">{t("order.filter.userId")}</span>
             <span className="font-mono tabular-nums">{qs.user_id}</span>
             <button
               type="button"
               onClick={clearUserFilter}
-              className="ml-0.5 rounded-sm p-0.5 outline-none ring-offset-background hover:bg-muted focus:ring-1 focus:ring-ring"
+              className="ml-1 rounded-sm p-1 outline-none ring-offset-background hover:bg-muted focus:ring-1 focus:ring-ring"
               title={t("order.filter.clear")}
             >
               <X className="h-3 w-3" />
@@ -526,7 +526,7 @@ export function OrderListPage() {
             <Button
               variant="ghost"
               size="sm"
-              className="col-span-2 h-9 gap-1.5 justify-self-start text-muted-foreground sm:col-span-1"
+              className="col-span-2 h-9 gap-2 justify-self-start text-muted-foreground sm:col-span-1"
               onClick={clearAllFilters}
             >
               <FilterX className="h-4 w-4" />
@@ -620,7 +620,7 @@ export function OrderListPage() {
                   <Badge
                     variant="outline"
                     className={cn(
-                      "h-5 shrink-0 whitespace-nowrap border px-1.5 text-[11px] font-normal sm:px-2.5 sm:text-xs",
+                      "h-5 shrink-0 whitespace-nowrap border px-2 text-sm font-normal sm:px-3 sm:text-sm",
                       typeTone[o.type as number],
                     )}
                   >
@@ -632,10 +632,10 @@ export function OrderListPage() {
                 );
 
                 const statusBadge = (
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-2">
                     <span
                       className={cn(
-                        "h-1.5 w-1.5 shrink-0 rounded-full",
+                        "h-2 w-2 shrink-0 rounded-full",
                         statusDot[o.status as number] ?? "bg-muted-foreground",
                       )}
                     />
@@ -643,7 +643,7 @@ export function OrderListPage() {
                       variant={
                         statusVariant[o.status as number] ?? "secondary"
                       }
-                      className="h-5 shrink-0 whitespace-nowrap px-1.5 text-[11px] font-normal sm:px-2.5 sm:text-xs"
+                      className="h-5 shrink-0 whitespace-nowrap px-2 text-sm font-normal sm:px-3 sm:text-sm"
                     >
                       {t(
                         `order.status.${statusKey[o.status as number] ?? o.status}`,
@@ -667,7 +667,7 @@ export function OrderListPage() {
                     {email}
                   </button>
                 ) : o.user_id ? (
-                  <span className="font-mono text-xs text-muted-foreground">
+                  <span className="font-mono text-sm text-muted-foreground">
                     #{o.user_id}
                   </span>
                 ) : (
@@ -695,7 +695,7 @@ export function OrderListPage() {
                         <div className="flex min-w-0 items-center gap-1">
                           <button
                             type="button"
-                            className="max-w-[11rem] truncate font-mono text-xs text-primary underline-offset-2 hover:underline focus:outline-none focus:ring-1 focus:ring-ring rounded sm:max-w-none sm:whitespace-nowrap"
+                            className="max-w-[11rem] truncate font-mono text-sm text-primary underline-offset-2 hover:underline focus:outline-none focus:ring-1 focus:ring-ring rounded sm:max-w-none sm:whitespace-nowrap"
                             title={o.trade_no}
                             onClick={() => openDetail(o)}
                           >
@@ -720,11 +720,11 @@ export function OrderListPage() {
                             </TooltipContent>
                           </Tooltip>
                         </div>
-                        <p className="text-[11px] text-muted-foreground tabular-nums">
+                        <p className="text-sm text-muted-foreground tabular-nums">
                           {formatDate(o.created_at)}
                         </p>
                         {/* 窄屏：类型/状态/用户并入订单号列 */}
-                        <div className="flex flex-wrap items-center gap-1 pt-0.5 sm:hidden">
+                        <div className="flex flex-wrap items-center gap-1 pt-1 sm:hidden">
                           {typeBadge}
                           {statusBadge}
                         </div>
@@ -738,7 +738,7 @@ export function OrderListPage() {
                       <div className="max-w-[180px] truncate">{userCell}</div>
                     </TableCell>
                     <TableCell className="min-w-0 align-top sm:align-middle">
-                      <div className="min-w-0 space-y-0.5">
+                      <div className="min-w-0 space-y-1">
                         <p
                           className="line-clamp-2 text-sm font-medium sm:line-clamp-1 sm:truncate"
                           title={
@@ -749,19 +749,19 @@ export function OrderListPage() {
                           {o.plan?.name ||
                             (o.plan_id ? `#${o.plan_id}` : "—")}
                         </p>
-                        <p className="text-[11px] text-muted-foreground">
+                        <p className="text-sm text-muted-foreground">
                           {t(`order.period.${o.period}`, o.period)}
                         </p>
                       </div>
                     </TableCell>
                     <TableCell className="text-right align-top sm:align-middle">
-                      <div className="flex flex-col items-end gap-0.5">
+                      <div className="flex flex-col items-end gap-1">
                         <span className="tabular-nums text-sm font-semibold tracking-tight">
                           {formatCurrency(amount)}
                         </span>
                         {/* 窄屏：佣金并入金额列 */}
                         {hasCommission && (
-                          <span className="max-w-[6.5rem] truncate text-[11px] text-muted-foreground tabular-nums lg:hidden">
+                          <span className="max-w-[6.5rem] truncate text-sm text-muted-foreground tabular-nums lg:hidden">
                             {formatCurrency(commission)} ·{" "}
                             {t(
                               `order.commission.${commissionKey[o.commission_status as number] ?? o.commission_status}`,
@@ -798,7 +798,7 @@ export function OrderListPage() {
                         <span className="text-muted-foreground">—</span>
                       )}
                     </TableCell>
-                    <TableCell className="text-right align-top sm:align-middle">
+                    <TableCell className="text-right align-top transition-opacity sm:align-middle md:pointer-events-none md:opacity-0 md:group-hover:pointer-events-auto md:group-hover:opacity-100 md:group-focus-within:pointer-events-auto md:group-focus-within:opacity-100 md:has-[[data-state=open]]:pointer-events-auto md:has-[[data-state=open]]:opacity-100">
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                           <Button
@@ -1008,7 +1008,7 @@ export function OrderListPage() {
             <DialogTitle>{t("order.dialog.assignOrder")}</DialogTitle>
           </DialogHeader>
           <div className="flex-1 min-h-0 overflow-y-auto space-y-3 px-6 py-4">
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>{t("order.dialog.fields.userEmail")}</Label>
               <Input
                 value={addEmail}
@@ -1016,7 +1016,7 @@ export function OrderListPage() {
                 placeholder={t("order.dialog.placeholders.email")}
               />
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>{t("order.dialog.fields.subscriptionPlan")}</Label>
               <Select value={addPlanId} onValueChange={setAddPlanId}>
                 <SelectTrigger>
@@ -1033,7 +1033,7 @@ export function OrderListPage() {
                 </SelectContent>
               </Select>
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>{t("order.dialog.fields.orderPeriod")}</Label>
               <Select value={addPeriod} onValueChange={setAddPeriod}>
                 <SelectTrigger>
@@ -1050,7 +1050,7 @@ export function OrderListPage() {
                 </SelectContent>
               </Select>
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>
                 {t("order.dialog.fields.paymentAmount")} (
                 {t("common.currency.yuan")})
@@ -1117,10 +1117,10 @@ function OrderDetailDialog({
     {
       label: t("order.table.columns.status"),
       value: (
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-2">
           <span
             className={cn(
-              "h-1.5 w-1.5 shrink-0 rounded-full",
+              "h-2 w-2 shrink-0 rounded-full",
               statusDot[order.status as number] ?? "bg-muted-foreground",
             )}
           />
@@ -1280,19 +1280,19 @@ function OrderDetailDialog({
                 String(order.status),
               )}
             </Badge>
-            <span className="font-mono text-xs">#{order.trade_no}</span>
+            <span className="font-mono text-sm">#{order.trade_no}</span>
           </DialogDescription>
         </DialogHeader>
         <div className="flex-1 min-h-0 overflow-y-auto space-y-5 px-6 py-4">
           {sections.map((section) => (
             <div key={section.title} className="space-y-3">
-              <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+              <p className="text-sm font-medium uppercase tracking-wide text-muted-foreground">
                 {section.title}
               </p>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {section.fields.map((f) => (
                   <div key={f.label as string} className="space-y-1">
-                    <p className="text-xs text-muted-foreground">{f.label}</p>
+                    <p className="text-sm text-muted-foreground">{f.label}</p>
                     <div className="text-sm font-medium">{f.value ?? "—"}</div>
                   </div>
                 ))}

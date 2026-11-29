@@ -50,7 +50,14 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
         <TooltipProvider delayDuration={200}>
           <ThemeRoot>
             <RouterProvider router={router} />
-            <Toaster richColors position="top-right" closeButton />
+            {/* 提示下移，避免与弹窗顶部的关闭/操作按钮重叠；指针事件处理见 index.css */}
+            <Toaster
+              richColors
+              position="top-right"
+              closeButton
+              offset={{ top: 110 }}
+              mobileOffset={{ top: 110 }}
+            />
           </ThemeRoot>
         </TooltipProvider>
       </PluginProvider>

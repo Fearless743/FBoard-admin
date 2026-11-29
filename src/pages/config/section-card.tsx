@@ -41,13 +41,13 @@ export function SectionCard({
           <CardTitle className="flex items-center gap-2">
             <span>{title}</span>
             {showStatus && (
-              <span className="flex items-center gap-1 text-xs font-normal text-muted-foreground">
-                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              <span className="flex items-center gap-1 text-sm font-normal text-muted-foreground">
+                <Loader2 className="h-4 w-4 animate-spin" />
                 {t("settings.common.saving")}
               </span>
             )}
             {!showStatus && dirty && (
-              <span className="h-1.5 w-1.5 rounded-full bg-amber-500" aria-label="unsaved" />
+              <span className="h-2 w-2 rounded-full bg-amber-500" aria-label="unsaved" />
             )}
           </CardTitle>
           {description && <CardDescription>{description}</CardDescription>}

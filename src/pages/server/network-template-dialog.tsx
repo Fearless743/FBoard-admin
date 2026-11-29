@@ -59,11 +59,11 @@ export function NetworkTemplateDialog({ open, onOpenChange, protocol, onApply }:
                 <div className="space-y-1 min-w-0">
                   <div className="flex items-center gap-2">
                     <span className="text-sm font-medium">{t(tmpl.labelKey)}</span>
-                    <Badge variant="outline" className="text-[10px]">
+                    <Badge variant="outline" className="text-sm">
                       {protocol}
                     </Badge>
                   </div>
-                  <p className="text-xs text-muted-foreground">{t(tmpl.descriptionKey)}</p>
+                  <p className="text-sm text-muted-foreground">{t(tmpl.descriptionKey)}</p>
                 </div>
                 <Button
                   size="sm"

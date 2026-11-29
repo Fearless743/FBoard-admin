@@ -22,7 +22,7 @@ export function SaveIndicator({ status, savedAt, className }: SaveIndicatorProps
 
   if (status === "saving") {
     return (
-      <span className={cn("inline-flex items-center gap-1.5 text-xs text-muted-foreground", className)}>
+      <span className={cn("inline-flex items-center gap-2 text-sm text-muted-foreground", className)}>
         <Loader2 className="h-3 w-3 animate-spin" />
         {t("settings.common.saving")}
       </span>
@@ -30,7 +30,7 @@ export function SaveIndicator({ status, savedAt, className }: SaveIndicatorProps
   }
   if (status === "error") {
     return (
-      <span className={cn("inline-flex items-center gap-1.5 text-xs text-destructive", className)}>
+      <span className={cn("inline-flex items-center gap-2 text-sm text-destructive", className)}>
         <CircleAlert className="h-3 w-3" />
         {t("settings.common.save_error")}
       </span>
@@ -43,7 +43,7 @@ export function SaveIndicator({ status, savedAt, className }: SaveIndicatorProps
         ? t("settings.common.autoSaved")
         : t("settings.common.saved_at", { seconds: delta });
     return (
-      <span className={cn("inline-flex items-center gap-1.5 text-xs text-muted-foreground", className)}>
+      <span className={cn("inline-flex items-center gap-2 text-sm text-muted-foreground", className)}>
         <Check className="h-3 w-3 text-emerald-500" />
         {label}
       </span>

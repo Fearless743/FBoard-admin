@@ -225,7 +225,7 @@ export function KnowledgeListPage() {
                     <Badge variant="outline">{k.category || "—"}</Badge>
                   </TableCell>
                   <TableCell className="text-right">
-                    <div className="flex items-center justify-end gap-1">
+                    <div className="flex items-center justify-end gap-1 transition-opacity md:pointer-events-none md:opacity-0 md:group-hover:pointer-events-auto md:group-hover:opacity-100 md:group-focus-within:pointer-events-auto md:group-focus-within:opacity-100 md:has-[[data-state=open]]:pointer-events-auto md:has-[[data-state=open]]:opacity-100">
                       <Button
                         size="icon"
                         variant="ghost"
@@ -382,7 +382,7 @@ function KnowledgeFormDialog({
               <Skeleton className="h-10 w-full" />
             </div>
           ) : (<>
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label>{t("knowledge.form.title")}</Label>
             <Input
               value={title}
@@ -391,7 +391,7 @@ function KnowledgeFormDialog({
             />
           </div>
           <div className="grid grid-cols-2 gap-2">
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>{t("knowledge.form.category")}</Label>
               <Input
                 value={category}
@@ -399,7 +399,7 @@ function KnowledgeFormDialog({
                 placeholder={t("knowledge.form.categoryPlaceholder")}
               />
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>{t("knowledge.form.language")}</Label>
               <Select value={language} onValueChange={setLanguage}>
                 <SelectTrigger>
@@ -415,7 +415,7 @@ function KnowledgeFormDialog({
               </Select>
             </div>
           </div>
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label>{t("knowledge.form.content")}</Label>
             <div className="knowledge-editor">
               <Suspense fallback={<Skeleton className="h-[300px] w-full" />}>

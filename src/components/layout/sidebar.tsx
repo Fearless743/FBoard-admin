@@ -75,11 +75,11 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void } = {}) {
   return (
     <aside className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
       {/* Logo / 站点名 */}
-      <div className="flex h-16 items-center gap-2.5 border-b border-sidebar-border px-5">
+      <div className="flex h-16 items-center gap-3 border-b border-sidebar-border px-5">
         <Link
           to={adminPath("dashboard")}
           onClick={onNavigate}
-          className="flex items-center gap-2.5"
+          className="flex items-center gap-3"
         >
           <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary ring-1 ring-primary/20">
             {logo ? (
@@ -93,7 +93,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void } = {}) {
       </div>
 
       {/* 导航列表 */}
-      <nav ref={navRef} className="flex-1 space-y-1.5 overflow-y-auto px-3 py-4">
+      <nav ref={navRef} className="flex-1 space-y-2 overflow-y-auto px-3 py-4">
         {groups.map((group) => {
           // 单项分组不显示分组标题
           if (group.items.length === 1) {
@@ -113,7 +113,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void } = {}) {
               <CollapsibleTrigger asChild>
                 <button
                   onClick={() => toggleGroup(group.key)}
-                  className="flex w-full items-center justify-between rounded-md px-3 py-2 text-xs font-medium uppercase tracking-wider text-muted-foreground/70 transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground"
+                  className="flex w-full items-center justify-between rounded-md px-3 py-2 text-sm font-medium uppercase tracking-wider text-muted-foreground/70 transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground"
                 >
                   <span>{navGroupLabel(t, group)}</span>
                   <ChevronDown
@@ -141,7 +141,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void } = {}) {
       </nav>
 
       {/* 底部版本信息 */}
-      <div className="border-t border-sidebar-border px-5 py-3 text-xs text-muted-foreground">
+      <div className="border-t border-sidebar-border px-5 py-3 text-sm text-muted-foreground">
         <PluginSlot name="sidebar.bottom" className="mb-2" />
         <div className="flex items-center justify-between gap-2">
           <span className="truncate font-medium text-sidebar-foreground">{siteName}</span>
@@ -183,7 +183,7 @@ function SidebarItem({
   const className = cn(
     "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
     active
-      ? "bg-primary text-primary-foreground shadow-sm"
+      ? "bg-primary text-primary-foreground"
       : "text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-foreground"
   );
 

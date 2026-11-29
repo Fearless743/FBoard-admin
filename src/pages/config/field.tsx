@@ -33,7 +33,7 @@ export function FieldRow({ field, value, onChange, disabled }: BaseProps) {
         <div className="space-y-1 pr-4">
           <Label className="text-sm font-medium">{field.label}</Label>
           {field.description && (
-            <p className="text-xs text-muted-foreground">{field.description}</p>
+            <p className="text-sm text-muted-foreground">{field.description}</p>
           )}
         </div>
         {body}
@@ -41,11 +41,11 @@ export function FieldRow({ field, value, onChange, disabled }: BaseProps) {
     );
   }
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-2">
       <Label className="text-sm font-medium">{field.label}</Label>
       {body}
       {field.description && (
-        <p className="text-xs text-muted-foreground">{field.description}</p>
+        <p className="text-sm text-muted-foreground">{field.description}</p>
       )}
     </div>
   );
@@ -80,7 +80,7 @@ export function SwitchGroup({
         <div className="space-y-1 pr-4">
           <Label className="text-sm font-medium">{label}</Label>
           {description && (
-            <p className="text-xs text-muted-foreground">{description}</p>
+            <p className="text-sm text-muted-foreground">{description}</p>
           )}
         </div>
         <Switch checked={checked} onCheckedChange={onChange} disabled={disabled} />
@@ -142,7 +142,7 @@ function renderControl(props: BaseProps) {
           placeholder={field.placeholder}
           disabled={disabled}
           rows={field.rows ?? 6}
-          className="font-mono text-xs"
+          className="font-mono text-sm"
           onChange={(e) => onChange(e.target.value)}
         />
       );
@@ -244,14 +244,14 @@ function TagsField({ value, placeholder, disabled, onChange }: TagsFieldProps) {
         </Button>
       </div>
       {value.length > 0 && (
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-2">
           {value.map((tag, i) => (
             <Badge key={`${tag}-${i}`} variant="secondary" className="gap-1 pr-1">
               {tag}
               {!disabled && (
                 <button
                   type="button"
-                  className="ml-0.5 rounded-sm p-0.5 hover:bg-muted-foreground/20"
+                  className="ml-1 rounded-sm p-1 hover:bg-muted-foreground/20"
                   onClick={() => remove(i)}
                 >
                   <X className="h-3 w-3" />
@@ -297,19 +297,19 @@ function JsonField({ value, placeholder, disabled, onChange }: JsonFieldProps) {
   };
 
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-2">
       <Textarea
         value={text}
         placeholder={placeholder ?? '{"key": "value"}'}
         disabled={disabled}
         rows={10}
-        className={cn("font-mono text-xs", error && "border-destructive")}
+        className={cn("font-mono text-sm", error && "border-destructive")}
         onChange={(e) => setText(e.target.value)}
         onBlur={apply}
       />
-      {error && <p className="text-xs text-destructive">{error}</p>}
+      {error && <p className="text-sm text-destructive">{error}</p>}
       {busy && (
-        <p className="flex items-center gap-1 text-xs text-muted-foreground">
+        <p className="flex items-center gap-1 text-sm text-muted-foreground">
           <Loader2 className="h-3 w-3 animate-spin" /> parsing...
         </p>
       )}

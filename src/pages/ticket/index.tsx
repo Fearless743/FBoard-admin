@@ -460,7 +460,7 @@ export function TicketListPage() {
                   tk.status === 1 ? (
                     <Badge
                       variant="secondary"
-                      className="h-5 shrink-0 whitespace-nowrap px-1.5 text-[11px] font-normal sm:px-2.5 sm:text-xs"
+                      className="h-5 shrink-0 whitespace-nowrap px-2 text-sm font-normal sm:px-3 sm:text-sm"
                     >
                       {t("ticket.status.closed")}
                     </Badge>
@@ -469,7 +469,7 @@ export function TicketListPage() {
                       variant={
                         tk.reply_status === 1 ? "success" : "destructive"
                       }
-                      className="h-5 shrink-0 whitespace-nowrap px-1.5 text-[11px] font-normal sm:px-2.5 sm:text-xs"
+                      className="h-5 shrink-0 whitespace-nowrap px-2 text-sm font-normal sm:px-3 sm:text-sm"
                     >
                       {tk.reply_status === 1
                         ? t("ticket.status.replied")
@@ -480,7 +480,7 @@ export function TicketListPage() {
                   <Badge
                     variant="outline"
                     className={cn(
-                      "h-5 shrink-0 whitespace-nowrap px-1.5 text-[11px] font-normal sm:px-2.5 sm:text-xs",
+                      "h-5 shrink-0 whitespace-nowrap px-2 text-sm font-normal sm:px-3 sm:text-sm",
                       levelBadgeClass(tk.level),
                     )}
                   >
@@ -492,6 +492,7 @@ export function TicketListPage() {
                   <TableRow
                     key={tk.id}
                     className={cn(
+                      "group",
                       tk.status !== 1 &&
                         tk.reply_status !== 1 &&
                         "bg-destructive/[0.02]",
@@ -508,7 +509,7 @@ export function TicketListPage() {
                       <IdBadge id={tk.id} compact />
                     </TableCell>
                     <TableCell className="min-w-0 font-medium">
-                      <div className="space-y-1.5">
+                      <div className="space-y-2">
                         <span className="line-clamp-2 break-words sm:line-clamp-1 sm:truncate">
                           {tk.subject}
                         </span>
@@ -525,11 +526,11 @@ export function TicketListPage() {
                     <TableCell className="hidden sm:table-cell">
                       {statusBadge}
                     </TableCell>
-                    <TableCell className="hidden text-xs text-muted-foreground tabular-nums md:table-cell">
+                    <TableCell className="hidden text-sm text-muted-foreground tabular-nums md:table-cell">
                       {formatDate(tk.updated_at)}
                     </TableCell>
                     <TableCell className="text-right align-top sm:align-middle">
-                      <div className="flex justify-end gap-0.5 sm:gap-1">
+                      <div className="flex justify-end gap-1 transition-opacity sm:gap-1 md:pointer-events-none md:opacity-0 md:group-hover:pointer-events-auto md:group-hover:opacity-100 md:group-focus-within:pointer-events-auto md:group-focus-within:opacity-100 md:has-[[data-state=open]]:pointer-events-auto md:has-[[data-state=open]]:opacity-100">
                         <Button
                           size="icon"
                           variant="ghost"
@@ -590,12 +591,12 @@ export function TicketListPage() {
               className={cn(
                 "flex min-h-0 flex-col border-r bg-background transition-all duration-200",
                 // 桌面：宽度伸缩
-                "md:relative md:z-auto md:shrink-0 md:bg-muted/20 md:shadow-none",
+                "md:relative md:z-auto md:shrink-0 md:bg-muted/20",
                 sidebarOpen
                   ? "md:w-[280px]"
                   : "md:w-0 md:overflow-hidden md:border-r-0",
                 // 手机：绝对定位叠在聊天区上
-                "absolute inset-y-0 left-0 z-20 w-[min(280px,85vw)] shadow-xl md:static",
+                "absolute inset-y-0 left-0 z-20 w-[min(280px,85vw)] md:static",
                 sidebarOpen
                   ? "translate-x-0"
                   : "pointer-events-none -translate-x-full md:pointer-events-auto md:translate-x-0",
@@ -603,7 +604,7 @@ export function TicketListPage() {
             >
               <div className="shrink-0 space-y-2 border-b px-3 py-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-medium text-muted-foreground">
+                  <span className="text-sm font-medium text-muted-foreground">
                     {t("ticket.list.title")}
                     <span className="ml-1 tabular-nums text-foreground/70">
                       ({total})
@@ -617,22 +618,22 @@ export function TicketListPage() {
                     onClick={() => setSidebarOpen(false)}
                     aria-label={t("ticket.list.collapse")}
                   >
-                    <X className="h-3.5 w-3.5" />
+                    <X className="h-4 w-4" />
                   </Button>
                 </div>
                 <div className="relative">
-                  <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
                     value={sidebarSearch}
                     onChange={(e) => setSidebarSearch(e.target.value)}
                     placeholder={t("ticket.list.search_placeholder")}
-                    className="h-8 bg-background pl-8 text-xs md:bg-background"
+                    className="h-8 bg-background pl-8 text-sm md:bg-background"
                   />
                 </div>
               </div>
               <div className="flex-1 overflow-y-auto">
                 {sidebarList.length === 0 ? (
-                  <div className="px-3 py-8 text-center text-xs text-muted-foreground">
+                  <div className="px-3 py-8 text-center text-sm text-muted-foreground">
                     {t("ticket.list.no_tickets")}
                   </div>
                 ) : (
@@ -644,7 +645,7 @@ export function TicketListPage() {
                         key={tk.id}
                         type="button"
                         className={cn(
-                          "w-full border-b px-3 py-2.5 text-left transition-colors",
+                          "w-full border-b px-3 py-3 text-left transition-colors",
                           "hover:bg-muted/60 focus-visible:bg-muted/60 focus-visible:outline-none",
                           active && "bg-muted",
                           unreplied && !active && "bg-destructive/[0.03]",
@@ -663,12 +664,12 @@ export function TicketListPage() {
                           void openTicket(tk);
                         }}
                       >
-                        <div className="mb-1 flex items-center gap-1.5">
+                        <div className="mb-1 flex items-center gap-2">
                           <IdBadge id={tk.id} compact />
                           {tk.status === 1 ? (
                             <Badge
                               variant="secondary"
-                              className="h-4 px-1 py-0 text-[10px] font-normal"
+                              className="h-4 px-1 py-0 text-sm font-normal"
                             >
                               {t("ticket.status.closed")}
                             </Badge>
@@ -677,7 +678,7 @@ export function TicketListPage() {
                               variant={
                                 tk.reply_status === 1 ? "success" : "destructive"
                               }
-                              className="h-4 px-1 py-0 text-[10px] font-normal"
+                              className="h-4 px-1 py-0 text-sm font-normal"
                             >
                               {tk.reply_status === 1
                                 ? t("ticket.status.replied")
@@ -687,7 +688,7 @@ export function TicketListPage() {
                           <Badge
                             variant="outline"
                             className={cn(
-                              "ml-auto h-4 px-1 py-0 text-[10px] font-normal",
+                              "ml-auto h-4 px-1 py-0 text-sm font-normal",
                               levelBadgeClass(tk.level),
                             )}
                           >
@@ -702,7 +703,7 @@ export function TicketListPage() {
                         >
                           {tk.subject}
                         </p>
-                        <p className="mt-0.5 truncate text-[11px] text-muted-foreground tabular-nums">
+                        <p className="mt-1 truncate text-sm text-muted-foreground tabular-nums">
                           {tk.user_email || formatDate(tk.updated_at)}
                         </p>
                       </button>
@@ -715,15 +716,15 @@ export function TicketListPage() {
             {/* 右侧：聊天区 */}
             <div className="flex min-h-0 min-w-0 flex-1 flex-col">
               {/* 头部 */}
-              <div className="shrink-0 border-b bg-background/80 px-3 py-2.5 backdrop-blur supports-[backdrop-filter]:bg-background/60 sm:px-5 sm:py-3">
-                <div className="flex items-start gap-1.5 pr-8 sm:gap-2">
+              <div className="shrink-0 border-b bg-background/80 px-3 py-3 backdrop-blur supports-[backdrop-filter]:bg-background/60 sm:px-5 sm:py-3">
+                <div className="flex items-start gap-2 pr-8 sm:gap-2">
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <Button
                         type="button"
                         size="icon"
                         variant="ghost"
-                        className="mt-0.5 h-8 w-8 shrink-0"
+                        className="mt-1 h-8 w-8 shrink-0"
                         onClick={() => setSidebarOpen((v) => !v)}
                       >
                         {sidebarOpen ? (
@@ -741,7 +742,7 @@ export function TicketListPage() {
                   </Tooltip>
 
                   <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <div className="flex flex-wrap items-center gap-2 sm:gap-2">
                       <DialogTitle className="line-clamp-2 text-sm leading-snug sm:line-clamp-1 sm:truncate sm:text-lg">
                         {viewing?.subject}
                       </DialogTitle>
@@ -782,8 +783,8 @@ export function TicketListPage() {
                         </>
                       )}
                     </div>
-                    <DialogDescription className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
-                      <span className="inline-flex max-w-full items-center gap-1.5 font-mono">
+                    <DialogDescription className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+                      <span className="inline-flex max-w-full items-center gap-2 font-mono">
                         <User className="h-3 w-3 shrink-0 text-muted-foreground" />
                         <span className="truncate">{currentEmail}</span>
                       </span>
@@ -811,7 +812,7 @@ export function TicketListPage() {
                     </DialogDescription>
                   </div>
 
-                  <div className="flex shrink-0 items-center gap-0.5">
+                  <div className="flex shrink-0 items-center gap-1">
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <Button
@@ -865,10 +866,10 @@ export function TicketListPage() {
                         type="button"
                         variant="outline"
                         size="sm"
-                        className="ml-0.5 h-8 gap-1.5 border-destructive/30 px-2 text-destructive hover:bg-destructive/10 hover:text-destructive sm:ml-1 sm:px-3"
+                        className="ml-1 h-8 gap-2 border-destructive/30 px-2 text-destructive hover:bg-destructive/10 hover:text-destructive sm:ml-1 sm:px-3"
                         onClick={() => setClosing(viewing)}
                       >
-                        <X className="h-3.5 w-3.5" />
+                        <X className="h-4 w-4" />
                         <span className="hidden sm:inline">
                           {t("ticket.actions.close_ticket")}
                         </span>
@@ -877,25 +878,25 @@ export function TicketListPage() {
                   </div>
                 </div>
                 {/* 手机端次要操作：流量 / 订单 */}
-                <div className="mt-2 flex items-center gap-1.5 pl-9 sm:hidden">
+                <div className="mt-2 flex items-center gap-2 pl-9 sm:hidden">
                   <Button
                     type="button"
                     size="sm"
                     variant="outline"
-                    className="h-7 gap-1 px-2 text-xs"
+                    className="h-7 gap-1 px-2 text-sm"
                     onClick={() => setShowTrafficRecords(true)}
                   >
-                    <Activity className="h-3.5 w-3.5" />
+                    <Activity className="h-4 w-4" />
                     {t("ticket.detail.traffic_records")}
                   </Button>
                   <Button
                     type="button"
                     size="sm"
                     variant="outline"
-                    className="h-7 gap-1 px-2 text-xs"
+                    className="h-7 gap-1 px-2 text-sm"
                     onClick={() => setShowOrders(true)}
                   >
-                    <ClipboardList className="h-3.5 w-3.5" />
+                    <ClipboardList className="h-4 w-4" />
                     {t("ticket.detail.order_records")}
                   </Button>
                 </div>
@@ -904,7 +905,7 @@ export function TicketListPage() {
               {/* 消息区 */}
               <div
                 ref={messagesRef}
-                className="flex-1 space-y-3 overflow-y-auto bg-gradient-to-b from-muted/15 to-background px-4 py-4 sm:px-5"
+                className="flex-1 space-y-3 overflow-y-auto bg-background px-4 py-4 sm:px-5"
               >
                 {detailLoading ? (
                   <div className="space-y-4 py-2">
@@ -938,7 +939,7 @@ export function TicketListPage() {
                       >
                         <div
                           className={cn(
-                            "max-w-[min(85%,36rem)] px-3.5 py-2.5 text-sm shadow-sm",
+                            "max-w-[min(85%,36rem)] px-4 py-3 text-sm",
                             isBot
                               ? "rounded-2xl rounded-tl-sm border border-primary/25 bg-primary/5 text-foreground"
                               : isAdmin
@@ -947,7 +948,7 @@ export function TicketListPage() {
                           )}
                         >
                           {(isBot || !isAdmin) && (
-                            <div className="mb-1 flex items-center gap-1.5 text-[11px] font-medium opacity-80">
+                            <div className="mb-1 flex items-center gap-2 text-sm font-medium opacity-80">
                               {isBot ? (
                                 <>
                                   <Bot className="h-3 w-3" />
@@ -959,7 +960,7 @@ export function TicketListPage() {
                             </div>
                           )}
                           {isAdmin && !isBot && (
-                            <div className="mb-1 text-right text-[11px] font-medium opacity-70">
+                            <div className="mb-1 text-right text-sm font-medium opacity-70">
                               {t("ticket.detail.sender_admin")}
                             </div>
                           )}
@@ -988,7 +989,7 @@ export function TicketListPage() {
                                   type="button"
                                   size="sm"
                                   variant="secondary"
-                                  className="h-7 px-2 text-xs"
+                                  className="h-7 px-2 text-sm"
                                   onClick={cancelEditMessage}
                                   disabled={savingMessage}
                                 >
@@ -997,12 +998,12 @@ export function TicketListPage() {
                                 <Button
                                   type="button"
                                   size="sm"
-                                  className="h-7 px-2 text-xs"
+                                  className="h-7 px-2 text-sm"
                                   onClick={() => void saveEditedMessage()}
                                   disabled={savingMessage || !editingMessageText.trim()}
                                 >
                                   {savingMessage && (
-                                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                                    <Loader2 className="h-4 w-4 animate-spin" />
                                   )}
                                   {t("ticket.detail.message.save")}
                                 </Button>
@@ -1022,7 +1023,7 @@ export function TicketListPage() {
                           )}
                           <div
                             className={cn(
-                              "mt-1.5 flex items-center gap-2 text-[10px] tabular-nums opacity-60",
+                              "mt-2 flex items-center gap-2 text-sm tabular-nums opacity-60",
                               isAdmin ? "justify-end" : "justify-start",
                             )}
                           >
@@ -1034,7 +1035,7 @@ export function TicketListPage() {
                               <>
                                 <button
                                   type="button"
-                                  className="inline-flex items-center gap-0.5 transition-opacity hover:opacity-100"
+                                  className="inline-flex items-center gap-1 transition-opacity hover:opacity-100"
                                   title={t("ticket.detail.message.edit")}
                                   onClick={() => beginEditMessage(msg)}
                                 >
@@ -1043,7 +1044,7 @@ export function TicketListPage() {
                                 </button>
                                 <button
                                   type="button"
-                                  className="inline-flex items-center gap-0.5 transition-opacity hover:opacity-100"
+                                  className="inline-flex items-center gap-1 transition-opacity hover:opacity-100"
                                   title={t("ticket.detail.message.recall")}
                                   onClick={() => setRecallingMessage(msg)}
                                 >
@@ -1072,7 +1073,7 @@ export function TicketListPage() {
               {/* 输入区 */}
               <div className="shrink-0 border-t bg-background p-3 sm:p-4">
                 {isClosed && (
-                  <div className="mb-2.5 rounded-md border border-amber-500/25 bg-amber-500/10 px-3 py-1.5 text-center text-xs text-amber-800 dark:text-amber-200">
+                  <div className="mb-3 rounded-md border border-amber-500/25 bg-amber-500/10 px-3 py-2 text-center text-sm text-amber-800 dark:text-amber-200">
                     {t("ticket.detail.input.closed_hint")}
                   </div>
                 )}
@@ -1080,7 +1081,7 @@ export function TicketListPage() {
                   <Textarea
                     ref={replyRef}
                     rows={1}
-                    className="min-h-[44px] max-h-40 flex-1 resize-none py-2.5 leading-relaxed"
+                    className="min-h-[44px] max-h-40 flex-1 resize-none py-3 leading-relaxed"
                     placeholder={
                       isClosed
                         ? t("ticket.detail.input.closed_reply_placeholder")
@@ -1096,7 +1097,7 @@ export function TicketListPage() {
                   />
                   <Button
                     type="button"
-                    className="h-11 shrink-0 gap-1.5 px-4"
+                    className="h-11 shrink-0 gap-2 px-4"
                     onClick={() => void doReply()}
                     disabled={replying || !reply.trim()}
                   >
@@ -1112,7 +1113,7 @@ export function TicketListPage() {
                     </span>
                   </Button>
                 </div>
-                <p className="mt-1.5 hidden text-[11px] text-muted-foreground sm:block">
+                <p className="mt-2 hidden text-sm text-muted-foreground sm:block">
                   {t("ticket.detail.input.shortcut_hint")}
                 </p>
               </div>
@@ -1290,7 +1291,7 @@ function OrderRecordsView({ userId }: { userId?: number }) {
         <TableBody>
           {list.map((o) => (
             <TableRow key={o.id}>
-              <TableCell className="font-mono text-xs whitespace-nowrap">
+              <TableCell className="font-mono text-sm whitespace-nowrap">
                 <button
                   type="button"
                   className="text-left text-primary underline-offset-2 hover:underline focus:outline-none focus:ring-1 focus:ring-ring rounded"
@@ -1311,7 +1312,7 @@ function OrderRecordsView({ userId }: { userId?: number }) {
               <TableCell>
                 {o.plan?.name || (o.plan_id ? `#${o.plan_id}` : "—")}
               </TableCell>
-              <TableCell className="text-xs">
+              <TableCell className="text-sm">
                 {t(`order.period.${o.period}`, o.period)}
               </TableCell>
               <TableCell>
@@ -1332,7 +1333,7 @@ function OrderRecordsView({ userId }: { userId?: number }) {
                   )}
                 </Badge>
               </TableCell>
-              <TableCell className="text-xs tabular-nums">
+              <TableCell className="text-sm tabular-nums">
                 {formatDate(o.created_at)}
               </TableCell>
             </TableRow>

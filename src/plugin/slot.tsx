@@ -37,7 +37,7 @@ class ExtensionErrorBoundary extends Component<
   render() {
     if (this.state.error) {
       return (
-        <div className="rounded-md border border-destructive/40 bg-destructive/5 px-3 py-2 text-xs text-destructive">
+        <div className="rounded-md border border-destructive/40 bg-destructive/5 px-3 py-2 text-sm text-destructive">
           插件控件 {this.props.extensionId} 渲染失败：{this.state.error.message}
         </div>
       );
@@ -90,7 +90,7 @@ function ButtonContribution({ extension }: { extension: AdminUiExtension }) {
       disabled={loading}
       onClick={() => void handleClick()}
     >
-      {Icon && <Icon className="mr-1.5 h-4 w-4" />}
+      {Icon && <Icon className="mr-2 h-4 w-4" />}
       {label}
     </Button>
   );
@@ -135,7 +135,7 @@ export function ExtensionRenderer({
       : undefined;
     if (!PluginComponent) {
       node = import.meta.env.DEV ? (
-        <div className="rounded-md border border-dashed px-3 py-2 text-xs text-muted-foreground">
+        <div className="rounded-md border border-dashed px-3 py-2 text-sm text-muted-foreground">
           插件控件 {extension.component} 未注册（脚本未加载或未调用 registerExtension）
         </div>
       ) : null;

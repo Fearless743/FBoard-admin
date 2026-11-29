@@ -179,7 +179,7 @@ export function SimpleAreaChart({ data, gradientId = "areaGradient", formatter }
               strokeWidth={1}
               strokeDasharray="3 3"
             />
-            <text x={pad.l - 8} y={gl.y + 4} textAnchor="end" fill={AXIS_COLOR} fontSize={12}>
+            <text x={pad.l - 8} y={gl.y + 4} textAnchor="end" fill={AXIS_COLOR} fontSize={14}>
               {gl.label}
             </text>
           </g>
@@ -187,7 +187,7 @@ export function SimpleAreaChart({ data, gradientId = "areaGradient", formatter }
 
         {/* x-axis labels */}
         {xLabels.map(({ d, i }) => (
-          <text key={i} x={xScale(i)} y={h - 6} textAnchor="middle" fill={AXIS_COLOR} fontSize={12}>
+          <text key={i} x={xScale(i)} y={h - 6} textAnchor="middle" fill={AXIS_COLOR} fontSize={14}>
             {d.date}
           </text>
         ))}
@@ -256,7 +256,7 @@ export function SimpleAreaChart({ data, gradientId = "areaGradient", formatter }
                   border: "1px solid hsl(var(--border))",
                   borderRadius: "8px",
                   padding: "8px 12px",
-                  fontSize: 13,
+                  fontSize: 14,
                   color: "hsl(var(--popover-foreground))",
                   pointerEvents: "none",
                   boxShadow: "0 4px 12px rgba(0,0,0,0.08)",

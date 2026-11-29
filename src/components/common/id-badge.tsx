@@ -10,13 +10,13 @@ interface IdBadgeProps {
 export function IdBadge({ id, compact = false, className }: IdBadgeProps) {
   if (compact) {
     return (
-      <Badge variant="outline" className={cn("whitespace-nowrap text-[10px] px-1 py-0 font-mono", className)}>
+      <Badge variant="outline" className={cn("whitespace-nowrap text-sm px-1 py-0 font-mono", className)}>
         {id}
       </Badge>
     );
   }
   return (
-    <Badge variant="outline" className={cn("whitespace-nowrap font-mono text-xs", className)}>
+    <Badge variant="outline" className={cn("whitespace-nowrap font-mono text-sm", className)}>
       {id}
     </Badge>
   );

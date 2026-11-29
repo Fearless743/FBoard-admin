@@ -243,7 +243,7 @@ function TemplatesPanel() {
                       <Badge variant="outline">{t(`giftCard.types.${g.type}`)}</Badge>
                     </TableCell>
                     <TableCell className="text-right">
-                      <div className="flex items-center justify-end gap-1">
+                      <div className="flex items-center justify-end gap-1 transition-opacity md:pointer-events-none md:opacity-0 md:group-hover:pointer-events-auto md:group-hover:opacity-100 md:group-focus-within:pointer-events-auto md:group-focus-within:opacity-100 md:has-[[data-state=open]]:pointer-events-auto md:has-[[data-state=open]]:opacity-100">
                         <Button
                           size="icon"
                           variant="ghost"
@@ -519,11 +519,11 @@ function TemplateFormDialog({
 
           <CollapsibleSection title={t("giftCard.template.form.name.label") + " / " + t("giftCard.template.form.type.label")} defaultOpen>
             <div className="space-y-3">
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <Label>{t("giftCard.template.form.name.label")}</Label>
                 <Input value={name} onChange={(e) => setName(e.target.value)} placeholder={t("giftCard.template.form.name.placeholder")} />
               </div>
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <Label>{t("giftCard.template.form.type.label")}</Label>
                 <Select value={String(type)} onValueChange={(v) => setType(Number(v) as 1 | 2 | 3)}>
                   <SelectTrigger><SelectValue /></SelectTrigger>
@@ -534,7 +534,7 @@ function TemplateFormDialog({
                   </SelectContent>
                 </Select>
               </div>
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <Label>{t("giftCard.template.form.description.label")}</Label>
                 <Textarea value={description} onChange={(e) => setDescription(e.target.value)} placeholder={t("giftCard.template.form.description.placeholder")} />
               </div>
@@ -548,21 +548,21 @@ function TemplateFormDialog({
           <CollapsibleSection title={t("giftCard.template.form.rewards.title")} defaultOpen>
             <div className="space-y-3">
               <div className="grid grid-cols-2 gap-3">
-                <div className="space-y-1.5">
+                <div className="space-y-2">
                   <Label>{t("giftCard.template.form.rewards.balance.label")}</Label>
                   <Input type="number" value={balanceReward} onChange={(e) => setBalanceReward(Number(e.target.value))} />
                 </div>
-                <div className="space-y-1.5">
+                <div className="space-y-2">
                   <Label>{t("giftCard.template.form.rewards.transfer_enable.short_label")} (GB)</Label>
                   <Input type="number" value={transferReward} onChange={(e) => setTransferReward(Number(e.target.value))} />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
-                <div className="space-y-1.5">
+                <div className="space-y-2">
                   <Label>{t("giftCard.template.form.rewards.expire_days.label")}</Label>
                   <Input type="number" value={expireDays} onChange={(e) => setExpireDays(Number(e.target.value))} />
                 </div>
-                <div className="space-y-1.5">
+                <div className="space-y-2">
                   <Label>{t("giftCard.template.form.rewards.device_limit.short_label")}</Label>
                   <Input type="number" value={deviceLimit} onChange={(e) => setDeviceLimit(Number(e.target.value))} />
                 </div>
@@ -571,13 +571,13 @@ function TemplateFormDialog({
                 <Label className="text-sm font-normal">{t("giftCard.template.form.rewards.reset_package.description")}</Label>
                 <Switch checked={resetPackage} onCheckedChange={setResetPackage} />
               </div>
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <Label>{t("giftCard.template.form.rewards.invite_reward_rate.label")}</Label>
                 <Input type="number" step="0.01" min={0} max={1} value={inviteRate} onChange={(e) => setInviteRate(Number(e.target.value))} />
               </div>
               {type === 2 && (
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="space-y-1.5">
+                  <div className="space-y-2">
                     <Label>{t("giftCard.template.form.rewards.plan_id.label")}</Label>
                     <Select value={planId} onValueChange={setPlanId}>
                       <SelectTrigger><SelectValue placeholder={t("giftCard.template.form.rewards.plan_id.placeholder")} /></SelectTrigger>
@@ -588,7 +588,7 @@ function TemplateFormDialog({
                       </SelectContent>
                     </Select>
                   </div>
-                  <div className="space-y-1.5">
+                  <div className="space-y-2">
                     <Label>{t("giftCard.template.form.rewards.plan_validity_days.label")}</Label>
                     <Input type="number" value={planValidityDays} onChange={(e) => setPlanValidityDays(Number(e.target.value))} />
                   </div>
@@ -603,11 +603,11 @@ function TemplateFormDialog({
                   </div>
                   {randomRewards.map((item, i) => (
                     <div key={i} className="grid grid-cols-7 gap-2 items-end rounded-md border p-2">
-                      <div className="space-y-0.5"><Label className="text-[10px]">{t("giftCard.template.form.rewards.balance.short_label")}</Label><Input className="h-7 text-xs" value={item.balance || 0} onChange={(e) => { const c = [...randomRewards]; c[i] = { ...c[i], balance: Number(e.target.value) }; setRandomRewards(c); }} /></div>
-                      <div className="space-y-0.5"><Label className="text-[10px]">{t("giftCard.template.form.rewards.transfer_enable.short_label")}</Label><Input className="h-7 text-xs" value={item.transfer_enable ? Math.round(item.transfer_enable / 1073741824 * 100) / 100 : 0} onChange={(e) => { const c = [...randomRewards]; c[i] = { ...c[i], transfer_enable: Math.round(Number(e.target.value) * 1073741824) }; setRandomRewards(c); }} /></div>
-                      <div className="space-y-0.5"><Label className="text-[10px]">{t("giftCard.template.form.rewards.expire_days.short_label")}</Label><Input className="h-7 text-xs" value={item.expire_days || 0} onChange={(e) => { const c = [...randomRewards]; c[i] = { ...c[i], expire_days: Number(e.target.value) }; setRandomRewards(c); }} /></div>
-                      <div className="space-y-0.5"><Label className="text-[10px]">{t("giftCard.template.form.rewards.device_limit.short_label")}</Label><Input className="h-7 text-xs" value={item.device_limit || 0} onChange={(e) => { const c = [...randomRewards]; c[i] = { ...c[i], device_limit: Number(e.target.value) }; setRandomRewards(c); }} /></div>
-                      <div className="space-y-0.5"><Label className="text-[10px]">{t("giftCard.template.form.rewards.random_rewards.weight")}</Label><Input className="h-7 text-xs" value={item.weight || 10} onChange={(e) => { const c = [...randomRewards]; c[i] = { ...c[i], weight: Number(e.target.value) }; setRandomRewards(c); }} /></div>
+                      <div className="space-y-1"><Label className="text-sm">{t("giftCard.template.form.rewards.balance.short_label")}</Label><Input className="h-7 text-sm" value={item.balance || 0} onChange={(e) => { const c = [...randomRewards]; c[i] = { ...c[i], balance: Number(e.target.value) }; setRandomRewards(c); }} /></div>
+                      <div className="space-y-1"><Label className="text-sm">{t("giftCard.template.form.rewards.transfer_enable.short_label")}</Label><Input className="h-7 text-sm" value={item.transfer_enable ? Math.round(item.transfer_enable / 1073741824 * 100) / 100 : 0} onChange={(e) => { const c = [...randomRewards]; c[i] = { ...c[i], transfer_enable: Math.round(Number(e.target.value) * 1073741824) }; setRandomRewards(c); }} /></div>
+                      <div className="space-y-1"><Label className="text-sm">{t("giftCard.template.form.rewards.expire_days.short_label")}</Label><Input className="h-7 text-sm" value={item.expire_days || 0} onChange={(e) => { const c = [...randomRewards]; c[i] = { ...c[i], expire_days: Number(e.target.value) }; setRandomRewards(c); }} /></div>
+                      <div className="space-y-1"><Label className="text-sm">{t("giftCard.template.form.rewards.device_limit.short_label")}</Label><Input className="h-7 text-sm" value={item.device_limit || 0} onChange={(e) => { const c = [...randomRewards]; c[i] = { ...c[i], device_limit: Number(e.target.value) }; setRandomRewards(c); }} /></div>
+                      <div className="space-y-1"><Label className="text-sm">{t("giftCard.template.form.rewards.random_rewards.weight")}</Label><Input className="h-7 text-sm" value={item.weight || 10} onChange={(e) => { const c = [...randomRewards]; c[i] = { ...c[i], weight: Number(e.target.value) }; setRandomRewards(c); }} /></div>
                       <div className="flex items-end"><Button type="button" size="icon" variant="ghost" className="h-7 w-7 text-destructive" onClick={() => setRandomRewards(randomRewards.filter((_, j) => j !== i))}><X className="h-3 w-3" /></Button></div>
                     </div>
                   ))}
@@ -619,40 +619,40 @@ function TemplateFormDialog({
           <CollapsibleSection title={t("giftCard.template.form.conditions.title")}>
             <div className="space-y-3">
               <div className="flex items-center justify-between rounded-md border p-3">
-                <div><Label className="text-sm font-normal">{t("giftCard.template.form.conditions.new_user_only.label")}</Label>{condNewUser && <p className="text-xs text-muted-foreground">{t("giftCard.template.form.conditions.new_user_only.hint", { days: condNewUserDays })}</p>}</div>
+                <div><Label className="text-sm font-normal">{t("giftCard.template.form.conditions.new_user_only.label")}</Label>{condNewUser && <p className="text-sm text-muted-foreground">{t("giftCard.template.form.conditions.new_user_only.hint", { days: condNewUserDays })}</p>}</div>
                 <Switch checked={condNewUser} onCheckedChange={setCondNewUser} />
               </div>
               {condNewUser && (
-                <div className="space-y-1.5"><Label>{t("giftCard.template.form.conditions.new_user_max_days.label")}</Label><Input type="number" value={condNewUserDays} onChange={(e) => setCondNewUserDays(Number(e.target.value))} /></div>
+                <div className="space-y-2"><Label>{t("giftCard.template.form.conditions.new_user_max_days.label")}</Label><Input type="number" value={condNewUserDays} onChange={(e) => setCondNewUserDays(Number(e.target.value))} /></div>
               )}
               <div className="flex items-center justify-between rounded-md border p-3"><Label className="text-sm font-normal">{t("giftCard.template.form.conditions.paid_user_only.label")}</Label><Switch checked={condPaidUser} onCheckedChange={setCondPaidUser} /></div>
               <div className="flex items-center justify-between rounded-md border p-3"><Label className="text-sm font-normal">{t("giftCard.template.form.conditions.require_invite.label")}</Label><Switch checked={condRequireInvite} onCheckedChange={setCondRequireInvite} /></div>
-              <div className="space-y-1.5"><Label>{t("giftCard.template.form.conditions.allowed_plans.label")}</Label><Input value={condAllowedPlans} onChange={(e) => setCondAllowedPlans(e.target.value)} placeholder={t("giftCard.template.form.conditions.allowed_plans.placeholder")} /></div>
-              <div className="space-y-1.5"><Label>{t("giftCard.template.form.conditions.disallowed_plans.label")}</Label><Input value={condDisallowedPlans} onChange={(e) => setCondDisallowedPlans(e.target.value)} placeholder={t("giftCard.template.form.conditions.disallowed_plans.placeholder")} /></div>
+              <div className="space-y-2"><Label>{t("giftCard.template.form.conditions.allowed_plans.label")}</Label><Input value={condAllowedPlans} onChange={(e) => setCondAllowedPlans(e.target.value)} placeholder={t("giftCard.template.form.conditions.allowed_plans.placeholder")} /></div>
+              <div className="space-y-2"><Label>{t("giftCard.template.form.conditions.disallowed_plans.label")}</Label><Input value={condDisallowedPlans} onChange={(e) => setCondDisallowedPlans(e.target.value)} placeholder={t("giftCard.template.form.conditions.disallowed_plans.placeholder")} /></div>
             </div>
           </CollapsibleSection>
 
           <CollapsibleSection title={t("giftCard.template.form.limits.title")}>
             <div className="grid grid-cols-2 gap-3">
-              <div className="space-y-1.5"><Label>{t("giftCard.template.form.limits.max_use_per_user.label")}</Label><Input type="number" value={limitMaxUse} onChange={(e) => setLimitMaxUse(Number(e.target.value))} placeholder={t("giftCard.template.form.limits.max_use_per_user.placeholder")} /></div>
-              <div className="space-y-1.5"><Label>{t("giftCard.template.form.limits.cooldown_hours.label")}</Label><Input type="number" value={limitCooldown} onChange={(e) => setLimitCooldown(Number(e.target.value))} placeholder={t("giftCard.template.form.limits.cooldown_hours.placeholder")} /></div>
+              <div className="space-y-2"><Label>{t("giftCard.template.form.limits.max_use_per_user.label")}</Label><Input type="number" value={limitMaxUse} onChange={(e) => setLimitMaxUse(Number(e.target.value))} placeholder={t("giftCard.template.form.limits.max_use_per_user.placeholder")} /></div>
+              <div className="space-y-2"><Label>{t("giftCard.template.form.limits.cooldown_hours.label")}</Label><Input type="number" value={limitCooldown} onChange={(e) => setLimitCooldown(Number(e.target.value))} placeholder={t("giftCard.template.form.limits.cooldown_hours.placeholder")} /></div>
             </div>
           </CollapsibleSection>
 
           <CollapsibleSection title={t("giftCard.template.form.display.title")}>
             <div className="space-y-3">
-              <div className="space-y-1.5"><Label>{t("giftCard.template.form.display.theme_color.label")}</Label><div className="flex gap-2"><Input value={themeColor} onChange={(e) => setThemeColor(e.target.value)} placeholder="#6366f1" className="flex-1" /><input type="color" value={themeColor} onChange={(e) => setThemeColor(e.target.value)} className="h-9 w-9 rounded-md border cursor-pointer" /></div></div>
-              <div className="space-y-1.5"><Label>{t("giftCard.template.form.display.icon.label")}</Label><Input value={icon} onChange={(e) => setIcon(e.target.value)} placeholder={t("giftCard.template.form.display.icon.placeholder")} /></div>
-              <div className="space-y-1.5"><Label>{t("giftCard.template.form.display.background_image.label")}</Label><Input value={backgroundImage} onChange={(e) => setBackgroundImage(e.target.value)} placeholder={t("giftCard.template.form.display.background_image.placeholder")} /></div>
+              <div className="space-y-2"><Label>{t("giftCard.template.form.display.theme_color.label")}</Label><div className="flex gap-2"><Input value={themeColor} onChange={(e) => setThemeColor(e.target.value)} placeholder="#6366f1" className="flex-1" /><input type="color" value={themeColor} onChange={(e) => setThemeColor(e.target.value)} className="h-9 w-9 rounded-md border cursor-pointer" /></div></div>
+              <div className="space-y-2"><Label>{t("giftCard.template.form.display.icon.label")}</Label><Input value={icon} onChange={(e) => setIcon(e.target.value)} placeholder={t("giftCard.template.form.display.icon.placeholder")} /></div>
+              <div className="space-y-2"><Label>{t("giftCard.template.form.display.background_image.label")}</Label><Input value={backgroundImage} onChange={(e) => setBackgroundImage(e.target.value)} placeholder={t("giftCard.template.form.display.background_image.placeholder")} /></div>
             </div>
           </CollapsibleSection>
 
           <CollapsibleSection title={t("giftCard.template.form.special_config.title")}>
             <div className="grid grid-cols-2 gap-3">
-              <div className="space-y-1.5"><Label>{t("giftCard.template.form.special_config.start_time.label")}</Label><Input type="datetime-local" value={festivalStart} onChange={(e) => setFestivalStart(e.target.value)} /></div>
-              <div className="space-y-1.5"><Label>{t("giftCard.template.form.special_config.end_time.label")}</Label><Input type="datetime-local" value={festivalEnd} onChange={(e) => setFestivalEnd(e.target.value)} /></div>
+              <div className="space-y-2"><Label>{t("giftCard.template.form.special_config.start_time.label")}</Label><Input type="datetime-local" value={festivalStart} onChange={(e) => setFestivalStart(e.target.value)} /></div>
+              <div className="space-y-2"><Label>{t("giftCard.template.form.special_config.end_time.label")}</Label><Input type="datetime-local" value={festivalEnd} onChange={(e) => setFestivalEnd(e.target.value)} /></div>
             </div>
-            <div className="space-y-1.5 mt-3"><Label>{t("giftCard.template.form.special_config.festival_bonus.label")}</Label><Input type="number" step="0.1" min={1} value={festivalBonus} onChange={(e) => setFestivalBonus(Number(e.target.value))} /></div>
+            <div className="space-y-2 mt-3"><Label>{t("giftCard.template.form.special_config.festival_bonus.label")}</Label><Input type="number" step="0.1" min={1} value={festivalBonus} onChange={(e) => setFestivalBonus(Number(e.target.value))} /></div>
           </CollapsibleSection>
 
         </div>
@@ -786,7 +786,7 @@ function CodesPanel() {
               </TableRow>
             ) : (
               list.map((c) => (
-                <TableRow key={c.id}>
+                <TableRow key={c.id} className="group">
                   <TableCell>
                     <div className="flex items-center gap-2">
                       <IdBadge id={c.id} />
@@ -796,22 +796,22 @@ function CodesPanel() {
                           onCheckedChange={() => handleToggle(c)}
                         />
                       ) : (
-                        <Badge variant={c.status === 1 ? "success" : "warning"} className="text-[10px] px-1.5 py-0">
+                        <Badge variant={c.status === 1 ? "success" : "warning"} className="text-sm px-2 py-0">
                           {t(`giftCard.code.status.${c.status}`)}
                         </Badge>
                       )}
                     </div>
                   </TableCell>
-                  <TableCell className="font-mono text-xs">{c.code}</TableCell>
+                  <TableCell className="font-mono text-sm">{c.code}</TableCell>
                   <TableCell>{c.template?.name || "—"}</TableCell>
                   <TableCell className="text-right tabular-nums">
                     {c.usage_count}/{c.max_usage}
                   </TableCell>
-                  <TableCell className="text-xs text-muted-foreground">
+                  <TableCell className="text-sm text-muted-foreground">
                     {c.created_at}
                   </TableCell>
                   <TableCell className="text-right">
-                    <div className="flex items-center justify-end gap-1">
+                    <div className="flex items-center justify-end gap-1 transition-opacity md:pointer-events-none md:opacity-0 md:group-hover:pointer-events-auto md:group-hover:opacity-100 md:group-focus-within:pointer-events-auto md:group-focus-within:opacity-100 md:has-[[data-state=open]]:pointer-events-auto md:has-[[data-state=open]]:opacity-100">
                       <Button
                         size="icon"
                         variant="ghost"
@@ -914,7 +914,7 @@ function GenerateCodesDialog({
           <DialogTitle>{t("giftCard.code.form.generate")}</DialogTitle>
         </DialogHeader>
         <div className="flex-1 min-h-0 overflow-y-auto space-y-3 px-6 py-4">
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label>{t("giftCard.code.form.template_id.label")}</Label>
             <Input
               type="number"
@@ -923,7 +923,7 @@ function GenerateCodesDialog({
               placeholder={t("giftCard.code.form.template_id.placeholder")}
             />
           </div>
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label>{t("giftCard.code.form.count.label")}</Label>
             <Input
               type="number"
@@ -1010,11 +1010,11 @@ function EditCodeDialog({
           <DialogTitle>{t("giftCard.code.edit.title")}</DialogTitle>
         </DialogHeader>
         <div className="flex-1 min-h-0 overflow-y-auto space-y-3 px-6 py-4">
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label>{t("giftCard.code.edit.code")}</Label>
             <Input value={codeVal} onChange={(e) => setCodeVal(e.target.value)} />
           </div>
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label>{t("giftCard.code.edit.template")}</Label>
             <Select value={templateId} onValueChange={setTemplateId}>
               <SelectTrigger><SelectValue placeholder={code?.template?.name || t("giftCard.code.edit.templatePlaceholder")} /></SelectTrigger>
@@ -1026,11 +1026,11 @@ function EditCodeDialog({
             </Select>
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>{t("giftCard.code.edit.maxUsage")}</Label>
               <Input type="number" min={1} max={1000} value={maxUsage} onChange={(e) => setMaxUsage(Number(e.target.value))} />
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>{t("giftCard.code.edit.status")}</Label>
               <Select value={String(editStatus)} onValueChange={(v) => setEditStatus(Number(v))}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
@@ -1043,7 +1043,7 @@ function EditCodeDialog({
               </Select>
             </div>
           </div>
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label>{t("giftCard.code.edit.expiresAt")}</Label>
             <Input type="datetime-local" value={expiresAt} onChange={(e) => setExpiresAt(e.target.value)} />
           </div>
@@ -1122,13 +1122,13 @@ function UsagesPanel() {
               list.map((u) => (
                 <TableRow key={u.id}>
                   <TableCell><IdBadge id={u.id} /></TableCell>
-                  <TableCell className="font-mono text-xs">{u.code}</TableCell>
+                  <TableCell className="font-mono text-sm">{u.code}</TableCell>
                   <TableCell>{u.user_email}</TableCell>
-                  <TableCell className="text-xs">
+                  <TableCell className="text-sm">
                     {u.rewards_given ? JSON.stringify(u.rewards_given) : "—"}
                   </TableCell>
-                  <TableCell className="text-xs">{u.ip_address}</TableCell>
-                  <TableCell className="text-xs text-muted-foreground">{u.created_at}</TableCell>
+                  <TableCell className="text-sm">{u.ip_address}</TableCell>
+                  <TableCell className="text-sm text-muted-foreground">{u.created_at}</TableCell>
                 </TableRow>
               ))
             )}

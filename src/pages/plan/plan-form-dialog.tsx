@@ -478,11 +478,11 @@ export function PlanFormDialog({
                   type="button"
                   variant="ghost"
                   size="sm"
-                  className="h-7 gap-1 text-xs text-muted-foreground"
+                  className="h-7 gap-1 text-sm text-muted-foreground"
                   onClick={clearPrices}
                   title={t("subscribe.plan.form.price.clear.tooltip")}
                 >
-                  <Eraser className="h-3.5 w-3.5" />
+                  <Eraser className="h-4 w-4" />
                   {t("subscribe.plan.form.price.clear.button")}
                 </Button>
               }
@@ -582,12 +582,12 @@ export function PlanFormDialog({
                               "subscribe.plan.form.force_update.description",
                             )}
                           >
-                            <CircleHelp className="h-3.5 w-3.5" />
+                            <CircleHelp className="h-4 w-4" />
                           </button>
                         </TooltipTrigger>
                         <TooltipContent
                           side="top"
-                          className="max-w-xs text-xs leading-relaxed"
+                          className="max-w-xs text-sm leading-relaxed"
                         >
                           {t("subscribe.plan.form.force_update.description")}
                         </TooltipContent>
@@ -655,13 +655,13 @@ function Field({
   children: ReactNode;
 }) {
   return (
-    <div className={cn("space-y-1.5", className)}>
+    <div className={cn("space-y-2", className)}>
       <Label className="text-sm">{label}</Label>
       {children}
       {error ? (
-        <p className="text-xs text-destructive">{error}</p>
+        <p className="text-sm text-destructive">{error}</p>
       ) : hint ? (
-        <p className="text-xs text-muted-foreground">{hint}</p>
+        <p className="text-sm text-muted-foreground">{hint}</p>
       ) : null}
     </div>
   );
@@ -674,7 +674,7 @@ const UnitInput = forwardRef<
 >(({ unit, className, ...props }, ref) => (
   <div className="relative">
     <Input ref={ref} className={cn("pr-12", className)} {...props} />
-    <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-muted-foreground tabular-nums">
+    <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground tabular-nums">
       {unit}
     </span>
   </div>
@@ -697,15 +697,15 @@ function StatusSwitch({
       control={control}
       name={name}
       render={({ field }) => (
-        <div className="flex items-start justify-between gap-3 rounded-lg border p-3.5 bg-muted/20">
-          <div className="min-w-0 space-y-0.5">
+        <div className="flex items-start justify-between gap-3 rounded-lg border p-4 bg-muted/20">
+          <div className="min-w-0 space-y-1">
             <Label className="text-sm font-medium">{label}</Label>
-            <p className="text-xs text-muted-foreground leading-relaxed">
+            <p className="text-sm text-muted-foreground leading-relaxed">
               {description}
             </p>
           </div>
           <Switch
-            className="shrink-0 mt-0.5"
+            className="shrink-0 mt-1"
             checked={!!field.value}
             onCheckedChange={field.onChange}
           />

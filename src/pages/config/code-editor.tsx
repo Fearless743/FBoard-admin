@@ -47,7 +47,7 @@ export function CodeEditor({ value, onChange, language, minHeight = "480px" }: C
     const exts = [
       EditorView.lineWrapping,
       EditorView.theme({
-        "&": { fontSize: "12px" },
+        "&": { fontSize: "14px" },
         ".cm-scroller": { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" },
       }),
     ];

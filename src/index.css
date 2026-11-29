@@ -5,71 +5,71 @@
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
+    --foreground: 0 0% 4%;
     --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
+    --card-foreground: 0 0% 4%;
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 240 5.9% 10%;
+    --popover-foreground: 0 0% 4%;
+    --primary: 0 0% 9.4%;
     --primary-foreground: 0 0% 98%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 9.4%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 41.6%;
+    --accent: 0 0% 96%;
+    --accent-foreground: 0 0% 9.4%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 240 5.9% 10%;
-    --radius: 0.5rem;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 0 0% 9.4%;
+    --radius: 0.75rem;
 
     /* 侧边栏：浅色主题 */
     --sidebar: 0 0% 100%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-border: 220 13% 91%;
+    --sidebar-foreground: 0 0% 27%;
+    --sidebar-accent: 0 0% 96%;
+    --sidebar-border: 0 0% 90%;
 
     /* 让原生控件 / 滚动条跟随明暗主题 */
     color-scheme: light;
   }
 
   .dark {
-    --background: 240 10% 3.9%;
+    --background: 0 0% 4%;
     --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
+    --card: 0 0% 4%;
     --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
+    --popover: 0 0% 4%;
     --popover-foreground: 0 0% 98%;
     --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-    --secondary: 240 3.7% 15.9%;
+    --primary-foreground: 0 0% 9.4%;
+    --secondary: 0 0% 16%;
     --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
+    --muted: 0 0% 16%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 0 0% 16%;
     --accent-foreground: 0 0% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
+    --border: 0 0% 16%;
+    --input: 0 0% 16%;
+    --ring: 0 0% 84%;
 
-    --sidebar: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar: 0 0% 9.4%;
+    --sidebar-foreground: 0 0% 96%;
+    --sidebar-accent: 0 0% 16%;
+    --sidebar-border: 0 0% 16%;
 
     color-scheme: dark;
   }
 
   /* 侧边栏深色主题（header 固定深色，sidebar 可独立切换） */
   .sidebar-dark {
-    --sidebar: 222 47% 11%;
-    --sidebar-foreground: 210 20% 78%;
-    --sidebar-accent: 217 33% 17%;
-    --sidebar-border: 217 33% 20%;
+    --sidebar: 0 0% 11%;
+    --sidebar-foreground: 0 0% 80%;
+    --sidebar-accent: 0 0% 18%;
+    --sidebar-border: 0 0% 21%;
   }
 }
 
@@ -88,6 +88,10 @@
     font-feature-settings: "rlig" 1, "calt" 1;
     /* 已加载完整字重，禁止浏览器伪粗体，保证字重一致 */
     font-synthesis-weight: none;
+  }
+  /* 图标统一 1.5px 描边，避免 lucide 默认 2px 造成视觉过重 */
+  svg.lucide {
+    stroke-width: 1.5;
   }
   ::selection {
     background: hsl(var(--primary) / 0.22);
@@ -144,4 +148,15 @@
 }
 .knowledge-editor .ql-editor.ql-blank::before {
   color: hsl(var(--muted-foreground));
+}
+
+/* Sonner 提示浮层默认 z-index 极高，弹窗打开时会盖住其右上角按钮。
+   让提示本体不拦截指针事件（点击穿透到弹窗），仅保留关闭/操作按钮可点击。 */
+[data-sonner-toaster],
+[data-sonner-toast] {
+  pointer-events: none !important;
+}
+[data-sonner-toast] [data-close-button],
+[data-sonner-toast] [data-button] {
+  pointer-events: auto !important;
 }

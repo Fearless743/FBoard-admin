@@ -471,7 +471,7 @@ export function Dashboard() {
               </div>
               <div>
                 <CardTitle className="text-base">{t("dashboard.queue.title")}</CardTitle>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-sm text-muted-foreground">
                   {t("dashboard.queue.status.description")}
                 </p>
               </div>
@@ -489,11 +489,11 @@ export function Dashboard() {
               )}
               <Badge
                 variant={horizonOk ? "success" : "destructive"}
-                className="gap-1.5 pl-1.5"
+                className="gap-2 pl-2"
               >
                 <span
                   className={cn(
-                    "h-1.5 w-1.5 rounded-full",
+                    "h-2 w-2 rounded-full",
                     horizonOk ? "bg-emerald-500" : "bg-destructive",
                   )}
                 />
@@ -516,7 +516,7 @@ export function Dashboard() {
             ) : (
               <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
                 <QueueMetric
-                  icon={<Layers className="h-3.5 w-3.5" />}
+                  icon={<Layers className="h-4 w-4" />}
                   label={t("dashboard.queue.details.recentJobs")}
                   value={queueStats?.recentJobs?.toLocaleString() ?? "—"}
                   hint={
@@ -528,7 +528,7 @@ export function Dashboard() {
                   }
                 />
                 <QueueMetric
-                  icon={<Zap className="h-3.5 w-3.5" />}
+                  icon={<Zap className="h-4 w-4" />}
                   label={t("dashboard.queue.details.jobsPerMinute")}
                   value={queueStats?.jobsPerMinute?.toLocaleString() ?? "—"}
                   hint={
@@ -540,7 +540,7 @@ export function Dashboard() {
                   }
                 />
                 <QueueMetric
-                  icon={<Cpu className="h-3.5 w-3.5" />}
+                  icon={<Cpu className="h-4 w-4" />}
                   label={t("dashboard.queue.details.activeProcesses")}
                   value={(queueStats?.processes ?? totalQueueProcesses)?.toLocaleString() ?? "—"}
                   hint={
@@ -551,7 +551,7 @@ export function Dashboard() {
                   }
                 />
                 <QueueMetric
-                  icon={<AlertTriangle className="h-3.5 w-3.5" />}
+                  icon={<AlertTriangle className="h-4 w-4" />}
                   label={t("dashboard.queue.details.failedJobs7Days")}
                   value={failedCount.toLocaleString()}
                   tone={failedCount > 0 ? "danger" : "default"}
@@ -569,7 +569,7 @@ export function Dashboard() {
 
             {/* 等待摘要 */}
             {(waitEntries.length > 0 || maxWait > 0 || totalPending > 0) && (
-              <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+              <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
                 <span className="inline-flex items-center gap-1 rounded-md border bg-muted/30 px-2 py-1">
                   <Layers className="h-3 w-3" />
                   {t("dashboard.queue.metrics.pending", {
@@ -599,7 +599,7 @@ export function Dashboard() {
             <div>
               <div className="mb-3 flex items-center justify-between">
                 <h3 className="text-sm font-medium">{t("dashboard.queue.workload")}</h3>
-                <span className="text-xs text-muted-foreground">
+                <span className="text-sm text-muted-foreground">
                   {workloads.length
                     ? t("dashboard.queue.workloadCount", { count: workloads.length })
                     : null}
@@ -629,8 +629,8 @@ export function Dashboard() {
                       <div
                         key={q.name}
                         className={cn(
-                          "rounded-xl border bg-card/50 px-3.5 py-3 transition-colors",
-                          overloaded && "border-amber-500/40 bg-amber-500/5",
+                          "rounded-xl bg-muted/20 px-4 py-3 transition-colors",
+                          overloaded && "bg-amber-500/10",
                         )}
                       >
                         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -638,7 +638,7 @@ export function Dashboard() {
                             <div className="flex items-center gap-2">
                               <span
                                 className={cn(
-                                  "h-1.5 w-1.5 shrink-0 rounded-full",
+                                  "h-2 w-2 shrink-0 rounded-full",
                                   overloaded
                                     ? "bg-amber-500"
                                     : busy
@@ -648,12 +648,12 @@ export function Dashboard() {
                               />
                               <span className="truncate text-sm font-medium">{q.name}</span>
                               {overloaded && (
-                                <Badge variant="warning" className="h-5 px-1.5 text-[10px]">
+                                <Badge variant="warning" className="h-5 px-2 text-sm">
                                   {t("dashboard.queue.metrics.backlog")}
                                 </Badge>
                               )}
                             </div>
-                            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted">
+                            <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted">
                               <div
                                 className={cn(
                                   "h-full rounded-full transition-all",
@@ -668,7 +668,7 @@ export function Dashboard() {
                             </div>
                           </div>
 
-                          <div className="flex shrink-0 items-center gap-4 text-xs tabular-nums">
+                          <div className="flex shrink-0 items-center gap-4 text-sm tabular-nums">
                             <div className="text-right">
                               <div className="text-muted-foreground">
                                 {t("dashboard.queue.metrics.processes")}
@@ -693,11 +693,11 @@ export function Dashboard() {
                         </div>
 
                         {Array.isArray(q.split_queues) && q.split_queues.length > 0 && (
-                          <div className="mt-2.5 flex flex-wrap gap-1.5 border-t pt-2">
+                          <div className="mt-3 flex flex-wrap gap-2 border-t pt-2">
                             {q.split_queues.map((sq) => (
                               <span
                                 key={sq.name}
-                                className="inline-flex items-center gap-1.5 rounded-md bg-muted/60 px-2 py-0.5 text-[11px] text-muted-foreground"
+                                className="inline-flex items-center gap-2 rounded-md bg-muted/60 px-2 py-1 text-sm text-muted-foreground"
                               >
                                 <span className="font-medium text-foreground/80">{sq.name}</span>
                                 <span className="tabular-nums">{sq.length}</span>
@@ -741,15 +741,15 @@ function QueueMetric({
   return (
     <div
       className={cn(
-        "rounded-xl border bg-muted/20 p-3.5 transition-colors",
-        tone === "danger" && "border-destructive/30 bg-destructive/5",
+        "rounded-xl bg-muted/20 p-4 transition-colors",
+        tone === "danger" && "bg-destructive/10",
         onClick && "cursor-pointer hover:bg-muted/40",
       )}
       onClick={onClick}
       role={onClick ? "button" : undefined}
       tabIndex={onClick ? 0 : undefined}
     >
-      <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+      <div className="flex items-center gap-2 text-sm text-muted-foreground">
         <span
           className={cn(
             "rounded-md p-1",
@@ -769,7 +769,7 @@ function QueueMetric({
         {value}
       </p>
       {hint && (
-        <p className="mt-1 truncate text-[11px] text-muted-foreground" title={hint}>
+        <p className="mt-1 truncate text-sm text-muted-foreground" title={hint}>
           {hint}
         </p>
       )}

@@ -76,14 +76,14 @@ function SubscribeSectionBody({ data }: { data: Record<string, unknown> }) {
           <div key={f.key} className="space-y-2">
             <FieldRow field={f} value={values[f.key]} onChange={(v) => set(f.key, v)} />
             {f.key === "subscribe_path" && subPath && (
-              <p className="rounded-md bg-muted px-3 py-2 font-mono text-xs text-muted-foreground">
+              <p className="rounded-md bg-muted px-3 py-2 font-mono text-sm text-muted-foreground">
                 {t("settings.subscribe.subscribe_path.current_format", { path: subPath })}
               </p>
             )}
           </div>
         ))}
       </div>
-      <p className="text-xs text-amber-600 dark:text-amber-400">
+      <p className="text-sm text-amber-600 dark:text-amber-400">
         {t("settings.subscribe.subscribe_path.restart_tip")}
       </p>
     </SectionCard>

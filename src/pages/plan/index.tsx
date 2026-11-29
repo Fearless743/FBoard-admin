@@ -173,7 +173,7 @@ export function PlanListPage() {
     }
 
     return (
-      <div className="flex flex-col items-end gap-0.5 text-xs">
+      <div className="flex flex-col items-end gap-1 text-sm">
         {/* 0 为合法免费价，不能用 truthy 判断；优先展示更短周期 */}
         {prices?.hourly != null ? (
           <span>
@@ -247,12 +247,12 @@ export function PlanListPage() {
     return (
       <div
         className={cn(
-          "flex items-center gap-1.5",
+          "flex items-center gap-2",
           compact ? "justify-start" : "justify-center",
         )}
       >
         {compact && (
-          <span className="text-[11px] text-muted-foreground whitespace-nowrap">
+          <span className="text-sm text-muted-foreground whitespace-nowrap">
             {label}
           </span>
         )}
@@ -399,9 +399,9 @@ export function PlanListPage() {
                         {flagSwitch(p, "renew", t("subscribe.plan.columns.renew"))}
                       </TableCell>
                       <TableCell className="min-w-0 align-top sm:align-middle">
-                        <div className="min-w-0 space-y-1.5">
-                          <div className="min-w-0 space-y-0.5">
-                            <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+                        <div className="min-w-0 space-y-2">
+                          <div className="min-w-0 space-y-1">
+                            <div className="flex min-w-0 flex-wrap items-center gap-2">
                               <span className="md:hidden">
                                 <IdBadge id={p.id} compact />
                               </span>
@@ -412,13 +412,13 @@ export function PlanListPage() {
                                 {p.name}
                               </p>
                             </div>
-                            <p className="text-[11px] text-muted-foreground">
+                            <p className="text-sm text-muted-foreground">
                               {p.group?.name || (p.group_id ? `#${p.group_id}` : "—")}
                             </p>
                           </div>
 
                           {/* 窄屏：开关 / 统计 / 流量 / 主价格 并入名称列 */}
-                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 md:hidden">
+                          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 md:hidden">
                             {flagSwitch(
                               p,
                               "show",
@@ -438,10 +438,10 @@ export function PlanListPage() {
                               true,
                             )}
                           </div>
-                          <div className="flex flex-wrap items-center gap-1.5 lg:hidden">
+                          <div className="flex flex-wrap items-center gap-2 lg:hidden">
                             <Badge
                               variant="secondary"
-                              className="h-5 gap-1 select-none px-1.5 text-[10px] font-normal"
+                              className="h-5 gap-1 select-none px-2 text-sm font-normal"
                               title={t("subscribe.plan.columns.users")}
                             >
                               <Users className="h-3 w-3" />
@@ -449,23 +449,23 @@ export function PlanListPage() {
                             </Badge>
                             <Badge
                               variant="outline"
-                              className="h-5 gap-1 select-none px-1.5 text-[10px] font-normal text-primary"
+                              className="h-5 gap-1 select-none px-2 text-sm font-normal text-primary"
                               title={t("subscribe.plan.columns.active_users")}
                             >
                               <UserCheck className="h-3 w-3" />
                               {p.active_users_count ?? 0}
                             </Badge>
-                            <span className="text-[11px] tabular-nums text-muted-foreground md:hidden">
+                            <span className="text-sm tabular-nums text-muted-foreground md:hidden">
                               {transferLabel}
                             </span>
                           </div>
-                          <div className="text-[11px] sm:hidden">
+                          <div className="text-sm sm:hidden">
                             {priceCell(p, true)}
                           </div>
                         </div>
                       </TableCell>
                       <TableCell className="hidden text-center lg:table-cell">
-                        <div className="flex items-center justify-center gap-1.5">
+                        <div className="flex items-center justify-center gap-2">
                           <Badge
                             variant="secondary"
                             className="h-5 gap-1 select-none font-normal"
@@ -491,7 +491,7 @@ export function PlanListPage() {
                         {transferLabel}
                       </TableCell>
                       <TableCell className="text-right align-top sm:align-middle">
-                        <div className="flex items-center justify-end gap-0.5 sm:gap-1">
+                        <div className="flex items-center justify-end gap-1 sm:gap-1 transition-opacity md:pointer-events-none md:opacity-0 md:group-hover:pointer-events-auto md:group-hover:opacity-100 md:group-focus-within:pointer-events-auto md:group-focus-within:opacity-100 md:has-[[data-state=open]]:pointer-events-auto md:has-[[data-state=open]]:opacity-100">
                           <Button
                             size="icon"
                             variant="ghost"

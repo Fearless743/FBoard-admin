@@ -111,12 +111,7 @@ export default function LoginPage() {
 
   return (
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-muted/30 p-4">
-      {/* 背景渐变 */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-primary/5" />
-      <div className="pointer-events-none absolute -left-1/4 top-0 h-96 w-96 rounded-full bg-primary/10 blur-3xl" />
-      <div className="pointer-events-none absolute -right-1/4 bottom-0 h-96 w-96 rounded-full bg-primary/10 blur-3xl" />
-
-      <div ref={cardRef} className="relative grid w-full max-w-5xl overflow-hidden rounded-2xl border bg-card shadow-xl md:grid-cols-2">
+      <div ref={cardRef} className="relative grid w-full max-w-5xl overflow-hidden rounded-2xl border bg-card md:grid-cols-2">
         {/* 左侧品牌区 */}
         <div
           data-anim="login-brand"
@@ -145,7 +140,7 @@ export default function LoginPage() {
             </p>
           </div>
 
-          <div className="text-xs text-sidebar-foreground/40">
+          <div className="text-sm text-sidebar-foreground/40">
             © {new Date().getFullYear()} {siteName}. All rights reserved.
           </div>
         </div>
@@ -162,7 +157,7 @@ export default function LoginPage() {
               </div>
             </div>
 
-            <div className="mb-6 space-y-1.5">
+            <div className="mb-6 space-y-2 md:hidden">
               <h2 className="text-2xl font-semibold tracking-tight">
                 {t("auth.signIn.title")}
               </h2>
@@ -186,7 +181,7 @@ export default function LoginPage() {
                   />
                 </div>
                 {errors.email && (
-                  <p className="text-xs text-destructive">
+                  <p className="text-sm text-destructive">
                     {errors.email.message?.includes("email")
                       ? t("auth.signIn.validation.emailInvalid")
                       : t("auth.signIn.validation.emailRequired")}
@@ -200,7 +195,7 @@ export default function LoginPage() {
                   <button
                     type="button"
                     onClick={() => setForgotOpen(true)}
-                    className="text-xs text-muted-foreground transition-colors hover:text-foreground"
+                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
                   >
                     {t("auth.signIn.forgotPassword")}
                   </button>
@@ -229,7 +224,7 @@ export default function LoginPage() {
                   </button>
                 </div>
                 {errors.password && (
-                  <p className="text-xs text-destructive">
+                  <p className="text-sm text-destructive">
                     {errors.password.message?.includes("7")
                       ? t("auth.signIn.validation.passwordLength")
                       : t("auth.signIn.validation.passwordRequired")}
@@ -267,7 +262,7 @@ export default function LoginPage() {
             </DialogDescription>
           </DialogHeader>
           <div className="px-6 py-4">
-            <pre className="overflow-x-auto rounded-md border bg-muted p-3 text-xs">
+            <pre className="overflow-x-auto rounded-md border bg-muted p-3 text-sm">
               <code>{t("auth.signIn.resetPassword.command")}</code>
             </pre>
           </div>

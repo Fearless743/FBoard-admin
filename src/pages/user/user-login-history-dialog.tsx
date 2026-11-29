@@ -62,7 +62,7 @@ export function UserLoginHistoryDialog({ open, onOpenChange, user }: Props) {
             {t("user.login_history.title")} · {user?.email}
           </DialogTitle>
           {(user?.register_ip || user?.last_login_ip) && (
-            <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-xs text-muted-foreground">
+            <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-sm text-muted-foreground">
               {user.register_ip && (
                 <span>
                   {t("user.dialog.fields.registerIp")}:{" "}
@@ -125,7 +125,7 @@ export function UserLoginHistoryDialog({ open, onOpenChange, user }: Props) {
                         </Badge>
                       </TableCell>
                       <TableCell
-                        className="max-w-[280px] truncate text-xs text-muted-foreground"
+                        className="max-w-[280px] truncate text-sm text-muted-foreground"
                         title={row.user_agent || undefined}
                       >
                         {row.user_agent || "—"}

@@ -205,7 +205,7 @@ export function PaymentListPage() {
                     }} />
                   </TableCell>
                   <TableCell className="text-right">
-                    <div className="flex items-center justify-end gap-1">
+                    <div className="flex items-center justify-end gap-1 transition-opacity md:pointer-events-none md:opacity-0 md:group-hover:pointer-events-auto md:group-hover:opacity-100 md:group-focus-within:pointer-events-auto md:group-focus-within:opacity-100 md:has-[[data-state=open]]:pointer-events-auto md:has-[[data-state=open]]:opacity-100">
                       <Button
                         size="icon"
                         variant="ghost"
@@ -399,7 +399,7 @@ function PaymentFormDialog({
           </DialogTitle>
         </DialogHeader>
         <div className="flex-1 min-h-0 overflow-y-auto space-y-3 px-6 py-4">
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label>{t("payment.form.fields.name.label")}</Label>
             <Input
               value={name}
@@ -407,7 +407,7 @@ function PaymentFormDialog({
               placeholder={t("payment.form.fields.name.placeholder")}
             />
           </div>
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label>{t("payment.form.fields.payment.label")}</Label>
             <Select value={paymentType} onValueChange={(v) => { setPaymentType(v); setConfigValues({}); }}>
               <SelectTrigger>
@@ -422,7 +422,7 @@ function PaymentFormDialog({
               </SelectContent>
             </Select>
           </div>
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label>{t("payment.form.fields.icon.label")}</Label>
             <Input
               value={icon}
@@ -430,7 +430,7 @@ function PaymentFormDialog({
               placeholder={t("payment.form.fields.icon.placeholder")}
             />
           </div>
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label>{t("payment.form.fields.notify_domain.label")}</Label>
             <Input
               value={notifyDomain}
@@ -439,7 +439,7 @@ function PaymentFormDialog({
             />
           </div>
           <div className="grid grid-cols-2 gap-2">
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>{t("payment.form.fields.handling_fee_percent.label")}</Label>
               <Input
                 type="number"
@@ -448,7 +448,7 @@ function PaymentFormDialog({
                 placeholder="0-100"
               />
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>{t("payment.form.fields.handling_fee_fixed.label")}</Label>
               <Input
                 type="number"
@@ -477,9 +477,9 @@ function PaymentFormDialog({
                   if (f.type === "boolean") {
                     return (
                       <div key={key} className="flex items-center justify-between rounded-md border bg-card px-4 py-3">
-                        <div className="space-y-0.5 pr-4">
+                        <div className="space-y-1 pr-4">
                           <Label className="text-sm font-medium">{label}</Label>
-                          {description && <p className="text-xs text-muted-foreground">{description}</p>}
+                          {description && <p className="text-sm text-muted-foreground">{description}</p>}
                         </div>
                         <Switch
                           checked={!!configValues[key]}
@@ -491,7 +491,7 @@ function PaymentFormDialog({
 
                   if (f.type === "select" && Array.isArray(f.options) && f.options.length > 0) {
                     return (
-                      <div key={key} className="space-y-1.5">
+                      <div key={key} className="space-y-2">
                         <Label className="text-sm font-medium">{label}</Label>
                         <Select
                           value={String(configValues[key] ?? f.value ?? "")}
@@ -512,14 +512,14 @@ function PaymentFormDialog({
                             })}
                           </SelectContent>
                         </Select>
-                        {description && <p className="text-xs text-muted-foreground">{description}</p>}
+                        {description && <p className="text-sm text-muted-foreground">{description}</p>}
                       </div>
                     );
                   }
 
                   if (f.type === "text") {
                     return (
-                      <div key={key} className="space-y-1.5">
+                      <div key={key} className="space-y-2">
                         <Label className="text-sm font-medium">{label}</Label>
                         <Textarea
                           value={configValues[key] ?? f.value ?? ""}
@@ -527,21 +527,21 @@ function PaymentFormDialog({
                           rows={4}
                           onChange={(e) => setConfigValue(key, e.target.value)}
                         />
-                        {description && <p className="text-xs text-muted-foreground">{description}</p>}
+                        {description && <p className="text-sm text-muted-foreground">{description}</p>}
                       </div>
                     );
                   }
 
                   // string / default
                   return (
-                    <div key={key} className="space-y-1.5">
+                    <div key={key} className="space-y-2">
                       <Label className="text-sm font-medium">{label}</Label>
                       <Input
                         value={configValues[key] ?? f.value ?? ""}
                         placeholder={placeholder}
                         onChange={(e) => setConfigValue(key, e.target.value)}
                       />
-                      {description && <p className="text-xs text-muted-foreground">{description}</p>}
+                      {description && <p className="text-sm text-muted-foreground">{description}</p>}
                     </div>
                   );
                 })

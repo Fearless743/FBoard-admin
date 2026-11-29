@@ -189,15 +189,15 @@ export function VirtualNodeList({
             <Label className="text-sm font-medium">
               {t("server.form.virtualNode.label")}
             </Label>
-            <Badge variant="secondary" className="text-[10px] tabular-nums">
+            <Badge variant="secondary" className="text-sm tabular-nums">
               {childNodes.length}
             </Badge>
           </div>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             {t("server.form.virtualNode.description")}
           </p>
         </div>
-        <div className="flex items-center gap-1.5 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           <Button
             type="button"
             size="icon"
@@ -208,7 +208,7 @@ export function VirtualNodeList({
             onClick={() => void refetch()}
           >
             <RefreshCw
-              className={cn("h-3.5 w-3.5", isFetching && "animate-spin")}
+              className={cn("h-4 w-4", isFetching && "animate-spin")}
             />
           </Button>
           <Button
@@ -220,21 +220,21 @@ export function VirtualNodeList({
               setDialogOpen(true);
             }}
           >
-            <Plus className="h-3.5 w-3.5" />
+            <Plus className="h-4 w-4" />
             {t("server.form.virtualNode.add")}
           </Button>
         </div>
       </div>
 
       {isLoading ? (
-        <div className="flex items-center justify-center gap-2 rounded-md border border-dashed py-8 text-xs text-muted-foreground">
-          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+        <div className="flex items-center justify-center gap-2 rounded-md border border-dashed py-8 text-sm text-muted-foreground">
+          <Loader2 className="h-4 w-4 animate-spin" />
           {t("common.loading")}
         </div>
       ) : childNodes.length === 0 ? (
         <div className="flex flex-col items-center justify-center gap-2 rounded-md border border-dashed px-4 py-8 text-center">
           <Network className="h-8 w-8 text-muted-foreground/50" />
-          <p className="text-xs text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             {t("server.form.virtualNode.empty")}
           </p>
           <Button
@@ -246,7 +246,7 @@ export function VirtualNodeList({
               setDialogOpen(true);
             }}
           >
-            <Plus className="h-3.5 w-3.5" />
+            <Plus className="h-4 w-4" />
             {t("server.form.virtualNode.add")}
           </Button>
         </div>
@@ -263,12 +263,12 @@ export function VirtualNodeList({
               <div
                 key={node.id}
                 className={cn(
-                  "rounded-md border px-3 py-2.5 transition-colors",
+                  "rounded-md border px-3 py-3 transition-colors",
                   !node.show && "opacity-60",
                 )}
               >
                 <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0 space-y-1.5">
+                  <div className="min-w-0 space-y-2">
                     <div className="flex flex-wrap items-center gap-2">
                       <Switch
                         checked={!!node.show}
@@ -281,12 +281,12 @@ export function VirtualNodeList({
                       <span className="text-sm font-medium truncate">
                         {node.name || `#${node.id}`}
                       </span>
-                      <span className="font-mono text-xs text-muted-foreground">
+                      <span className="font-mono text-sm text-muted-foreground">
                         {node.host}:{node.port}
                       </span>
                       <Badge
                         variant={node.show ? "default" : "outline"}
-                        className="text-[10px]"
+                        className="text-sm"
                       >
                         {node.show
                           ? t("server.form.virtualNode.visible")
@@ -303,7 +303,7 @@ export function VirtualNodeList({
                           <Badge
                             key={`g-${name}`}
                             variant="secondary"
-                            className="text-[10px] font-normal"
+                            className="text-sm font-normal"
                           >
                             {name}
                           </Badge>
@@ -312,7 +312,7 @@ export function VirtualNodeList({
                           <Badge
                             key={`t-${tag}`}
                             variant="outline"
-                            className="text-[10px] font-normal"
+                            className="text-sm font-normal"
                           >
                             {tag}
                           </Badge>
@@ -321,7 +321,7 @@ export function VirtualNodeList({
                     )}
                   </div>
 
-                  <div className="flex items-center gap-0.5 shrink-0">
+                  <div className="flex items-center gap-1 shrink-0">
                     <Button
                       type="button"
                       variant="ghost"
@@ -333,7 +333,7 @@ export function VirtualNodeList({
                         setDialogOpen(true);
                       }}
                     >
-                      <Pencil className="h-3.5 w-3.5" />
+                      <Pencil className="h-4 w-4" />
                     </Button>
                     <Button
                       type="button"
@@ -343,7 +343,7 @@ export function VirtualNodeList({
                       title={t("server.form.virtualNode.delete")}
                       onClick={() => setDeleteNode(node)}
                     >
-                      <Trash2 className="h-3.5 w-3.5" />
+                      <Trash2 className="h-4 w-4" />
                     </Button>
                   </div>
                 </div>
@@ -490,7 +490,7 @@ function ChildNodeDialog({
         </DialogHeader>
 
         <div className="flex-1 min-h-0 overflow-y-auto space-y-3 px-6 py-4">
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label>{t("server.form.name.label")}</Label>
             <Input
               value={name}
@@ -500,7 +500,7 @@ function ChildNodeDialog({
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>{t("server.form.virtualNode.host")}</Label>
               <Input
                 value={host}
@@ -508,7 +508,7 @@ function ChildNodeDialog({
                 placeholder={t("server.form.virtualNode.hostPlaceholder")}
               />
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>{t("server.form.virtualNode.port")}</Label>
               <Input
                 type="number"
@@ -526,14 +526,14 @@ function ChildNodeDialog({
             <Switch checked={show} onCheckedChange={setShow} />
           </div>
 
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label>{t("server.form.virtualNode.groupIds")}</Label>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-sm text-muted-foreground">
               {t("server.form.virtualNode.groupIdsHint")}
             </p>
             <div className="flex flex-wrap gap-2 rounded-md border p-2 min-h-10">
               {groups.length === 0 && (
-                <span className="text-xs text-muted-foreground">
+                <span className="text-sm text-muted-foreground">
                   {parentHasNoGroups
                     ? t("server.form.virtualNode.groupIdsParentEmpty")
                     : t("server.form.groups.empty")}
@@ -553,7 +553,7 @@ function ChildNodeDialog({
                       )
                     }
                     className={cn(
-                      "rounded-md border px-2.5 py-1 text-xs transition-colors",
+                      "rounded-md border px-3 py-1 text-sm transition-colors",
                       active
                         ? "border-primary bg-primary text-primary-foreground"
                         : "hover:bg-accent",
@@ -566,13 +566,13 @@ function ChildNodeDialog({
             </div>
           </div>
 
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label>{t("server.form.virtualNode.tags")}</Label>
-            <div className="flex flex-wrap items-center gap-1.5 rounded-md border px-2 py-1.5 min-h-10">
+            <div className="flex flex-wrap items-center gap-2 rounded-md border px-2 py-2 min-h-10">
               {tags.map((tag) => (
                 <span
                   key={tag}
-                  className="inline-flex items-center gap-1 rounded-md bg-secondary px-2 py-0.5 text-xs"
+                  className="inline-flex items-center gap-1 rounded-md bg-secondary px-2 py-1 text-sm"
                 >
                   {tag}
                   <button

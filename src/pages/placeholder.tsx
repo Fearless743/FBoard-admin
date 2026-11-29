@@ -37,9 +37,9 @@ export function Placeholder({
         <Construction className="h-10 w-10 text-muted-foreground/60" />
         <div className="space-y-1">
           <p className="text-sm font-medium">{resolvedTitle}</p>
-          {pageDesc && <p className="max-w-md text-xs text-muted-foreground">{pageDesc}</p>}
+          {pageDesc && <p className="max-w-md text-sm text-muted-foreground">{pageDesc}</p>}
         </div>
-        <p className="text-xs text-muted-foreground/60">
+        <p className="text-sm text-muted-foreground/60">
           {t("common.pageNotImplemented")}
         </p>
       </div>

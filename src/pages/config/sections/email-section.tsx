@@ -75,11 +75,11 @@ function EmailSectionBody({ data }: { data: Record<string, unknown> }) {
       <div className="rounded-lg border bg-muted/30 p-4">
         <div className="mb-3">
           <p className="text-sm font-medium">{t("settings.email.test.title")}</p>
-          <p className="text-xs text-muted-foreground">{t("settings.email.test.description")}</p>
+          <p className="text-sm text-muted-foreground">{t("settings.email.test.description")}</p>
         </div>
         <div className="grid gap-2 sm:grid-cols-2">
           <div className="space-y-1">
-            <Label className="text-xs">{t("settings.email.test.label_to")}</Label>
+            <Label className="text-sm">{t("settings.email.test.label_to")}</Label>
             <Input
               placeholder={t("settings.email.test.placeholder_to")}
               value={test.to}
@@ -87,7 +87,7 @@ function EmailSectionBody({ data }: { data: Record<string, unknown> }) {
             />
           </div>
           <div className="space-y-1">
-            <Label className="text-xs">{t("settings.email.test.label_subject")}</Label>
+            <Label className="text-sm">{t("settings.email.test.label_subject")}</Label>
             <Input
               placeholder={t("settings.email.test.placeholder_subject")}
               value={test.subject}

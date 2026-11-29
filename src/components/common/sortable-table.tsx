@@ -66,6 +66,7 @@ export function SortableRow({ id, children }: { id: number; children: ReactNode 
 
   return (
     <tr
+      className="group"
       ref={setNodeRef}
       style={{
         transform: enabled ? CSS.Transform.toString(transform) : undefined,

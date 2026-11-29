@@ -151,13 +151,13 @@ function kernelActionDisabled(
 function KernelStatusBadge({ machine }: { machine: Machine }) {
   const { t } = useTranslation();
   if (!machine.is_online || !machine.is_active) {
-    return <span className="text-xs text-muted-foreground">—</span>;
+    return <span className="text-sm text-muted-foreground">—</span>;
   }
   const status = machineKernelStatus(machine);
   const k = machine.load_status?.kernel;
   if (status == null) {
     return (
-      <span className="text-xs text-muted-foreground" title={t("machine.columns.kernelUnknown")}>
+      <span className="text-sm text-muted-foreground" title={t("machine.columns.kernelUnknown")}>
         {t("machine.columns.kernelUnknown")}
       </span>
     );
@@ -190,12 +190,12 @@ function KernelStatusBadge({ machine }: { machine: Machine }) {
         })
       : undefined;
   return (
-    <div className="flex flex-col items-start gap-0.5">
+    <div className="flex flex-col items-start gap-1">
       <Badge variant={variant} className="font-normal">
         {t(labelKey)}
       </Badge>
       {detail ? (
-        <span className="text-[10px] tabular-nums text-muted-foreground">{detail}</span>
+        <span className="text-sm tabular-nums text-muted-foreground">{detail}</span>
       ) : null}
     </div>
   );
@@ -211,15 +211,15 @@ function LoadMeter({
   const text = value == null ? "—" : `${value.toFixed(value % 1 === 0 ? 0 : 1)}%`;
 
   return (
-    <div className="flex items-center gap-1.5 leading-none">
-      <span className="w-7 shrink-0 text-[10px] text-muted-foreground">{label}</span>
+    <div className="flex items-center gap-2 leading-none">
+      <span className="w-7 shrink-0 text-sm text-muted-foreground">{label}</span>
       <div className="h-1 min-w-[48px] flex-1 overflow-hidden rounded-full bg-muted">
         <div
           className={cn("h-full rounded-full transition-all", loadLevelClass(value))}
           style={{ width: `${value == null ? 0 : Math.max(value, value > 0 ? 4 : 0)}%` }}
         />
       </div>
-      <span className="w-8 shrink-0 text-right text-[10px] tabular-nums text-muted-foreground">
+      <span className="w-8 shrink-0 text-right text-sm tabular-nums text-muted-foreground">
         {text}
       </span>
     </div>
@@ -229,7 +229,7 @@ function LoadMeter({
 function LoadStatusCell({ load }: { load?: MachineLoadStatus | null }) {
   const { t } = useTranslation();
   if (!load) {
-    return <span className="text-xs text-muted-foreground">{t("machine.columns.noData")}</span>;
+    return <span className="text-sm text-muted-foreground">{t("machine.columns.noData")}</span>;
   }
 
   const cpu = load.cpu == null ? null : Math.min(100, Math.round(load.cpu * 10) / 10);
@@ -250,7 +250,7 @@ function LoadStatusCell({ load }: { load?: MachineLoadStatus | null }) {
     <TooltipProvider delayDuration={200}>
       <Tooltip>
         <TooltipTrigger asChild>
-          <div className="flex min-w-[140px] max-w-[180px] cursor-default flex-col gap-0.5 py-0">
+          <div className="flex min-w-[140px] max-w-[180px] cursor-default flex-col gap-1 py-0">
             <LoadMeter label={t("machine.columns.cpu")} value={cpu} />
             <LoadMeter label={t("machine.columns.memory")} value={mem} />
             <LoadMeter label={t("machine.columns.disk")} value={disk} />
@@ -258,7 +258,7 @@ function LoadStatusCell({ load }: { load?: MachineLoadStatus | null }) {
         </TooltipTrigger>
         <TooltipContent
           side="top"
-          className="max-w-xs space-y-1 bg-popover text-popover-foreground border text-xs shadow-md"
+          className="max-w-xs space-y-1 bg-popover text-popover-foreground border text-sm"
         >
           <p className="font-medium">{t("machine.columns.load")}</p>
           <p>
@@ -300,7 +300,7 @@ function CurrentLoadSummary({ load }: { load?: MachineLoadStatus | null }) {
   const { t } = useTranslation();
   if (!load) {
     return (
-      <div className="rounded-lg border border-dashed p-3 text-xs text-muted-foreground">
+      <div className="rounded-lg border border-dashed p-3 text-sm text-muted-foreground">
         {t("machine.columns.noData")}
       </div>
     );
@@ -357,29 +357,29 @@ function CurrentLoadSummary({ load }: { load?: MachineLoadStatus | null }) {
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
       {items.map((item) => (
         <div key={item.key} className="rounded-lg border bg-muted/20 p-3">
-          <div className="mb-2 flex items-center justify-between text-xs text-muted-foreground">
+          <div className="mb-2 flex items-center justify-between text-sm text-muted-foreground">
             <span>{item.label}</span>
             <span className="tabular-nums font-medium text-foreground">
               {item.value == null ? "—" : `${item.value.toFixed(item.value % 1 === 0 ? 0 : 1)}%`}
             </span>
           </div>
-          <div className="mb-2 h-1.5 overflow-hidden rounded-full bg-muted">
+          <div className="mb-2 h-2 overflow-hidden rounded-full bg-muted">
             <div
               className={cn("h-full rounded-full", loadLevelClass(item.value))}
               style={{ width: `${item.value == null ? 0 : Math.max(item.value, item.value > 0 ? 4 : 0)}%` }}
             />
           </div>
-          <p className="truncate text-[11px] text-muted-foreground tabular-nums">{item.detail}</p>
+          <p className="truncate text-sm text-muted-foreground tabular-nums">{item.detail}</p>
         </div>
       ))}
       {load.net && (
         <div className="col-span-2 rounded-lg border bg-muted/20 p-3 sm:col-span-4">
-          <div className="mb-1 text-xs text-muted-foreground">Network</div>
+          <div className="mb-1 text-sm text-muted-foreground">Network</div>
           <p className="text-sm tabular-nums">
             ↓ {formatBytes(load.net.in_speed || 0)}/s · ↑ {formatBytes(load.net.out_speed || 0)}/s
           </p>
           {load.updated_at ? (
-            <p className="mt-1 text-[11px] text-muted-foreground">
+            <p className="mt-1 text-sm text-muted-foreground">
               {t("machine.columns.lastReport")}: {formatDate(load.updated_at)}
             </p>
           ) : null}
@@ -482,21 +482,18 @@ export function MachineListPage() {
                 count: summary.nodes,
               })}
               icon={<Server className="h-4 w-4" />}
-              iconClassName="bg-sky-500/10 text-sky-600 dark:text-sky-400"
             />
             <StatCard
               title={t("machine.overview.online")}
               value={summary.online.toLocaleString()}
               footer={t("machine.overview.online_hint")}
               icon={<Wifi className="h-4 w-4" />}
-              iconClassName="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
             />
             <StatCard
               title={t("machine.overview.offline")}
               value={summary.offline.toLocaleString()}
               footer={t("machine.overview.offline_hint")}
               icon={<WifiOff className="h-4 w-4" />}
-              iconClassName="bg-rose-500/10 text-rose-600 dark:text-rose-400"
               highlight={summary.offline > 0}
             />
             <StatCard
@@ -504,7 +501,6 @@ export function MachineListPage() {
               value={summary.high_load.toLocaleString()}
               footer={t("machine.overview.high_load_hint")}
               icon={<Gauge className="h-4 w-4" />}
-              iconClassName="bg-amber-500/10 text-amber-600 dark:text-amber-400"
               highlight={summary.high_load > 0}
             />
             <StatCard
@@ -512,7 +508,6 @@ export function MachineListPage() {
               value={summary.nodes.toLocaleString()}
               footer={t("machine.overview.nodes_suffix")}
               icon={<Network className="h-4 w-4" />}
-              iconClassName="bg-violet-500/10 text-violet-600 dark:text-violet-400"
             />
           </>
         )}
@@ -579,7 +574,7 @@ export function MachineListPage() {
               </TableRow>
             ) : (
               list.map((m) => (
-                <TableRow key={m.id}>
+                <TableRow key={m.id} className="group">
                   <TableCell><IdBadge id={m.id} /></TableCell>
                   <TableCell className="font-medium">{m.name}</TableCell>
                   <TableCell className="text-center">
@@ -592,7 +587,7 @@ export function MachineListPage() {
                     )}
                   </TableCell>
                   <TableCell className="text-right tabular-nums">{m.servers_count ?? 0}</TableCell>
-                  <TableCell className="text-xs font-mono text-muted-foreground tabular-nums">
+                  <TableCell className="text-sm font-mono text-muted-foreground tabular-nums">
                     {m.version || m.load_status?.version || "—"}
                   </TableCell>
                   <TableCell>
@@ -601,11 +596,11 @@ export function MachineListPage() {
                   <TableCell>
                     <LoadStatusCell load={m.load_status} />
                   </TableCell>
-                  <TableCell className="text-xs text-muted-foreground">
+                  <TableCell className="text-sm text-muted-foreground">
                     {m.last_seen_at ? formatDate(m.last_seen_at) : t("machine.columns.never")}
                   </TableCell>
                   <TableCell className="text-right">
-                    <div className="flex items-center justify-end">
+                    <div className="flex items-center justify-end transition-opacity md:pointer-events-none md:opacity-0 md:group-hover:pointer-events-auto md:group-hover:opacity-100 md:group-focus-within:pointer-events-auto md:group-focus-within:opacity-100 md:has-[[data-state=open]]:pointer-events-auto md:has-[[data-state=open]]:opacity-100">
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                           <Button
@@ -925,7 +920,7 @@ function MachineFormDialog({
           </DialogTitle>
         </DialogHeader>
         <div className="flex-1 min-h-0 overflow-y-auto space-y-3 px-6 py-4">
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label>{t("machine.form.name")}</Label>
             <Input
               value={name}
@@ -933,7 +928,7 @@ function MachineFormDialog({
               placeholder={t("machine.form.namePlaceholder")}
             />
           </div>
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label>{t("machine.form.notes")}</Label>
             <Textarea
               rows={3}
@@ -945,7 +940,7 @@ function MachineFormDialog({
           <div className="flex items-center justify-between rounded-md border p-3">
             <div>
               <Label className="text-sm font-normal">{t("machine.form.isActive")}</Label>
-              <p className="mt-1 text-xs text-muted-foreground">
+              <p className="mt-1 text-sm text-muted-foreground">
                 {t("machine.form.isActiveDescription")}
               </p>
             </div>
@@ -1080,13 +1075,13 @@ function MultiSeriesChart({
   return (
     <div ref={containerRef} style={{ width: "100%" }} className="select-none">
       {/* Legend */}
-      <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
+      <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
         {(["cpu", "mem", "disk"] as const).map((key) => (
           <button
             key={key}
             type="button"
             className={cn(
-              "inline-flex items-center gap-1 rounded px-1 py-0.5 transition-opacity hover:bg-muted",
+              "inline-flex items-center gap-1 rounded px-1 py-1 transition-opacity hover:bg-muted",
               visible[key] ? "opacity-100" : "opacity-40",
             )}
             onClick={() => setVisible((v) => ({ ...v, [key]: !v[key] }))}
@@ -1104,7 +1099,7 @@ function MultiSeriesChart({
             key={key}
             type="button"
             className={cn(
-              "inline-flex items-center gap-1 rounded px-1 py-0.5 transition-opacity hover:bg-muted",
+              "inline-flex items-center gap-1 rounded px-1 py-1 transition-opacity hover:bg-muted",
               visible[key] ? "opacity-100" : "opacity-40",
             )}
             onClick={() => setVisible((v) => ({ ...v, [key]: !v[key] }))}
@@ -1137,7 +1132,7 @@ function MultiSeriesChart({
               y={gl.y + 4}
               textAnchor="end"
               fill="hsl(var(--muted-foreground))"
-              fontSize={10}
+              fontSize={14}
             >
               {gl.label}
             </text>
@@ -1155,7 +1150,7 @@ function MultiSeriesChart({
               y={size.h - 5}
               textAnchor="middle"
               fill="hsl(var(--muted-foreground))"
-              fontSize={10}
+              fontSize={14}
             >
               {d.time}
             </text>
@@ -1274,7 +1269,7 @@ function MultiSeriesChart({
                   border: "1px solid hsl(var(--border))",
                   borderRadius: 8,
                   padding: "8px 12px",
-                  fontSize: 12,
+                  fontSize: 14,
                   color: "hsl(var(--popover-foreground))",
                   pointerEvents: "none",
                 }}
@@ -1334,7 +1329,7 @@ function NodeHostPort({
           {full}
         </span>
       </TooltipTrigger>
-      <TooltipContent side="top" className="max-w-xs break-all font-mono text-xs">
+      <TooltipContent side="top" className="max-w-xs break-all font-mono text-sm">
         {full}
       </TooltipContent>
     </Tooltip>
@@ -1522,13 +1517,13 @@ function MachineDetailDialog({
                           ? cpu
                           : (history![history!.length - 1] as any).cpu;
                       return (
-                        <span className="font-mono text-xs text-muted-foreground">
+                        <span className="font-mono text-sm text-muted-foreground">
                           {t("machine.columns.cpu")} {Number(value).toFixed(0)}%
                         </span>
                       );
                     })()}
                   </div>
-                  <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+                  <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
                     <span>
                       {t("machine.columns.lastSeen")}:{" "}
                       {machine.last_seen_at
@@ -1571,7 +1566,7 @@ function MachineDetailDialog({
                     )}
                   </div>
                   {token && (
-                    <p className="max-w-[520px] truncate text-xs text-muted-foreground font-mono">
+                    <p className="max-w-[520px] truncate text-sm text-muted-foreground font-mono">
                       {showToken ? token : "••••••••" + token.slice(-8)}
                     </p>
                   )}
@@ -1580,7 +1575,7 @@ function MachineDetailDialog({
                   <Button
                     size="sm"
                     variant="default"
-                    className="gap-1.5 text-xs"
+                    className="gap-2 text-sm"
                     onClick={() => {
                       const id = machine.id;
                       onOpenChange(false);
@@ -1593,7 +1588,7 @@ function MachineDetailDialog({
                   <Button
                     size="sm"
                     variant="outline"
-                    className="gap-1.5 text-xs"
+                    className="gap-2 text-sm"
                     onClick={() => navigate(adminPath("server/manage") + "?machineId=" + machine.id)}
                   >
                     {t("machine.detail.openNodeManage")}
@@ -1625,15 +1620,15 @@ function MachineDetailDialog({
                   <Activity className="h-4 w-4" />
                   {t("machine.detail.loadTrend")}
                 </CardTitle>
-                <div className="flex gap-1 rounded-md border bg-muted/40 p-0.5">
+                <div className="flex gap-1 rounded-md border bg-muted/40 p-1">
                   {RANGES.map((r, i) => (
                     <button
                       key={r.hours}
                       type="button"
                       className={cn(
-                        "rounded-sm px-2 py-0.5 text-xs transition-colors",
+                        "rounded-sm px-2 py-1 text-sm transition-colors",
                         i === rangeIdx
-                          ? "bg-background text-foreground shadow-sm"
+                          ? "bg-background text-foreground"
                           : "text-muted-foreground hover:text-foreground",
                       )}
                       onClick={() => {
@@ -1661,14 +1656,14 @@ function MachineDetailDialog({
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-              <p className="text-xs text-muted-foreground">
+              <p className="text-sm text-muted-foreground">
                 {t("machine.token.description")}
               </p>
               <div className="flex gap-2">
                 <Button
                   variant="outline"
                   size="sm"
-                  className="gap-1.5 font-mono text-xs"
+                  className="gap-2 font-mono text-sm"
                   onClick={() => {
                     if (token) {
                       setShowToken((v) => !v);
@@ -1678,9 +1673,9 @@ function MachineDetailDialog({
                   }}
                 >
                   {showToken ? (
-                    <EyeOff className="h-3.5 w-3.5" />
+                    <EyeOff className="h-4 w-4" />
                   ) : (
-                    <Eye className="h-3.5 w-3.5" />
+                    <Eye className="h-4 w-4" />
                   )}
                   {token && showToken
                     ? t("machine.token.hide")
@@ -1689,16 +1684,16 @@ function MachineDetailDialog({
                 <Button
                   variant="outline"
                   size="sm"
-                  className="gap-1.5 font-mono text-xs"
+                  className="gap-2 font-mono text-sm"
                   onClick={onResetToken}
                 >
-                  <Loader2 className="h-3.5 w-3.5" />
+                  <Loader2 className="h-4 w-4" />
                   {t("machine.token.reset")}
                 </Button>
               </div>
               {showToken && token && (
                 <div className="flex items-center gap-2 rounded-md border bg-muted/50 p-2">
-                  <code className="flex-1 font-mono text-xs break-all">{token}</code>
+                  <code className="flex-1 font-mono text-sm break-all">{token}</code>
                   <Button
                     size="icon"
                     variant="ghost"
@@ -1715,7 +1710,7 @@ function MachineDetailDialog({
                       }
                     }}
                   >
-                    <Copy className="h-3.5 w-3.5" />
+                    <Copy className="h-4 w-4" />
                   </Button>
                 </div>
               )}
@@ -1731,11 +1726,11 @@ function MachineDetailDialog({
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-              <p className="text-xs text-muted-foreground">
+              <p className="text-sm text-muted-foreground">
                 {t("machine.install.description")}
               </p>
               <div className="group relative rounded-lg border bg-muted/50 p-3">
-                <code className="block whitespace-pre-wrap break-all pr-8 font-mono text-xs">
+                <code className="block whitespace-pre-wrap break-all pr-8 font-mono text-sm">
                   {installCmd || t("machine.install.loading")}
                 </code>
                 {installCmd && (
@@ -1757,18 +1752,18 @@ function MachineDetailDialog({
                       }
                     }}
                   >
-                    {copyCmdLoading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : (copied === "cmd" ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />)}
+                    {copyCmdLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : (copied === "cmd" ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />)}
                   </Button>
                 )}
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-xs text-muted-foreground">
+                <p className="text-sm text-muted-foreground">
                   {t("machine.install.hint")}
                 </p>
                 <Button
                   variant="outline"
                   size="sm"
-                  className="gap-1.5 font-mono text-xs"
+                  className="gap-2 font-mono text-sm"
                   disabled={copyCmdLoading}
                   onClick={async () => {
                     if (!installCmd) return;
@@ -1785,7 +1780,7 @@ function MachineDetailDialog({
                     }
                   }}
                 >
-                  {copyCmdLoading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Copy className="h-3.5 w-3.5" />}
+                  {copyCmdLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Copy className="h-4 w-4" />}
                   {t("machine.install.copy")}
                 </Button>
               </div>
@@ -1800,12 +1795,12 @@ function MachineDetailDialog({
                   {t("machine.detail.associatedNodes")}
                 </CardTitle>
                 <div className="flex flex-wrap items-center gap-2">
-                  <Badge variant="secondary" className="text-xs font-mono">
+                  <Badge variant="secondary" className="text-sm font-mono">
                     {t("machine.detail.nodeCount", {
                       count: (nodes || []).length,
                     })}
                   </Badge>
-                  <Badge variant="outline" className="text-xs font-mono">
+                  <Badge variant="outline" className="text-sm font-mono">
                     {t("machine.detail.nodeEnabledCount", {
                       count: activeNodes,
                     })}
@@ -1813,20 +1808,20 @@ function MachineDetailDialog({
                   <Button
                     variant="outline"
                     size="sm"
-                    className="gap-1 text-xs"
+                    className="gap-1 text-sm"
                     onClick={() => setBindOpen(true)}
                   >
-                    <Link2 className="h-3.5 w-3.5" />
+                    <Link2 className="h-4 w-4" />
                     {t("machine.detail.bindExistingButton")}
                   </Button>
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="gap-1 text-xs"
+                    className="gap-1 text-sm"
                     onClick={() => navigate(adminPath("server/manage") + "?machineId=" + machine.id)}
                   >
                     {t("machine.detail.openNodeManage")}
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    <ArrowRight className="h-4 w-4" />
                   </Button>
                 </div>
               </div>
@@ -1845,16 +1840,16 @@ function MachineDetailDialog({
                   <Table>
                     <TableHeader>
                       <TableRow>
-                        <TableHead className="font-mono text-xs">
+                        <TableHead className="font-mono text-sm">
                           {t("machine.detail.nodeName")}
                         </TableHead>
-                        <TableHead className="font-mono text-xs">
+                        <TableHead className="font-mono text-sm">
                           {t("machine.detail.nodeType")}
                         </TableHead>
-                        <TableHead className="font-mono text-xs">
+                        <TableHead className="font-mono text-sm">
                           {t("machine.detail.nodeHost")}
                         </TableHead>
-                        <TableHead className="text-center font-mono text-xs">
+                        <TableHead className="text-center font-mono text-sm">
                           {t("machine.detail.nodeEnabled")}
                         </TableHead>
                         <TableHead className="w-10" />
@@ -1863,27 +1858,27 @@ function MachineDetailDialog({
                     <TableBody>
                       {nodes.map((n: any) => (
                         <TableRow key={n.id}>
-                          <TableCell className="font-mono text-xs">
+                          <TableCell className="font-mono text-sm">
                             <button
                               type="button"
                               className="inline-flex items-center gap-1 text-left text-primary hover:underline"
                             >
-                              <Badge variant="secondary" className="font-mono text-[10px]">
+                              <Badge variant="secondary" className="font-mono text-sm">
                                 {n.id}
                               </Badge>
                               {n.name}
                               <ExternalLink className="h-3 w-3 shrink-0" />
                             </button>
                           </TableCell>
-                          <TableCell className="text-xs">
+                          <TableCell className="text-sm">
                             <Badge
                               variant="outline"
-                              className="font-mono text-[10px]"
+                              className="font-mono text-sm"
                             >
                               {n.type}
                             </Badge>
                           </TableCell>
-                          <TableCell className="max-w-[200px] font-mono text-xs text-muted-foreground">
+                          <TableCell className="max-w-[200px] font-mono text-sm text-muted-foreground">
                             <NodeHostPort host={n.host} port={n.port} />
                           </TableCell>
                           <TableCell className="text-center">
@@ -1902,7 +1897,7 @@ function MachineDetailDialog({
                               title={t("machine.detail.unbindNode")}
                               onClick={() => setUnbindTarget(n)}
                             >
-                              <Unlink className="h-3.5 w-3.5" />
+                              <Unlink className="h-4 w-4" />
                             </Button>
                           </TableCell>
                         </TableRow>
@@ -2083,7 +2078,7 @@ function BindNodesDialog({
           {/* 搜索 + 类型筛选 + 全选 */}
           <div className="flex flex-wrap items-center gap-2">
             <div className="relative min-w-[200px] flex-1">
-              <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+              <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
               <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
@@ -2107,11 +2102,11 @@ function BindNodesDialog({
             <Button
               variant="outline"
               size="sm"
-              className="gap-1.5 text-xs"
+              className="gap-2 text-sm"
               disabled={!nodes.length}
               onClick={toggleAll}
             >
-              <Check className="h-3.5 w-3.5" />
+              <Check className="h-4 w-4" />
               {t("machine.detail.selectAll", { count: nodes.length })}
             </Button>
           </div>
@@ -2149,16 +2144,16 @@ function BindNodesDialog({
                       >
                         {active && <Check className="h-3 w-3" />}
                       </span>
-                      <Badge variant="secondary" className="font-mono text-[10px] shrink-0">
+                      <Badge variant="secondary" className="font-mono text-sm shrink-0">
                         {n.id}
                       </Badge>
                       <span className="flex-1 truncate font-mono text-sm">
                         {n.name}
                       </span>
-                      <Badge variant="outline" className="font-mono text-[10px]">
+                      <Badge variant="outline" className="font-mono text-sm">
                         {n.type}
                       </Badge>
-                      <span className="hidden max-w-[140px] truncate font-mono text-xs text-muted-foreground sm:inline-block align-bottom">
+                      <span className="hidden max-w-[140px] truncate font-mono text-sm text-muted-foreground sm:inline-block align-bottom">
                         {n.host}:{n.port}
                       </span>
                     </button>
@@ -2170,7 +2165,7 @@ function BindNodesDialog({
 
           {/* 已选 + 分页 */}
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs text-muted-foreground">
+            <span className="text-sm text-muted-foreground">
               {t("machine.detail.selectedCount", { count: selected.size })}
             </span>
             <Pagination
@@ -2274,41 +2269,41 @@ function MachineLogsDialog({
 
         <div className="flex-1 min-h-0 overflow-y-auto space-y-3 px-6 py-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs text-muted-foreground">
+            <p className="text-sm text-muted-foreground">
               {t("machine.logs.description")}
             </p>
             <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="secondary" className="text-xs font-mono">
+              <Badge variant="secondary" className="text-sm font-mono">
                 {t("machine.logs.lineCount", { count: logLines.length })}
               </Badge>
               {logsMeta.stale ? (
-                <Badge variant="outline" className="text-xs">
+                <Badge variant="outline" className="text-sm">
                   {t("machine.logs.stale")}
                 </Badge>
               ) : null}
               {logsMeta.online === false ? (
-                <Badge variant="destructive" className="text-xs">
+                <Badge variant="destructive" className="text-sm">
                   {t("machine.logs.offline")}
                 </Badge>
               ) : null}
               <Button
                 variant="outline"
                 size="sm"
-                className="gap-1.5 text-xs"
+                className="gap-2 text-sm"
                 disabled={logsLoading}
                 onClick={() => loadLogs(true)}
               >
                 {logsLoading ? (
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  <Loader2 className="h-4 w-4 animate-spin" />
                 ) : (
-                  <RefreshCw className="h-3.5 w-3.5" />
+                  <RefreshCw className="h-4 w-4" />
                 )}
                 {t("machine.logs.refresh")}
               </Button>
               <Button
                 variant="outline"
                 size="sm"
-                className="gap-1.5 text-xs"
+                className="gap-2 text-sm"
                 disabled={!logLines.length}
                 onClick={async () => {
                   try {
@@ -2319,14 +2314,14 @@ function MachineLogsDialog({
                   }
                 }}
               >
-                <Copy className="h-3.5 w-3.5" />
+                <Copy className="h-4 w-4" />
                 {t("machine.logs.copy")}
               </Button>
             </div>
           </div>
 
           {logsMeta.message ? (
-            <p className="text-xs text-amber-600 dark:text-amber-400">
+            <p className="text-sm text-amber-600 dark:text-amber-400">
               {logsMeta.message}
             </p>
           ) : null}
@@ -2336,7 +2331,7 @@ function MachineLogsDialog({
           ) : (
             <pre
               ref={logBoxRef}
-              className="h-[min(60vh,520px)] overflow-auto rounded-lg border bg-foreground p-3 font-mono text-[11px] leading-5 text-background"
+              className="h-[min(60vh,520px)] overflow-auto rounded-lg border bg-foreground p-3 font-mono text-sm leading-5 text-background"
             >
               {logLines.length === 0
                 ? t("machine.logs.empty")

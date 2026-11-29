@@ -463,25 +463,25 @@ export function AdvancedSettingsDialog({
                 (showMuxTab ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-2 sm:grid-cols-3")
               }
             >
-              <TabsTrigger value="tls" className="text-xs sm:text-sm">
+              <TabsTrigger value="tls" className="text-sm sm:text-sm">
                 {t("server.dynamic_form.advanced.tls_tab")}
               </TabsTrigger>
               {showMuxTab && (
-                <TabsTrigger value="multiplex" className="text-xs sm:text-sm">
+                <TabsTrigger value="multiplex" className="text-sm sm:text-sm">
                   {t("server.dynamic_form.advanced.multiplex_tab")}
                 </TabsTrigger>
               )}
-              <TabsTrigger value="outbounds" className="text-xs sm:text-sm">
+              <TabsTrigger value="outbounds" className="text-sm sm:text-sm">
                 {t("server.dynamic_form.routing.outbounds_tab")}
               </TabsTrigger>
-              <TabsTrigger value="routes" className="text-xs sm:text-sm">
+              <TabsTrigger value="routes" className="text-sm sm:text-sm">
                 {t("server.dynamic_form.routing.routes_tab")}
               </TabsTrigger>
             </TabsList>
 
             {/* TLS / cert_config */}
             <TabsContent value="tls" className="mt-4 space-y-4">
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <Label>{t("server.dynamic_form.cert_config.cert_mode.label")}</Label>
                 <Select
                   value={certMode}
@@ -499,13 +499,13 @@ export function AdvancedSettingsDialog({
                   </SelectContent>
                 </Select>
                 {modeDesc && (
-                  <p className="text-xs text-muted-foreground">{modeDesc}</p>
+                  <p className="text-sm text-muted-foreground">{modeDesc}</p>
                 )}
               </div>
 
               {certMode !== "none" && (
                 <>
-                  <div className="space-y-1.5">
+                  <div className="space-y-2">
                     <Label>{t("server.dynamic_form.cert_config.domain.label")}</Label>
                     <Input
                       placeholder={t(
@@ -518,7 +518,7 @@ export function AdvancedSettingsDialog({
                   </div>
 
                   {(certMode === "http" || certMode === "dns") && (
-                    <div className="space-y-1.5">
+                    <div className="space-y-2">
                       <Label>{t("server.dynamic_form.cert_config.email.label")}</Label>
                       <Input
                         type="email"
@@ -533,7 +533,7 @@ export function AdvancedSettingsDialog({
                   )}
 
                   {certMode === "http" && (
-                    <div className="space-y-1.5">
+                    <div className="space-y-2">
                       <Label>
                         {t("server.dynamic_form.cert_config.http_port.label")}
                       </Label>
@@ -548,7 +548,7 @@ export function AdvancedSettingsDialog({
                           )
                         }
                       />
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-sm text-muted-foreground">
                         {t("server.dynamic_form.cert_config.http_port.description")}
                       </p>
                     </div>
@@ -556,7 +556,7 @@ export function AdvancedSettingsDialog({
 
                   {certMode === "dns" && (
                     <>
-                      <div className="space-y-1.5">
+                      <div className="space-y-2">
                         <Label>
                           {t("server.dynamic_form.cert_config.dns_provider.label")}
                         </Label>
@@ -576,17 +576,17 @@ export function AdvancedSettingsDialog({
                           </SelectContent>
                         </Select>
                       </div>
-                      <div className="space-y-1.5">
+                      <div className="space-y-2">
                         <Label>
                           {t("server.dynamic_form.cert_config.dns_env.label")}
                         </Label>
                         <Textarea
-                          className="min-h-[100px] font-mono text-xs"
+                          className="min-h-[100px] font-mono text-sm"
                           placeholder={"CLOUDFLARE_DNS_API_TOKEN=xxx"}
                           value={dnsEnvText}
                           onChange={(e) => setDnsEnvText(e.target.value)}
                         />
-                        <p className="text-xs text-muted-foreground">
+                        <p className="text-sm text-muted-foreground">
                           {t(
                             "server.dynamic_form.cert_config.dns_env.description_short",
                           )}
@@ -609,12 +609,12 @@ export function AdvancedSettingsDialog({
                             type="button"
                             variant="link"
                             size="sm"
-                            className="h-auto p-0 text-xs"
+                            className="h-auto p-0 text-sm"
                             onClick={() =>
                               setShowSaveTemplateForm((v) => !v)
                             }
                           >
-                            <BookmarkPlus className="h-3.5 w-3.5" />
+                            <BookmarkPlus className="h-4 w-4" />
                             {t(
                               "server.dynamic_form.cert_config.templates.save_current",
                             )}
@@ -660,7 +660,7 @@ export function AdvancedSettingsDialog({
                                 onClick={() => void handleSaveCertTemplate()}
                               >
                                 {savingTemplate && (
-                                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                                  <Loader2 className="h-4 w-4 animate-spin" />
                                 )}
                                 {t(
                                   "server.dynamic_form.cert_config.templates.save",
@@ -672,7 +672,7 @@ export function AdvancedSettingsDialog({
 
                         <div className="flex gap-2">
                           <Input
-                            className="h-8 text-xs"
+                            className="h-8 text-sm"
                             placeholder={t(
                               "server.dynamic_form.cert_config.templates.search_placeholder",
                             )}
@@ -682,29 +682,29 @@ export function AdvancedSettingsDialog({
                         </div>
 
                         {certTemplatesLoading ? (
-                          <div className="flex items-center justify-center gap-2 rounded-md border border-dashed px-3 py-4 text-xs text-muted-foreground">
-                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                          <div className="flex items-center justify-center gap-2 rounded-md border border-dashed px-3 py-4 text-sm text-muted-foreground">
+                            <Loader2 className="h-4 w-4 animate-spin" />
                             {t("common.loading")}
                           </div>
                         ) : certTemplates.length === 0 ? (
-                          <p className="rounded-md border border-dashed px-3 py-4 text-center text-xs text-muted-foreground">
+                          <p className="rounded-md border border-dashed px-3 py-4 text-center text-sm text-muted-foreground">
                             {t(
                               "server.dynamic_form.cert_config.templates.empty",
                             )}
                           </p>
                         ) : (
-                          <div className="space-y-1.5">
+                          <div className="space-y-2">
                             {certTemplates.map((tmpl) => (
                               <div
                                 key={tmpl.id}
                                 className="flex items-start justify-between gap-3 rounded-md border px-3 py-2"
                               >
-                                <div className="min-w-0 space-y-0.5">
+                                <div className="min-w-0 space-y-1">
                                   <span className="block truncate text-sm font-medium">
                                     {tmpl.name}
                                   </span>
                                   {tmpl.description ? (
-                                    <p className="line-clamp-1 text-xs text-muted-foreground">
+                                    <p className="line-clamp-1 text-sm text-muted-foreground">
                                       {tmpl.description}
                                     </p>
                                   ) : null}
@@ -728,9 +728,9 @@ export function AdvancedSettingsDialog({
                                     }
                                   >
                                     {deletingTemplateId === Number(tmpl.id) ? (
-                                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                                      <Loader2 className="h-4 w-4 animate-spin" />
                                     ) : (
-                                      <Trash2 className="h-3.5 w-3.5" />
+                                      <Trash2 className="h-4 w-4" />
                                     )}
                                   </Button>
                                   <Button
@@ -740,7 +740,7 @@ export function AdvancedSettingsDialog({
                                     className="h-7"
                                     onClick={() => applyCertTemplate(tmpl)}
                                   >
-                                    <Check className="h-3.5 w-3.5" />
+                                    <Check className="h-4 w-4" />
                                     {t(
                                       "server.dynamic_form.cert_config.templates.use",
                                     )}
@@ -752,12 +752,12 @@ export function AdvancedSettingsDialog({
                         )}
                       </div>
 
-                      <div className="space-y-1.5">
+                      <div className="space-y-2">
                         <Label>
                           {t("server.dynamic_form.cert_config.cert_content.label")}
                         </Label>
                         <Textarea
-                          className="min-h-[140px] font-mono text-xs"
+                          className="min-h-[140px] font-mono text-sm"
                           placeholder={t(
                             "server.dynamic_form.cert_config.cert_content.placeholder",
                             {
@@ -770,18 +770,18 @@ export function AdvancedSettingsDialog({
                             updateCert("cert_content", e.target.value)
                           }
                         />
-                        <p className="text-xs text-muted-foreground">
+                        <p className="text-sm text-muted-foreground">
                           {t(
                             "server.dynamic_form.cert_config.cert_content.description",
                           )}
                         </p>
                       </div>
-                      <div className="space-y-1.5">
+                      <div className="space-y-2">
                         <Label>
                           {t("server.dynamic_form.cert_config.key_content.label")}
                         </Label>
                         <Textarea
-                          className="min-h-[140px] font-mono text-xs"
+                          className="min-h-[140px] font-mono text-sm"
                           placeholder={t(
                             "server.dynamic_form.cert_config.key_content.placeholder",
                             {
@@ -794,7 +794,7 @@ export function AdvancedSettingsDialog({
                             updateCert("key_content", e.target.value)
                           }
                         />
-                        <p className="text-xs text-muted-foreground">
+                        <p className="text-sm text-muted-foreground">
                           {t(
                             "server.dynamic_form.cert_config.key_content.description",
                           )}
@@ -814,7 +814,7 @@ export function AdvancedSettingsDialog({
                     <Label className="text-sm font-normal">
                       {t("server.dynamic_form.multiplex.enabled.label")}
                     </Label>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-sm text-muted-foreground">
                       {t("server.dynamic_form.multiplex.enabled.description")}
                     </p>
                   </div>
@@ -829,7 +829,7 @@ export function AdvancedSettingsDialog({
                 {multiplex.enabled && (
                   <>
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                      <div className="space-y-1.5">
+                      <div className="space-y-2">
                         <Label>
                           {t("server.dynamic_form.multiplex.protocol.label")}
                         </Label>
@@ -851,7 +851,7 @@ export function AdvancedSettingsDialog({
                           </SelectContent>
                         </Select>
                       </div>
-                      <div className="space-y-1.5">
+                      <div className="space-y-2">
                         <Label>
                           {t(
                             "server.dynamic_form.multiplex.max_connections.label",
@@ -894,7 +894,7 @@ export function AdvancedSettingsDialog({
                               "server.dynamic_form.multiplex.brutal.enabled.label",
                             )}
                           </Label>
-                          <p className="text-xs text-muted-foreground">
+                          <p className="text-sm text-muted-foreground">
                             {t("server.dynamic_form.multiplex.brutal.description")}
                           </p>
                         </div>
@@ -910,7 +910,7 @@ export function AdvancedSettingsDialog({
                       </div>
                       {multiplex.brutal?.enabled && (
                         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                          <div className="space-y-1.5">
+                          <div className="space-y-2">
                             <Label>
                               {t(
                                 "server.dynamic_form.multiplex.brutal.up_mbps.label",
@@ -934,7 +934,7 @@ export function AdvancedSettingsDialog({
                               }
                             />
                           </div>
-                          <div className="space-y-1.5">
+                          <div className="space-y-2">
                             <Label>
                               {t(
                                 "server.dynamic_form.multiplex.brutal.down_mbps.label",
@@ -971,7 +971,7 @@ export function AdvancedSettingsDialog({
               <Label>{t("server.dynamic_form.routing.outbounds")}</Label>
               <Textarea
                 className={cn(
-                  "min-h-[260px] font-mono text-xs",
+                  "min-h-[260px] font-mono text-sm",
                   outboundsError && "border-destructive",
                 )}
                 value={outboundsText}
@@ -982,9 +982,9 @@ export function AdvancedSettingsDialog({
                 placeholder={`[\n  {\n    "tag": "warp",\n    "protocol": "wireguard",\n    "settings": {}\n  }\n]`}
               />
               {outboundsError ? (
-                <p className="text-xs text-destructive">{outboundsError}</p>
+                <p className="text-sm text-destructive">{outboundsError}</p>
               ) : (
-                <p className="text-xs text-muted-foreground">
+                <p className="text-sm text-muted-foreground">
                   {t("server.dynamic_form.routing.error.must_be_array")}
                 </p>
               )}
@@ -995,7 +995,7 @@ export function AdvancedSettingsDialog({
               <Label>{t("server.dynamic_form.routing.routes")}</Label>
               <Textarea
                 className={cn(
-                  "min-h-[260px] font-mono text-xs",
+                  "min-h-[260px] font-mono text-sm",
                   routesError && "border-destructive",
                 )}
                 value={routesText}
@@ -1006,9 +1006,9 @@ export function AdvancedSettingsDialog({
                 placeholder={`[\n  {\n    "name": "to-warp",\n    "match": { "domains": ["openai.com"] },\n    "action": { "type": "route", "target": "warp" }\n  }\n]`}
               />
               {routesError ? (
-                <p className="text-xs text-destructive">{routesError}</p>
+                <p className="text-sm text-destructive">{routesError}</p>
               ) : (
-                <p className="text-xs text-muted-foreground">
+                <p className="text-sm text-muted-foreground">
                   {t("server.dynamic_form.routing.error.must_be_array")}
                 </p>
               )}

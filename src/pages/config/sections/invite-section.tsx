@@ -174,7 +174,7 @@ function InviteSectionBody({ data }: { data: Record<string, unknown> }) {
               );
             })}
           </div>
-          <div className={overLimit ? "text-xs text-destructive" : "text-xs text-muted-foreground"}>
+          <div className={overLimit ? "text-sm text-destructive" : "text-sm text-muted-foreground"}>
             {t("settings.invite.distribution_total", { total })}
           </div>
         </SwitchGroup>

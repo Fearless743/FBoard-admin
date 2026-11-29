@@ -87,7 +87,7 @@ export function GroupListPage() {
               </TableRow>
             ) : (
               groups.map((g) => (
-                <TableRow key={g.id}>
+                <TableRow key={g.id} className="group">
                   <TableCell><IdBadge id={g.id} /></TableCell>
                   <TableCell className="font-medium">{g.name}</TableCell>
                   <TableCell className="text-center">
@@ -111,7 +111,7 @@ export function GroupListPage() {
                     </Badge>
                   </TableCell>
                   <TableCell className="text-right">
-                    <div className="flex items-center justify-end gap-1">
+                    <div className="flex items-center justify-end gap-1 transition-opacity md:pointer-events-none md:opacity-0 md:group-hover:pointer-events-auto md:group-hover:opacity-100 md:group-focus-within:pointer-events-auto md:group-focus-within:opacity-100 md:has-[[data-state=open]]:pointer-events-auto md:has-[[data-state=open]]:opacity-100">
                       <Button
                         size="icon"
                         variant="ghost"
@@ -208,7 +208,7 @@ function GroupFormDialog({
             {group ? t("group.form.edit") : t("group.form.add")}
           </DialogTitle>
         </DialogHeader>
-        <div className="flex-1 min-h-0 overflow-y-auto space-y-1.5 px-6 py-4">
+        <div className="flex-1 min-h-0 overflow-y-auto space-y-2 px-6 py-4">
           <Label>{t("group.form.name")}</Label>
           <Input
             value={name}

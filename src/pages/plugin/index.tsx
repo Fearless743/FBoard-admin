@@ -232,11 +232,11 @@ export function PluginPage() {
                         <h3 className="font-semibold truncate">{p.name}</h3>
                         <Badge
                           variant="outline"
-                          className="text-[10px] px-1.5 py-0"
+                          className="text-sm px-2 py-0"
                         >
                           {getTypeLabel(p.type)}
                         </Badge>
-                        <span className="text-xs text-muted-foreground shrink-0">
+                        <span className="text-sm text-muted-foreground shrink-0">
                           v{p.version || "—"}
                         </span>
                         {p.has_readme && (
@@ -246,7 +246,7 @@ export function PluginPage() {
                             className="h-5 w-5"
                             onClick={() => setReading({ code: p.code, name: p.name })}
                           >
-                            <BookOpen className="h-3.5 w-3.5" />
+                            <BookOpen className="h-4 w-4" />
                           </Button>
                         )}
                         {p.has_static_files && status === "enabled" && (
@@ -256,11 +256,11 @@ export function PluginPage() {
                             className="h-5 w-5"
                             onClick={() => setBrowsing({ code: p.code, name: p.name })}
                           >
-                            <FileIcon className="h-3.5 w-3.5" />
+                            <FileIcon className="h-4 w-4" />
                           </Button>
                         )}
                       </div>
-                      <p className="text-xs text-muted-foreground truncate">
+                      <p className="text-sm text-muted-foreground truncate">
                         {p.description || ""}
                       </p>
                     </div>
@@ -310,7 +310,7 @@ export function PluginPage() {
                               setAction({ name: p.code, type: "delete" })
                             }
                           >
-                            <Trash2 className="h-3.5 w-3.5" />
+                            <Trash2 className="h-4 w-4" />
                           </Button>
                         )}
                       </>
@@ -330,7 +330,7 @@ export function PluginPage() {
                               })
                             }
                           >
-                            <Wrench className="h-3.5 w-3.5" />
+                            <Wrench className="h-4 w-4" />
                             {t("plugin.button.config")}
                           </Button>
                         ) : null}
@@ -376,7 +376,7 @@ export function PluginPage() {
                               }
                             }}
                           >
-                            {toggleLoading === "disable" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <PowerOff className="h-3.5 w-3.5" />}
+                            {toggleLoading === "disable" ? <Loader2 className="h-4 w-4 animate-spin" /> : <PowerOff className="h-4 w-4" />}
                             {t("plugin.button.disable")}
                           </Button>
                         ) : (
@@ -397,7 +397,7 @@ export function PluginPage() {
                               }
                             }}
                           >
-                            {toggleLoading === "enable" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Power className="h-3.5 w-3.5" />}
+                            {toggleLoading === "enable" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Power className="h-4 w-4" />}
                             {t("plugin.button.enable")}
                           </Button>
                         )}
@@ -561,7 +561,7 @@ function PluginStaticFilesDialog({
               variant="outline"
               onClick={() => window.open(selectedFile, "_blank", "noopener,noreferrer")}
             >
-              <ExternalLink className="h-3.5 w-3.5 mr-1" />
+              <ExternalLink className="h-4 w-4 mr-1" />
               {t("plugin.staticFiles.openInNewTab")}
             </Button>
           </div>
@@ -601,14 +601,14 @@ function PluginStaticFilesDialog({
             {files.map((file, idx) => (
               <div
                 key={idx}
-                className="flex items-center justify-between rounded-md border bg-card px-4 py-2.5 hover:bg-accent/50 transition-colors cursor-pointer"
+                className="flex items-center justify-between rounded-md border bg-card px-4 py-3 hover:bg-accent/50 transition-colors cursor-pointer"
                 onClick={() => handleOpenFile(file.url)}
               >
                 <div className="flex items-center gap-3 min-w-0 flex-1">
                   <span className="text-lg shrink-0">📄</span>
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-medium truncate">{file.path}</p>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-sm text-muted-foreground">
                       {formatSize(file.size)} · {formatDate(file.last_modified)}
                     </p>
                   </div>
@@ -622,7 +622,7 @@ function PluginStaticFilesDialog({
                     window.open(file.url, "_blank", "noopener,noreferrer");
                   }}
                 >
-                  <ExternalLink className="h-3.5 w-3.5" />
+                  <ExternalLink className="h-4 w-4" />
                 </Button>
               </div>
             ))}
@@ -830,10 +830,10 @@ function PluginConfigDialog({
 
               if (f.type === "json" || f.type === "yaml") {
                 return (
-                  <div key={f.key} className="space-y-1.5">
+                  <div key={f.key} className="space-y-2">
                     <div className="flex items-center justify-between gap-3">
                       <Label className="text-sm font-medium">{label}</Label>
-                      <Badge variant="outline" className="font-mono text-[10px] uppercase">
+                      <Badge variant="outline" className="font-mono text-sm uppercase">
                         {f.type}
                       </Badge>
                     </div>
@@ -846,7 +846,7 @@ function PluginConfigDialog({
                       />
                     </Suspense>
                     {description && (
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-sm text-muted-foreground">
                         {description}
                       </p>
                     )}
@@ -856,7 +856,7 @@ function PluginConfigDialog({
 
               if (f.type === "plan") {
                 return (
-                  <div key={f.key} className="space-y-1.5">
+                  <div key={f.key} className="space-y-2">
                     <Label className="text-sm font-medium">{label}</Label>
                     <Select
                       value={String(values[f.key] ?? 0)}
@@ -882,7 +882,7 @@ function PluginConfigDialog({
                       </SelectContent>
                     </Select>
                     {description && (
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-sm text-muted-foreground">
                         {description}
                       </p>
                     )}
@@ -893,7 +893,7 @@ function PluginConfigDialog({
               if (f.type === "select") {
                 const options = Array.isArray(f.options) ? f.options : [];
                 return (
-                  <div key={f.key} className="space-y-1.5">
+                  <div key={f.key} className="space-y-2">
                     <Label className="text-sm font-medium">{label}</Label>
                     <Select
                       value={String(values[f.key] ?? "")}
@@ -920,7 +920,7 @@ function PluginConfigDialog({
                       </SelectContent>
                     </Select>
                     {description && (
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-sm text-muted-foreground">
                         {description}
                       </p>
                     )}
@@ -934,10 +934,10 @@ function PluginConfigDialog({
                     key={f.key}
                     className="flex items-center justify-between rounded-md border bg-card px-4 py-3"
                   >
-                    <div className="space-y-0.5 pr-4">
+                    <div className="space-y-1 pr-4">
                       <Label className="text-sm font-medium">{label}</Label>
                       {description && (
-                        <p className="text-xs text-muted-foreground">
+                        <p className="text-sm text-muted-foreground">
                           {description}
                         </p>
                       )}
@@ -953,7 +953,7 @@ function PluginConfigDialog({
               // text (multi-line)
               if (f.type === "text") {
                 return (
-                  <div key={f.key} className="space-y-1.5">
+                  <div key={f.key} className="space-y-2">
                     <Label className="text-sm font-medium">{label}</Label>
                     <Textarea
                       value={values[f.key] ?? ""}
@@ -962,7 +962,7 @@ function PluginConfigDialog({
                       onChange={(e) => setValue(f.key, e.target.value)}
                     />
                     {description && (
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-sm text-muted-foreground">
                         {description}
                       </p>
                     )}
@@ -972,7 +972,7 @@ function PluginConfigDialog({
 
               // string / default
               return (
-                <div key={f.key} className="space-y-1.5">
+                <div key={f.key} className="space-y-2">
                   <Label className="text-sm font-medium">{label}</Label>
                   <Input
                     value={values[f.key] ?? ""}
@@ -980,7 +980,7 @@ function PluginConfigDialog({
                     onChange={(e) => setValue(f.key, e.target.value)}
                   />
                   {description && (
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-sm text-muted-foreground">
                       {description}
                     </p>
                   )}
@@ -991,7 +991,7 @@ function PluginConfigDialog({
         )}
         {actions.length > 0 && (
           <div className="border-t pt-4 space-y-2">
-            <p className="text-xs font-medium text-muted-foreground">
+            <p className="text-sm font-medium text-muted-foreground">
               {t("plugin.config.actions")}
             </p>
             <div className="flex flex-wrap gap-2">
@@ -1016,7 +1016,7 @@ function PluginConfigDialog({
                   }}
                 >
                   {actionLoading === `${code}:${act.name}` ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    <Loader2 className="h-4 w-4 animate-spin" />
                   ) : act.icon ? (
                     <span className="text-sm mr-1">{act.icon}</span>
                   ) : null}

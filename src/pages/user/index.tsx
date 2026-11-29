@@ -113,19 +113,9 @@ function emailInitial(email?: string) {
   return ch || "?";
 }
 
-function avatarTone(email?: string) {
-  const tones = [
-    "bg-primary/10 text-primary",
-    "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
-    "bg-amber-500/10 text-amber-700 dark:text-amber-400",
-    "bg-sky-500/10 text-sky-700 dark:text-sky-400",
-    "bg-violet-500/10 text-violet-700 dark:text-violet-400",
-    "bg-rose-500/10 text-rose-700 dark:text-rose-400",
-  ];
-  const s = email || "";
-  let h = 0;
-  for (let i = 0; i < s.length; i++) h = (h + s.charCodeAt(i) * (i + 1)) % tones.length;
-  return tones[h];
+function avatarTone(_email?: string) {
+  // 统一强调色，避免头像形成彩虹色板（见 DESIGN.md）
+  return "bg-primary/10 text-primary";
 }
 
 /** 用户列表可排序字段（与后端 applySorting 的 id 对齐） */
@@ -287,7 +277,7 @@ export function UserListPage() {
           type="button"
           onClick={() => toggleSort(field)}
           className={cn(
-            "inline-flex w-full items-center gap-1 text-xs font-medium transition-colors hover:text-foreground",
+            "inline-flex w-full items-center gap-1 text-sm font-medium transition-colors hover:text-foreground",
             align === "center" && "justify-center",
             align === "right" && "justify-end",
             active ? "text-foreground" : "text-muted-foreground",
@@ -296,7 +286,7 @@ export function UserListPage() {
           <span>{children}</span>
           <Icon
             className={cn(
-              "h-3.5 w-3.5 shrink-0",
+              "h-4 w-4 shrink-0",
               active ? "text-foreground" : "text-muted-foreground/70",
             )}
           />
@@ -334,9 +324,9 @@ export function UserListPage() {
           />
         </div>
         {selected.length > 0 ? (
-          <div className="flex w-full flex-wrap items-center gap-2 rounded-lg border bg-muted/40 px-3 py-1.5">
-            <Badge variant="secondary" className="h-7 gap-1.5 px-2.5 font-normal">
-              <Users className="h-3.5 w-3.5" />
+          <div className="flex w-full flex-wrap items-center gap-2 rounded-lg border bg-muted/40 px-3 py-2">
+            <Badge variant="secondary" className="h-7 gap-2 px-3 font-normal">
+              <Users className="h-4 w-4" />
               {t("user.filter.selected", { count: selected.length })}
             </Badge>
             <div className="hidden h-4 w-px bg-border sm:block" />
@@ -346,7 +336,7 @@ export function UserListPage() {
               className="h-7"
               onClick={() => setMailOpen(true)}
             >
-              <Mail className="h-3.5 w-3.5" />
+              <Mail className="h-4 w-4" />
               {t("user.actions.send_email")}
             </Button>
             <Button
@@ -355,7 +345,7 @@ export function UserListPage() {
               className="h-7 text-destructive hover:bg-destructive/10 hover:text-destructive"
               onClick={() => setConfirmBan(true)}
             >
-              <Ban className="h-3.5 w-3.5" />
+              <Ban className="h-4 w-4" />
               {t("user.actions.batch_ban")}
             </Button>
             <Button
@@ -365,7 +355,7 @@ export function UserListPage() {
               onClick={() => setSelected([])}
               title={t("user.filter.clear_selection")}
             >
-              <X className="h-3.5 w-3.5" />
+              <X className="h-4 w-4" />
             </Button>
           </div>
         ) : null}
@@ -501,7 +491,7 @@ export function UserListPage() {
                   <Badge
                     variant="outline"
                     className={cn(
-                      "h-5 shrink-0 whitespace-nowrap border-transparent px-1.5 text-[11px] font-normal sm:px-2 sm:text-xs",
+                      "h-5 shrink-0 whitespace-nowrap border-transparent px-2 text-sm font-normal sm:px-2 sm:text-sm",
                       u.banned
                         ? "bg-destructive/10 text-destructive"
                         : "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
@@ -522,20 +512,20 @@ export function UserListPage() {
                     {planName}
                   </Badge>
                 ) : (
-                  <span className="text-xs text-muted-foreground">—</span>
+                  <span className="text-sm text-muted-foreground">—</span>
                 );
 
                 const expireCell =
                   expire.kind === "permanent" ? (
-                    <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
-                      <InfinityIcon className="h-3.5 w-3.5" />
+                    <span className="inline-flex items-center gap-1 text-sm font-medium text-emerald-600 dark:text-emerald-400">
+                      <InfinityIcon className="h-4 w-4" />
                       {t("user.columns.expire_status.permanent")}
                     </span>
                   ) : (
-                    <div className="space-y-0.5">
+                    <div className="space-y-1">
                       <p
                         className={cn(
-                          "text-xs tabular-nums",
+                          "text-sm tabular-nums",
                           expire.kind === "expired" &&
                             "font-medium text-destructive",
                           expire.kind === "soon" &&
@@ -548,7 +538,7 @@ export function UserListPage() {
                       {expire.days != null && (
                         <p
                           className={cn(
-                            "text-[10px]",
+                            "text-sm",
                             expire.kind === "expired" && "text-destructive/80",
                             expire.kind === "soon" &&
                               "text-amber-600/80 dark:text-amber-400/80",
@@ -593,11 +583,11 @@ export function UserListPage() {
                       <IdBadge id={u.id} compact />
                     </TableCell>
                     <TableCell className="min-w-0 align-top sm:align-middle">
-                      <div className="flex min-w-0 items-start gap-2 sm:items-center sm:gap-2.5">
-                        <Avatar className="mt-0.5 h-8 w-8 shrink-0 sm:mt-0">
+                      <div className="flex min-w-0 items-start gap-2 sm:items-center sm:gap-3">
+                        <Avatar className="mt-1 h-8 w-8 shrink-0 sm:mt-0">
                           <AvatarFallback
                             className={cn(
-                              "text-xs font-semibold",
+                              "text-sm font-semibold",
                               avatarTone(u.email),
                             )}
                           >
@@ -643,7 +633,7 @@ export function UserListPage() {
                             {u.is_admin && (
                               <Badge
                                 variant="destructive"
-                                className="h-5 px-1.5 text-[10px] font-normal"
+                                className="h-5 px-2 text-sm font-normal"
                               >
                                 {t("user.status.admin")}
                               </Badge>
@@ -651,22 +641,22 @@ export function UserListPage() {
                             {!u.is_admin && u.is_staff && (
                               <Badge
                                 variant="secondary"
-                                className="h-5 px-1.5 text-[10px] font-normal"
+                                className="h-5 px-2 text-sm font-normal"
                               >
                                 {t("user.status.staff")}
                               </Badge>
                             )}
                           </div>
-                          <div className="hidden text-[11px] tabular-nums text-muted-foreground lg:block">
+                          <div className="hidden text-sm tabular-nums text-muted-foreground lg:block">
                             {u.created_at ? formatDate(u.created_at) : "—"}
                           </div>
                           {/* 窄屏：在独立列出现前，把关键信息并入邮箱列 */}
-                          <div className="flex flex-wrap items-center gap-1 pt-0.5 md:hidden">
+                          <div className="flex flex-wrap items-center gap-1 pt-1 md:hidden">
                             <span className="sm:hidden">{statusBadge}</span>
                             {planName ? (
                               <Badge
                                 variant="secondary"
-                                className="max-w-[9rem] truncate px-1.5 text-[10px] font-normal"
+                                className="max-w-[9rem] truncate px-2 text-sm font-normal"
                                 title={planName}
                               >
                                 {planName}
@@ -675,7 +665,7 @@ export function UserListPage() {
                           </div>
                           <button
                             type="button"
-                            className="text-left text-[11px] tabular-nums text-muted-foreground underline-offset-2 hover:text-primary hover:underline sm:hidden"
+                            className="text-left text-sm tabular-nums text-muted-foreground underline-offset-2 hover:text-primary hover:underline sm:hidden"
                             onClick={() => setTrafficRecordsUser(u)}
                           >
                             {formatBytes(used)}
@@ -683,17 +673,17 @@ export function UserListPage() {
                               ? ` · ${online}/${u.device_limit ?? "∞"}`
                               : ""}
                           </button>
-                          <div className="text-[11px] lg:hidden">{expireCell}</div>
+                          <div className="text-sm lg:hidden">{expireCell}</div>
                         </div>
                       </div>
                     </TableCell>
                     <TableCell className="hidden text-center lg:table-cell">
                       <Tooltip>
                         <TooltipTrigger asChild>
-                          <div className="inline-flex items-center gap-1.5 rounded-md border bg-muted/30 px-2 py-1 text-xs tabular-nums">
+                          <div className="inline-flex items-center gap-2 rounded-md border bg-muted/30 px-2 py-1 text-sm tabular-nums">
                             <span
                               className={cn(
-                                "h-1.5 w-1.5 rounded-full",
+                                "h-2 w-2 rounded-full",
                                 online > 0
                                   ? "bg-emerald-500"
                                   : "bg-muted-foreground/40",
@@ -730,7 +720,7 @@ export function UserListPage() {
                           {groupName}
                         </Badge>
                       ) : (
-                        <span className="text-xs text-muted-foreground">—</span>
+                        <span className="text-sm text-muted-foreground">—</span>
                       )}
                     </TableCell>
                     <TableCell className="hidden sm:table-cell">
@@ -739,7 +729,7 @@ export function UserListPage() {
                         className="group/traffic w-full min-w-0 text-left sm:min-w-[100px]"
                         onClick={() => setTrafficRecordsUser(u)}
                       >
-                        <div className="flex items-baseline justify-between gap-2 text-xs tabular-nums">
+                        <div className="flex items-baseline justify-between gap-2 text-sm tabular-nums">
                           <span className="font-medium group-hover/traffic:text-primary">
                             {formatBytes(used)}
                           </span>
@@ -749,10 +739,10 @@ export function UserListPage() {
                     <TableCell className="hidden lg:table-cell">
                       {expireCell}
                     </TableCell>
-                    <TableCell className="hidden text-right text-xs tabular-nums font-medium lg:table-cell">
+                    <TableCell className="hidden text-right text-sm tabular-nums font-medium lg:table-cell">
                       {formatCurrencyYuan(u.balance)}
                     </TableCell>
-                    <TableCell className="hidden text-right text-xs tabular-nums text-muted-foreground lg:table-cell">
+                    <TableCell className="hidden text-right text-sm tabular-nums text-muted-foreground lg:table-cell">
                       {formatCurrencyYuan(u.commission_balance)}
                     </TableCell>
                     <TableCell
@@ -761,7 +751,7 @@ export function UserListPage() {
                         stickyBg,
                       )}
                     >
-                      <div className="flex items-center justify-end gap-0.5">
+                      <div className="flex items-center justify-end gap-1 transition-opacity md:pointer-events-none md:opacity-0 md:group-hover:pointer-events-auto md:group-hover:opacity-100 md:group-focus-within:pointer-events-auto md:group-focus-within:opacity-100 md:has-[[data-state=open]]:pointer-events-auto md:has-[[data-state=open]]:opacity-100">
                         <Tooltip>
                           <TooltipTrigger asChild>
                             <Button
@@ -1159,7 +1149,7 @@ function CreateUserDialog({
 
         <div className="flex-1 min-h-0 overflow-y-auto space-y-4 px-6 py-4">
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1.5 sm:col-span-1">
+            <div className="space-y-2 sm:col-span-1">
               <Label>{t("user.generate.form.email_prefix")}</Label>
               <Input
                 value={form.email_prefix}
@@ -1169,7 +1159,7 @@ function CreateUserDialog({
                 placeholder={t("user.generate.form.email_prefix_placeholder")}
               />
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>{t("user.generate.form.email_domain")}</Label>
               <Input
                 value={form.email_suffix}
@@ -1179,7 +1169,7 @@ function CreateUserDialog({
               />
             </div>
           </div>
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label>{t("user.generate.form.password")}</Label>
             <Input
               type="text"
@@ -1191,7 +1181,7 @@ function CreateUserDialog({
             />
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>{t("user.generate.form.subscription")}</Label>
               <Select
                 value={form.plan_id || "none"}
@@ -1216,7 +1206,7 @@ function CreateUserDialog({
                 </SelectContent>
               </Select>
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>{t("user.generate.form.expire_time")}</Label>
               <Input
                 type="datetime-local"
@@ -1228,7 +1218,7 @@ function CreateUserDialog({
             </div>
           </div>
           {!form.email_prefix && (
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>{t("user.generate.form.generate_count")}</Label>
               <Input
                 type="number"
@@ -1257,7 +1247,7 @@ function CreateUserDialog({
                     : t("user.generate.form.success")}
                 </div>
                 {result.users.length > 0 && (
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-2">
                     <Button
                       type="button"
                       size="sm"
@@ -1265,7 +1255,7 @@ function CreateUserDialog({
                       className="h-7"
                       onClick={copyAll}
                     >
-                      <Copy className="h-3.5 w-3.5" />
+                      <Copy className="h-4 w-4" />
                       {t("user.generate.form.copy_all")}
                     </Button>
                     <Button
@@ -1275,7 +1265,7 @@ function CreateUserDialog({
                       className="h-7"
                       onClick={downloadCsv}
                     >
-                      <Download className="h-3.5 w-3.5" />
+                      <Download className="h-4 w-4" />
                       {t("user.generate.form.download_csv")}
                     </Button>
                   </div>
@@ -1283,11 +1273,11 @@ function CreateUserDialog({
               </div>
 
               {result.users.length > 0 ? (
-                <div className="max-h-56 space-y-2 overflow-y-auto pr-0.5">
+                <div className="max-h-56 space-y-2 overflow-y-auto pr-1">
                   {result.users.map((u) => (
                     <div
                       key={u.email}
-                      className="rounded-md border bg-card p-2.5 text-xs shadow-sm"
+                      className="rounded-lg bg-muted/30 p-3 text-sm"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0 space-y-1">
@@ -1309,7 +1299,7 @@ function CreateUserDialog({
                             </p>
                           )}
                         </div>
-                        <div className="flex shrink-0 gap-0.5">
+                        <div className="flex shrink-0 gap-1">
                           <Tooltip>
                             <TooltipTrigger asChild>
                               <Button
@@ -1326,7 +1316,7 @@ function CreateUserDialog({
                                   }
                                 }}
                               >
-                                <Copy className="h-3.5 w-3.5" />
+                                <Copy className="h-4 w-4" />
                               </Button>
                             </TooltipTrigger>
                             <TooltipContent>
@@ -1350,7 +1340,7 @@ function CreateUserDialog({
                                     }
                                   }}
                                 >
-                                  <ClipboardList className="h-3.5 w-3.5" />
+                                  <ClipboardList className="h-4 w-4" />
                                 </Button>
                               </TooltipTrigger>
                               <TooltipContent>
@@ -1364,7 +1354,7 @@ function CreateUserDialog({
                   ))}
                 </div>
               ) : (
-                <p className="text-xs text-muted-foreground">
+                <p className="text-sm text-muted-foreground">
                   {t("user.generate.form.single_success_hint")}
                 </p>
               )}
@@ -1434,14 +1424,14 @@ function SendMailDialog({
           </DialogDescription>
         </DialogHeader>
         <div className="flex-1 min-h-0 overflow-y-auto space-y-3 px-6 py-4">
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label>{t("user.send_mail.subject")}</Label>
             <Input
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
             />
           </div>
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label>{t("user.send_mail.content")}</Label>
             <Textarea
               rows={6}
