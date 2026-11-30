@@ -320,18 +320,6 @@ async function handleApi(
     const { current, pageSize } = pageParams(q);
     return paginate(db.nodes, current, pageSize);
   }
-  if (rest === "server/machine/logs") {
-    return {
-      online: true,
-      lines: [
-        "[mock] fboard-node started",
-        "[mock] xray core ready",
-        "[mock] heartbeat sent",
-      ],
-      updated_at: db.now,
-      stale: false,
-    };
-  }
   if (rest === "server/machine/getToken") return { token: "mock-machine-token" };
   if (rest === "server/machine/installCommand") {
     return { command: "curl -fsSL https://example.com/fboard-node/install.sh | bash -s -- --token mock-machine-token" };

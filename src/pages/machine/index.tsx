@@ -7,7 +7,7 @@ import { useAsyncAction } from "@/hooks/use-async-action";;
 import {
   Plus, Pencil, Trash2, Loader2, Server, Copy, Check, Eye, EyeOff,
   Activity, Terminal, Unlink, Link2, ExternalLink, ArrowRight, ArrowUpToLine, RotateCcw,
-  ScrollText, RefreshCw, Search, Wifi, WifiOff, Gauge, Network, MoreHorizontal,
+  Search, Wifi, WifiOff, Gauge, Network, MoreHorizontal,
   Play, Square, RefreshCcw,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -71,7 +71,6 @@ import {
   stopMachine,
   startMachine,
   reloadMachine,
-  getMachineLogs,
   batchUpgradeMachines,
   fetchAvailableNodes,
   bindMachineNodes,
@@ -415,7 +414,6 @@ export function MachineListPage() {
   const [editing, setEditing] = useState<Machine | null>(null);
   const [deleting, setDeleting] = useState<Machine | null>(null);
   const [viewing, setViewing] = useState<Machine | null>(null);
-  const [viewingLogs, setViewingLogs] = useState<Machine | null>(null);
   const [upgrading, setUpgrading] = useState<Machine | null>(null);
   const [kernelOp, setKernelOp] = useState<{ machine: Machine; action: "start" | "stop" | "reload" | "restart" } | null>(null);
   const [upgradeSubmitting, setUpgradeSubmitting] = useState(false);
@@ -621,10 +619,6 @@ export function MachineListPage() {
                             <Pencil className="h-4 w-4" />
                             {t("machine.form.edit")}
                           </DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => setViewingLogs(m)}>
-                            <ScrollText className="h-4 w-4" />
-                            {t("machine.logs.title")}
-                          </DropdownMenuItem>
                           <DropdownMenuSeparator />
                           <DropdownMenuItem
                             disabled={!m.is_active || !m.is_online}
@@ -698,11 +692,6 @@ export function MachineListPage() {
       <MachineDetailDialog
         machine={viewing}
         onOpenChange={(v) => !v && setViewing(null)}
-      />
-
-      <MachineLogsDialog
-        machine={viewingLogs}
-        onOpenChange={(v) => !v && setViewingLogs(null)}
       />
 
       <ConfirmDialog
@@ -2186,159 +2175,6 @@ function BindNodesDialog({
             {t("machine.detail.bindConfirm", { count: selected.size })}
           </Button>
         </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  );
-}
-
-/* ─── 运行日志弹窗 ─── */
-function MachineLogsDialog({
-  machine,
-  onOpenChange,
-}: {
-  machine: Machine | null;
-  onOpenChange: (v: boolean) => void;
-}) {
-  const { t } = useTranslation();
-  const [logLines, setLogLines] = useState<string[]>([]);
-  const [logsLoading, setLogsLoading] = useState(false);
-  const [logsMeta, setLogsMeta] = useState<{
-    online?: boolean;
-    stale?: boolean;
-    updated_at?: number | null;
-    message?: string;
-  }>({});
-  const logBoxRef = useRef<HTMLPreElement | null>(null);
-
-  const loadLogs = useCallback(
-    async (refresh = true) => {
-      if (!machine) return;
-      setLogsLoading(true);
-      try {
-        const res = await getMachineLogs(machine.id, { limit: 500, refresh });
-        const lines = Array.isArray(res?.lines) ? res.lines : [];
-        setLogLines(lines);
-        setLogsMeta({
-          online: res?.online,
-          stale: res?.stale,
-          updated_at: res?.updated_at,
-          message: res?.message,
-        });
-        requestAnimationFrame(() => {
-          if (logBoxRef.current) {
-            logBoxRef.current.scrollTop = logBoxRef.current.scrollHeight;
-          }
-        });
-      } catch {
-        toast.error(t("machine.logs.fetchFailed"));
-      } finally {
-        setLogsLoading(false);
-      }
-    },
-    [machine, t],
-  );
-
-  useEffect(() => {
-    if (machine) {
-      loadLogs(true);
-    } else {
-      setLogLines([]);
-      setLogsMeta({});
-    }
-  }, [machine, loadLogs]);
-
-  if (!machine) return null;
-
-  return (
-    <Dialog open={!!machine} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl max-h-[90vh] flex flex-col p-0 gap-0">
-        <DialogHeader className="px-6 pt-6 pb-2 shrink-0">
-          <DialogTitle className="flex items-center gap-2">
-            <ScrollText className="h-5 w-5" />
-            {t("machine.logs.title")}
-          </DialogTitle>
-          <DialogDescription>
-            {machine.name}
-            {logsMeta.updated_at
-              ? ` · ${t("machine.logs.updatedAt", {
-                  time: formatDate(logsMeta.updated_at),
-                })}`
-              : ""}
-          </DialogDescription>
-        </DialogHeader>
-
-        <div className="flex-1 min-h-0 overflow-y-auto space-y-3 px-6 py-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-sm text-muted-foreground">
-              {t("machine.logs.description")}
-            </p>
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="secondary" className="text-sm font-mono">
-                {t("machine.logs.lineCount", { count: logLines.length })}
-              </Badge>
-              {logsMeta.stale ? (
-                <Badge variant="outline" className="text-sm">
-                  {t("machine.logs.stale")}
-                </Badge>
-              ) : null}
-              {logsMeta.online === false ? (
-                <Badge variant="destructive" className="text-sm">
-                  {t("machine.logs.offline")}
-                </Badge>
-              ) : null}
-              <Button
-                variant="outline"
-                size="sm"
-                className="gap-2 text-sm"
-                disabled={logsLoading}
-                onClick={() => loadLogs(true)}
-              >
-                {logsLoading ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                ) : (
-                  <RefreshCw className="h-4 w-4" />
-                )}
-                {t("machine.logs.refresh")}
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                className="gap-2 text-sm"
-                disabled={!logLines.length}
-                onClick={async () => {
-                  try {
-                    await copyToClipboard(logLines.join("\n"));
-                    toast.success(t("machine.logs.copied"));
-                  } catch {
-                    toast.error(t("common.copy.failed"));
-                  }
-                }}
-              >
-                <Copy className="h-4 w-4" />
-                {t("machine.logs.copy")}
-              </Button>
-            </div>
-          </div>
-
-          {logsMeta.message ? (
-            <p className="text-sm text-amber-600 dark:text-amber-400">
-              {logsMeta.message}
-            </p>
-          ) : null}
-
-          {logsLoading && logLines.length === 0 ? (
-            <Skeleton className="h-[420px] rounded-lg" />
-          ) : (
-            <pre
-              ref={logBoxRef}
-              className="h-[min(60vh,520px)] overflow-auto rounded-lg border bg-foreground p-3 font-mono text-sm leading-5 text-background"
-            >
-              {logLines.length === 0
-                ? t("machine.logs.empty")
-                : logLines.join("\n")}
-            </pre>
-          )}
-        </div>
       </DialogContent>
     </Dialog>
   );

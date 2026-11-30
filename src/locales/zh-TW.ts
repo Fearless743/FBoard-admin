@@ -3599,22 +3599,6 @@ const translations: Translations = {
       "loading": "正在生成命令...",
       "hint": "需要 root 或 sudo 權限，且目標服務器需為支持 systemd 的 Linux。"
     },
-    "logs": {
-      "title": "運行日誌",
-      "description": "來自 Fboard-Node 進程內存中的最近日誌（最多約 1000 行）。",
-      "refresh": "刷新日誌",
-      "copy": "複製日誌",
-      "copied": "日誌已複製",
-      "loading": "正在拉取日誌...",
-      "empty": "暫無日誌",
-      "offline": "服務器離線，無法拉取實時日誌",
-      "stale": "顯示緩存日誌（可能不是最新）",
-      "timeout": "等待節點響應超時",
-      "updatedAt": "更新於 {{time}}",
-      "lineCount": "{{count}} 行",
-      "autoScroll": "自動滾動到底部",
-      "fetchFailed": "拉取日誌失敗"
-    },
     "detail": {
       "title": "服務器詳情",
       "info": "服務器信息",
