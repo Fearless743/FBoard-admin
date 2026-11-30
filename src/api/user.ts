@@ -29,6 +29,8 @@ export interface UserListItem {
   invite_user?: { id: number; email: string } | null;
   remark?: string;
   commission_type?: number;
+  /** 是否首次购买（返佣判定用，后端维护，前端只读） */
+  is_first_purchase?: boolean;
   commission_rate?: number | null;
   discount?: number | null;
   telegram_id?: string | null;
