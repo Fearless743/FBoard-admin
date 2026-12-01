@@ -3176,7 +3176,14 @@ const translations: Translations = {
         "placeholder": "Select coupon type"
       },
       "value": {
-        "placeholder": "Enter value (yuan)"
+        "amount": {
+          "label": "Discount Amount (yuan)",
+          "placeholder": "Enter amount (yuan)"
+        },
+        "percent": {
+          "label": "Discount Percentage (%)",
+          "placeholder": "Enter percentage (%)"
+        }
       },
       "validity": {
         "label": "Validity Period",

@@ -3176,7 +3176,14 @@ const translations: Translations = {
         "placeholder": "Выберите тип купона"
       },
       "value": {
-        "placeholder": "Введите сумму (юань)"
+        "amount": {
+          "label": "Сумма скидки (юань)",
+          "placeholder": "Введите сумму (юань)"
+        },
+        "percent": {
+          "label": "Процент скидки (%)",
+          "placeholder": "Введите процент (%)"
+        }
       },
       "validity": {
         "label": "Срок действия",

@@ -3175,7 +3175,14 @@ const translations: Translations = {
         "placeholder": "优惠券类型"
       },
       "value": {
-        "placeholder": "请输入金额（元）"
+        "amount": {
+          "label": "优惠金额（元）",
+          "placeholder": "请输入金额（元）"
+        },
+        "percent": {
+          "label": "优惠比例（%）",
+          "placeholder": "请输入比例（%）"
+        }
       },
       "validity": {
         "label": "优惠券有效期",

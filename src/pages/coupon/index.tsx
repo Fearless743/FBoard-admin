@@ -665,12 +665,20 @@ function CouponFormDialog({
               </Select>
             </div>
             <div className="space-y-2">
-              <Label>{t("coupon.form.value.placeholder")}</Label>
+              <Label>
+                {t(type === 1 ? "coupon.form.value.amount.label" : "coupon.form.value.percent.label")}
+              </Label>
               <Input
                 type="number"
+                min={0}
+                max={type === 2 ? 100 : undefined}
                 value={value}
                 onChange={(e) => setValue(Number(e.target.value))}
-                placeholder={type === 1 ? t("common.currency.yuan") : "%"}
+                placeholder={t(
+                  type === 1
+                    ? "coupon.form.value.amount.placeholder"
+                    : "coupon.form.value.percent.placeholder",
+                )}
               />
             </div>
           </div>
