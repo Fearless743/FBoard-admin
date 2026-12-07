@@ -683,46 +683,49 @@ export function ServerListPage() {
                         </Badge>
                       ) : "—"}
                     </TableCell>
-                    <TableCell className="text-right transition-opacity md:pointer-events-none md:opacity-0 md:group-hover:pointer-events-auto md:group-hover:opacity-100 md:group-focus-within:pointer-events-auto md:group-focus-within:opacity-100 md:has-[[data-state=open]]:pointer-events-auto md:has-[[data-state=open]]:opacity-100">
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button variant="ghost" size="icon" className="h-8 w-8">
-                            <MoreHorizontal className="h-4 w-4" />
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end" className="w-44">
-                          <DropdownMenuItem onClick={() => setEditing(n)}>
-                            <Pencil className="h-4 w-4" />
-                            {t("server.columns.actions_dropdown.edit")}
-                          </DropdownMenuItem>
-                          <DropdownMenuItem
-                            disabled={copyNodeLoading === `${n.id}-copy-server`}
-                            onClick={async () => {
-                              setCopyNodeLoading(`${n.id}-copy-server`);
-                              try {
-                                await copyServer(n.id);
-                                toast.success(t("server.columns.actions_dropdown.copy_success"));
-                                qc.invalidateQueries({ queryKey: ["servers", "nodes"] });
-                              } catch (e) {}
-                              finally { setCopyNodeLoading(null); }
-                            }}
-                          >
-                            <Copy className="h-4 w-4" />
-                            {t("server.columns.actions_dropdown.copy")}
-                          </DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => setResetting(n)}>
-                            <RotateCcw className="h-4 w-4" />
-                            {t("server.columns.actions_dropdown.reset_traffic.title")}
-                          </DropdownMenuItem>
-                          <DropdownMenuItem
-                            className="text-destructive focus:text-destructive"
-                            onClick={() => setDeleting(n)}
-                          >
-                            <Trash2 className="h-4 w-4" />
-                            {t("server.columns.actions_dropdown.delete.confirm")}
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
+                    <TableCell className="text-right transition-opacity md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 md:has-[[data-state=open]]:opacity-100">
+                      {/* pointer-events 放在内层：放在 td 上会让指针直接进入操作列时命中 table，tr:hover 不成立，group-hover 永远不触发 */}
+                      <div className="flex justify-end md:pointer-events-none md:group-hover:pointer-events-auto md:group-focus-within:pointer-events-auto md:has-[[data-state=open]]:pointer-events-auto">
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size="icon" className="h-8 w-8">
+                              <MoreHorizontal className="h-4 w-4" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end" className="w-44">
+                            <DropdownMenuItem onClick={() => setEditing(n)}>
+                              <Pencil className="h-4 w-4" />
+                              {t("server.columns.actions_dropdown.edit")}
+                            </DropdownMenuItem>
+                            <DropdownMenuItem
+                              disabled={copyNodeLoading === `${n.id}-copy-server`}
+                              onClick={async () => {
+                                setCopyNodeLoading(`${n.id}-copy-server`);
+                                try {
+                                  await copyServer(n.id);
+                                  toast.success(t("server.columns.actions_dropdown.copy_success"));
+                                  qc.invalidateQueries({ queryKey: ["servers", "nodes"] });
+                                } catch (e) {}
+                                finally { setCopyNodeLoading(null); }
+                              }}
+                            >
+                              <Copy className="h-4 w-4" />
+                              {t("server.columns.actions_dropdown.copy")}
+                            </DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => setResetting(n)}>
+                              <RotateCcw className="h-4 w-4" />
+                              {t("server.columns.actions_dropdown.reset_traffic.title")}
+                            </DropdownMenuItem>
+                            <DropdownMenuItem
+                              className="text-destructive focus:text-destructive"
+                              onClick={() => setDeleting(n)}
+                            >
+                              <Trash2 className="h-4 w-4" />
+                              {t("server.columns.actions_dropdown.delete.confirm")}
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </div>
                     </TableCell>
                   </SortableRow>
                 );
