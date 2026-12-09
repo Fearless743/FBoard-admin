@@ -65,8 +65,8 @@ export async function cancelOrder(trade_no: string) {
   return adminPost<any>("/order/cancel", { trade_no });
 }
 
-export async function markAsPaid(trade_no: string) {
-  return adminPost<any>("/order/paid", { trade_no });
+export async function markAsPaid(trade_no: string, paid_amount?: number) {
+  return adminPost<any>("/order/paid", paid_amount === undefined ? { trade_no } : { trade_no, paid_amount });
 }
 
 export interface AssignOrderPayload {
