@@ -198,6 +198,13 @@ function orderEmail(o: OrderItem): string | null {
   return o.user?.email || o.user_email || null;
 }
 
+/** 元输入 → 整数分；空/负数/小数超过2位返回 null，避免浮点乘法误差。 */
+function yuanToCents(v: string): number | null {
+  const m = v.trim().match(/^(\d+)(?:\.(\d{1,2}))?$/);
+  if (!m) return null;
+  return Number(m[1]) * 100 + (m[2] ? Number(m[2].padEnd(2, "0")) : 0);
+}
+
 export function OrderListPage() {
   const { t } = useTranslation();
   const qc = useQueryClient();
@@ -214,10 +221,9 @@ export function OrderListPage() {
   );
   const { data: plans = [] } = usePlanOptions();
   const [detail, setDetail] = useState<OrderItem | null>(null);
-  const [actionOrder, setActionOrder] = useState<{
-    trade_no: string;
-    type: "paid" | "cancel";
-  } | null>(null);
+  const [paidOrder, setPaidOrder] = useState<OrderItem | null>(null);
+  const [paidAmount, setPaidAmount] = useState("");
+  const [paidSubmitting, setPaidSubmitting] = useState(false);
   const [commissionAction, setCommissionAction] = useState<{
     trade_no: string;
     type: "issue" | "invalid";
@@ -407,6 +413,19 @@ export function OrderListPage() {
     ],
     [t],
   );
+
+  // 应付口径与列表/详情金额列一致（actual_amount ?? total_amount，单位分）
+  const paidPayable = paidOrder
+    ? Number(paidOrder.actual_amount ?? paidOrder.total_amount ?? 0)
+    : 0;
+  const paidAmountCents = yuanToCents(paidAmount);
+  const paidAmountMismatch =
+    paidAmount.trim() !== "" && paidAmountCents !== paidPayable;
+  const canConfirmPaid =
+    !!paidOrder &&
+    paidAmountCents !== null &&
+    paidAmountCents === paidPayable &&
+    !paidSubmitting;
 
   return (
     <>
@@ -612,7 +631,7 @@ export function OrderListPage() {
                 const hasCommission = commission > 0;
                 const pending = o.status === 0;
                 const busy =
-                  actionOrder?.trade_no === o.trade_no ||
+                  paidOrder?.trade_no === o.trade_no ||
                   commissionAction?.trade_no === o.trade_no ||
                   !!destructiveAction;
 
@@ -828,24 +847,9 @@ export function OrderListPage() {
                               <DropdownMenuSeparator />
                               <DropdownMenuItem
                                 disabled={busy}
-                                onClick={async () => {
-                                  if (actionOrder) return;
-                                  setActionOrder({
-                                    trade_no: o.trade_no,
-                                    type: "paid",
-                                  });
-                                  try {
-                                    await markAsPaid(o.trade_no);
-                                    toast.success(
-                                      t("order.messages.markPaidSuccess"),
-                                    );
-                                    qc.invalidateQueries({
-                                      queryKey: ["orders"],
-                                    });
-                                  } catch {
-                                  } finally {
-                                    setActionOrder(null);
-                                  }
+                                onClick={() => {
+                                  setPaidAmount("");
+                                  setPaidOrder(o);
                                 }}
                               >
                                 <CheckCircle2 className="h-4 w-4" />
@@ -990,6 +994,93 @@ export function OrderListPage() {
         loading={batchCommissionLoading}
         onConfirm={handleBatchConfirmCommission}
       />
+
+      <Dialog
+        open={!!paidOrder}
+        onOpenChange={(v) => {
+          if (paidSubmitting) return;
+          if (!v) {
+            setPaidOrder(null);
+            setPaidAmount("");
+          }
+        }}
+      >
+        <DialogContent className="max-w-md max-h-[90vh] flex flex-col p-0 gap-0">
+          <DialogHeader className="px-6 pt-6 pb-2 shrink-0">
+            <DialogTitle>{t("order.actions.markAsPaid")}</DialogTitle>
+            {paidOrder && (
+              <DialogDescription className="font-mono">
+                {paidOrder.trade_no}
+              </DialogDescription>
+            )}
+          </DialogHeader>
+          <div className="flex-1 min-h-0 overflow-y-auto space-y-3 px-6 py-4">
+            <p className="text-sm text-muted-foreground tabular-nums">
+              {t("order.dialog.fields.payableAmount", "应付金额")}:{" "}
+              <span className="font-semibold text-foreground">
+                {formatCurrency(paidPayable)}
+              </span>
+            </p>
+            <div className="space-y-2">
+              <Label>
+                {t("order.dialog.fields.paidAmount", "实收金额")} (
+                {t("common.currency.yuan")})
+              </Label>
+              <Input
+                type="number"
+                step="0.01"
+                min="0"
+                inputMode="decimal"
+                value={paidAmount}
+                onChange={(e) => setPaidAmount(e.target.value)}
+                placeholder={t("order.dialog.placeholders.amount")}
+                aria-invalid={paidAmountMismatch}
+              />
+              {paidAmountMismatch && (
+                <p className="text-sm text-destructive">
+                  {t(
+                    "order.messages.markPaidAmountMismatch",
+                    "实收金额与应付金额不一致",
+                  )}
+                </p>
+              )}
+            </div>
+          </div>
+          <DialogFooter className="gap-2 border-t px-6 py-4 shrink-0">
+            <Button
+              variant="outline"
+              disabled={paidSubmitting}
+              onClick={() => {
+                setPaidOrder(null);
+                setPaidAmount("");
+              }}
+            >
+              {t("order.dialog.actions.cancel")}
+            </Button>
+            <Button
+              disabled={!canConfirmPaid}
+              onClick={async () => {
+                if (!paidOrder || paidAmountCents === null) return;
+                setPaidSubmitting(true);
+                try {
+                  await markAsPaid(paidOrder.trade_no, paidAmountCents);
+                  toast.success(t("order.messages.markPaidSuccess"));
+                  qc.invalidateQueries({ queryKey: ["orders"] });
+                  setPaidOrder(null);
+                  setPaidAmount("");
+                } catch {
+                  /* toast by api layer */
+                } finally {
+                  setPaidSubmitting(false);
+                }
+              }}
+            >
+              {paidSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
+              {t("order.dialog.actions.confirm")}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       <Dialog
         open={addOpen}
