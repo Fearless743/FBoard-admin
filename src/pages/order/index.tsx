@@ -1032,6 +1032,7 @@ export function OrderListPage() {
                 step="0.01"
                 min="0"
                 inputMode="decimal"
+                disabled={paidSubmitting}
                 value={paidAmount}
                 onChange={(e) => setPaidAmount(e.target.value)}
                 placeholder={t("order.dialog.placeholders.amount")}
