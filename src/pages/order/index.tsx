@@ -414,9 +414,10 @@ export function OrderListPage() {
     [t],
   );
 
-  // 应付口径与列表/详情金额列一致（actual_amount ?? total_amount，单位分）
+  // 应付口径与后端一致：total + handling（网关实收含手续费，单位分）
   const paidPayable = paidOrder
-    ? Number(paidOrder.actual_amount ?? paidOrder.total_amount ?? 0)
+    ? Number(paidOrder.total_amount ?? 0) +
+      Number(paidOrder.handling_amount ?? 0)
     : 0;
   const paidAmountCents = yuanToCents(paidAmount);
   const paidAmountMismatch =
