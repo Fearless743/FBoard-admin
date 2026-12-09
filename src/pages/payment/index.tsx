@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useUrlState, listQuerySchema } from "@/hooks/use-url-state";
 import { useAsyncAction } from "@/hooks/use-async-action";;
-import { Plus, Pencil, Trash2, Loader2, GripVertical, Search, CreditCard, Copy } from "lucide-react";
+import { Plus, Pencil, Trash2, Loader2, GripVertical, Search, CreditCard, Copy, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
 import { PageHeader } from "@/components/common/page-header";
 import { Button } from "@/components/ui/button";
@@ -48,6 +48,7 @@ import {
   getPaymentForm,
   savePayment,
   updatePayment,
+  resetPaymentUuid,
   togglePaymentShow,
   sortPayments,
   type PaymentMethod,
@@ -310,6 +311,10 @@ function PaymentFormDialog({
   const [enable, setEnable] = useState(true);
   const [configValues, setConfigValues] = useState<Record<string, any>>({});
   const [submitting, setSubmitting] = useState(false);
+  const [uuidValue, setUuidValue] = useState("");
+  const [notifyUrlValue, setNotifyUrlValue] = useState("");
+  const [confirmReset, setConfirmReset] = useState(false);
+  const [resetting, setResetting] = useState(false);
 
   const { data: methods } = useQuery({
     queryKey: ["payment", "methods"],
@@ -337,6 +342,9 @@ function PaymentFormDialog({
         setHandlingFeePercent(payment.handling_fee_percent?.toString() || "");
         setHandlingFeeFixed(payment.handling_fee_fixed?.toString() || "");
         setEnable(payment.enable !== 0);
+        setUuidValue(payment.uuid || "");
+        setNotifyUrlValue(payment.notify_url || "");
+        setConfirmReset(false);
         setConfigValues(typeof payment.config === "object" && payment.config !== null ? payment.config : {});
       } else {
         setName("");
@@ -346,6 +354,9 @@ function PaymentFormDialog({
         setHandlingFeePercent("");
         setHandlingFeeFixed("");
         setEnable(true);
+        setUuidValue("");
+        setNotifyUrlValue("");
+        setConfirmReset(false);
         setConfigValues({});
       }
     }
@@ -353,6 +364,27 @@ function PaymentFormDialog({
 
   const setConfigValue = (key: string, val: any) => {
     setConfigValues((prev) => ({ ...prev, [key]: val }));
+  };
+
+  const handleResetUuid = async () => {
+    if (!payment) return;
+    if (!confirmReset) {
+      setConfirmReset(true);
+      return;
+    }
+    setResetting(true);
+    try {
+      const res: any = await resetPaymentUuid(payment.id);
+      const data = res?.data ?? res;
+      if (data?.uuid) setUuidValue(data.uuid);
+      if (data?.notify_url) setNotifyUrlValue(data.notify_url);
+      setConfirmReset(false);
+      toast.success(t("payment.form.resetUuid.success"));
+      onSaved();
+    } catch (e) {
+    } finally {
+      setResetting(false);
+    }
   };
 
   const submit = async () => {
@@ -548,6 +580,31 @@ function PaymentFormDialog({
               ) : (
                 <p className="text-sm text-muted-foreground">{t("payment.form.config.noConfig")}</p>
               )}
+            </div>
+          )}
+
+          {payment && (
+            <div className="space-y-2 rounded-md border p-3">
+              <div className="flex items-center justify-between">
+                <Label>{t("payment.form.fields.uuid.label")}</Label>
+                <Button
+                  type="button"
+                  variant={confirmReset ? "destructive" : "outline"}
+                  size="sm"
+                  disabled={resetting}
+                  onClick={handleResetUuid}
+                >
+                  {resetting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <RefreshCw className="h-3.5 w-3.5" />}
+                  {confirmReset ? t("payment.form.resetUuid.confirm") : t("payment.form.resetUuid.button")}
+                </Button>
+              </div>
+              <Input value={uuidValue} readOnly className="font-mono" />
+              <div className="space-y-1">
+                <Label>{t("payment.table.columns.notify_url")}</Label>
+                <Input value={notifyUrlValue} readOnly className="font-mono" />
+                <p className="text-xs text-muted-foreground">{t("payment.table.columns.notify_url_tooltip")}</p>
+              </div>
+              <p className="text-xs text-destructive">{t("payment.form.resetUuid.warning")}</p>
             </div>
           )}
 

@@ -1961,6 +1961,9 @@ const translations: Translations = {
           "placeholder": "https://example.com",
           "description": "Domain for gateway notifications"
         },
+        "uuid": {
+          "label": "Callback UUID"
+        },
         "handling_fee_percent": {
           "label": "Percentage Fee (%)",
           "placeholder": "0-100"
@@ -1996,6 +1999,12 @@ const translations: Translations = {
       },
       "messages": {
         "success": "Saved successfully"
+      },
+      "resetUuid": {
+        "button": "Reset UUID",
+        "confirm": "Confirm reset",
+        "warning": "The old callback URL becomes invalid immediately after reset. Update it in the payment gateway dashboard; callbacks for in-flight orders will fail.",
+        "success": "Reset successful. The old callback URL is now invalid"
       },
       "config": {
         "title": "Payment Configuration",

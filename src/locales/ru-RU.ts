@@ -1961,6 +1961,9 @@ const translations: Translations = {
           "placeholder": "https://example.com",
           "description": "Домен для получения уведомлений от шлюза"
         },
+        "uuid": {
+          "label": "UUID обратного вызова"
+        },
         "handling_fee_percent": {
           "label": "Комиссия (%)",
           "placeholder": "0-100"
@@ -1996,6 +1999,12 @@ const translations: Translations = {
       },
       "messages": {
         "success": "Успешно сохранено"
+      },
+      "resetUuid": {
+        "button": "Сбросить UUID",
+        "confirm": "Подтвердить сброс",
+        "warning": "Старый URL обратного вызова станет недействительным сразу после сброса. Обновите его в панели платежного шлюза; обратные вызовы по незавершенным заказам завершатся ошибкой.",
+        "success": "Сброс выполнен. Старый URL обратного вызова недействителен"
       },
       "config": {
         "title": "Конфигурация оплаты",

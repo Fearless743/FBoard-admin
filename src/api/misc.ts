@@ -384,6 +384,7 @@ export async function fetchGiftCardStatistics() {
 /* ============ 支付方式 ============ */
 export interface PaymentMethod {
   id: number;
+  uuid?: string;
   name: string;
   payment: string;
   icon?: string;
@@ -418,6 +419,10 @@ export async function dropPayment(id: number) {
 
 export async function copyPayment(id: number) {
   return adminPost<any>("/payment/copy", { id });
+}
+
+export async function resetPaymentUuid(id: number) {
+  return adminPost<{ uuid: string; notify_url: string }>("/payment/resetUuid", { id });
 }
 
 export async function togglePaymentShow(id: number, enable: 0 | 1) {

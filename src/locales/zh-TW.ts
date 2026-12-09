@@ -1960,6 +1960,9 @@ const translations: Translations = {
           "placeholder": "https://example.com",
           "description": "網關通知將發送到該域名"
         },
+        "uuid": {
+          "label": "回調UUID"
+        },
         "handling_fee_percent": {
           "label": "百分比手續費(%)",
           "placeholder": "0-100"
@@ -1995,6 +1998,12 @@ const translations: Translations = {
       },
       "messages": {
         "success": "保存成功"
+      },
+      "resetUuid": {
+        "button": "重置UUID",
+        "confirm": "確認重置",
+        "warning": "重置後舊回調地址立即失效，必須到支付網關後台更新通知地址；進行中的訂單回調將失敗。",
+        "success": "重置成功，舊回調地址已失效"
       },
       "config": {
         "title": "支付配置",
