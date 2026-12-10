@@ -2001,7 +2001,6 @@ const translations: Translations = {
       },
       "resetUuid": {
         "button": "重置UUID",
-        "confirm": "確認重置",
         "warning": "重置後舊回調地址立即失效，必須到支付網關後台更新通知地址；進行中的訂單回調將失敗。",
         "success": "重置成功，舊回調地址已失效"
       },

@@ -2002,7 +2002,6 @@ const translations: Translations = {
       },
       "resetUuid": {
         "button": "Reset UUID",
-        "confirm": "Confirm reset",
         "warning": "The old callback URL becomes invalid immediately after reset. Update it in the payment gateway dashboard; callbacks for in-flight orders will fail.",
         "success": "Reset successful. The old callback URL is now invalid"
       },

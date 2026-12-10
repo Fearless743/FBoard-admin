@@ -312,7 +312,6 @@ function PaymentFormDialog({
   const [configValues, setConfigValues] = useState<Record<string, any>>({});
   const [submitting, setSubmitting] = useState(false);
   const [uuidValue, setUuidValue] = useState("");
-  const [confirmReset, setConfirmReset] = useState(false);
   const [resetting, setResetting] = useState(false);
 
   const { data: methods } = useQuery({
@@ -342,7 +341,6 @@ function PaymentFormDialog({
         setHandlingFeeFixed(payment.handling_fee_fixed?.toString() || "");
         setEnable(payment.enable !== 0);
         setUuidValue(payment.uuid || "");
-        setConfirmReset(false);
         setConfigValues(typeof payment.config === "object" && payment.config !== null ? payment.config : {});
       } else {
         setName("");
@@ -353,7 +351,6 @@ function PaymentFormDialog({
         setHandlingFeeFixed("");
         setEnable(true);
         setUuidValue("");
-        setConfirmReset(false);
         setConfigValues({});
       }
     }
@@ -365,16 +362,11 @@ function PaymentFormDialog({
 
   const handleResetUuid = async () => {
     if (!payment) return;
-    if (!confirmReset) {
-      setConfirmReset(true);
-      return;
-    }
     setResetting(true);
     try {
       const res: any = await resetPaymentUuid(payment.id);
       const data = res?.data ?? res;
       if (data?.uuid) setUuidValue(data.uuid);
-      setConfirmReset(false);
       toast.success(t("payment.form.resetUuid.success"));
       onSaved();
     } catch (e) {
@@ -474,9 +466,9 @@ function PaymentFormDialog({
                 <Button
                   type="button"
                   size="icon"
-                  variant={confirmReset ? "destructive" : "outline"}
-                  title={confirmReset ? t("payment.form.resetUuid.confirm") : t("payment.form.resetUuid.button")}
-                  aria-label={confirmReset ? t("payment.form.resetUuid.confirm") : t("payment.form.resetUuid.button")}
+                  variant="outline"
+                  title={t("payment.form.resetUuid.button")}
+                  aria-label={t("payment.form.resetUuid.button")}
                   disabled={resetting}
                   onClick={handleResetUuid}
                 >
