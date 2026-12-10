@@ -312,7 +312,6 @@ function PaymentFormDialog({
   const [configValues, setConfigValues] = useState<Record<string, any>>({});
   const [submitting, setSubmitting] = useState(false);
   const [uuidValue, setUuidValue] = useState("");
-  const [notifyUrlValue, setNotifyUrlValue] = useState("");
   const [confirmReset, setConfirmReset] = useState(false);
   const [resetting, setResetting] = useState(false);
 
@@ -343,7 +342,6 @@ function PaymentFormDialog({
         setHandlingFeeFixed(payment.handling_fee_fixed?.toString() || "");
         setEnable(payment.enable !== 0);
         setUuidValue(payment.uuid || "");
-        setNotifyUrlValue(payment.notify_url || "");
         setConfirmReset(false);
         setConfigValues(typeof payment.config === "object" && payment.config !== null ? payment.config : {});
       } else {
@@ -355,7 +353,6 @@ function PaymentFormDialog({
         setHandlingFeeFixed("");
         setEnable(true);
         setUuidValue("");
-        setNotifyUrlValue("");
         setConfirmReset(false);
         setConfigValues({});
       }
@@ -377,7 +374,6 @@ function PaymentFormDialog({
       const res: any = await resetPaymentUuid(payment.id);
       const data = res?.data ?? res;
       if (data?.uuid) setUuidValue(data.uuid);
-      if (data?.notify_url) setNotifyUrlValue(data.notify_url);
       setConfirmReset(false);
       toast.success(t("payment.form.resetUuid.success"));
       onSaved();
@@ -470,6 +466,26 @@ function PaymentFormDialog({
               placeholder={t("payment.form.fields.notify_domain.placeholder")}
             />
           </div>
+          {payment && (
+            <div className="space-y-1">
+              <Label>{t("payment.form.fields.uuid.label")}</Label>
+              <div className="flex items-center gap-2">
+                <Input value={uuidValue} readOnly className="font-mono" />
+                <Button
+                  type="button"
+                  size="icon"
+                  variant={confirmReset ? "destructive" : "outline"}
+                  title={confirmReset ? t("payment.form.resetUuid.confirm") : t("payment.form.resetUuid.button")}
+                  aria-label={confirmReset ? t("payment.form.resetUuid.confirm") : t("payment.form.resetUuid.button")}
+                  disabled={resetting}
+                  onClick={handleResetUuid}
+                >
+                  {resetting ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
+                </Button>
+              </div>
+              <p className="text-xs text-destructive">{t("payment.form.resetUuid.warning")}</p>
+            </div>
+          )}
           <div className="grid grid-cols-2 gap-2">
             <div className="space-y-2">
               <Label>{t("payment.form.fields.handling_fee_percent.label")}</Label>
@@ -580,31 +596,6 @@ function PaymentFormDialog({
               ) : (
                 <p className="text-sm text-muted-foreground">{t("payment.form.config.noConfig")}</p>
               )}
-            </div>
-          )}
-
-          {payment && (
-            <div className="space-y-2 rounded-md border p-3">
-              <div className="flex items-center justify-between">
-                <Label>{t("payment.form.fields.uuid.label")}</Label>
-                <Button
-                  type="button"
-                  variant={confirmReset ? "destructive" : "outline"}
-                  size="sm"
-                  disabled={resetting}
-                  onClick={handleResetUuid}
-                >
-                  {resetting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <RefreshCw className="h-3.5 w-3.5" />}
-                  {confirmReset ? t("payment.form.resetUuid.confirm") : t("payment.form.resetUuid.button")}
-                </Button>
-              </div>
-              <Input value={uuidValue} readOnly className="font-mono" />
-              <div className="space-y-1">
-                <Label>{t("payment.table.columns.notify_url")}</Label>
-                <Input value={notifyUrlValue} readOnly className="font-mono" />
-                <p className="text-xs text-muted-foreground">{t("payment.table.columns.notify_url_tooltip")}</p>
-              </div>
-              <p className="text-xs text-destructive">{t("payment.form.resetUuid.warning")}</p>
             </div>
           )}
 
