@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { getAuthUser, getAuth, setAuth, setAuthUser, clearAuth } from "@/lib/api";
+import { getAuthUser, getAuth, setAuth, setAuthUser, clearAuth, AUTH_EXPIRED_EVENT } from "@/lib/api";
 
 export interface AuthUser {
   id: number;
@@ -54,3 +54,11 @@ export const useAuthStore = create<AuthState>()(
     { name: "fboard-admin-auth-store" }
   )
 );
+
+// api 层检测到登录失效（401 / 未登录类 403）时派发该事件；
+// 本模块同步登出状态，ProtectedRoute 随即回退登录页。
+if (typeof window !== "undefined") {
+  window.addEventListener(AUTH_EXPIRED_EVENT, () => {
+    useAuthStore.getState().logout();
+  });
+}
