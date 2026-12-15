@@ -1239,6 +1239,10 @@ const translations: Translations = {
         "title": "允许多套餐",
         "description": "开启后用户可同时持有多个套餐（新购不再替换旧套餐）。关闭=单套餐旧行为。保存后请刷新页面。"
       },
+      "multi_plan_user_sort_enable": {
+        "title": "允许用户手动排序套餐扣减顺序",
+        "description": "开启后用户可手动调整套餐流量的扣减顺序（需同时开启多套餐）。关闭后按最早到期优先默认顺序扣减，已保存的排序会保留。"
+      },
       "reset_traffic_method": {
         "title": "月流量重置方式",
         "description": "全局流量重置方式，默认每月1号。可以在订阅管理为订阅单独设置。",

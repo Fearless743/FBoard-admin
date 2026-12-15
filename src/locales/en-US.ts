@@ -1350,6 +1350,10 @@ const translations: Translations = {
         "title": "Multi-plan",
         "description": "When enabled, users can hold multiple plans at once (new purchases no longer replace old ones). Off = legacy single-plan behavior. Refresh the page after saving."
       },
+      "multi_plan_user_sort_enable": {
+        "title": "Allow users to sort plan deduction order",
+        "description": "When enabled, users can manually reorder which plan's traffic is deducted first (requires multi-plan). When off, default earliest-expiry-first order is used; saved order is kept."
+      },
       "reset_traffic_method": {
         "title": "Monthly Traffic Reset Method",
         "description": "Global traffic reset method, defaults to the 1st of each month. Can be set individually for subscriptions in subscription management.",

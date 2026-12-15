@@ -501,7 +501,7 @@ export function UserListPage() {
                 }> | null =
                   multiPlan && Array.isArray(u.plan_list)
                     ? u.plan_list.map((p: any) => ({
-                        id: Number(p.id),
+                        id: Number(p.plan_id),
                         name: String(p.name ?? `#${p.plan_id}`),
                         quota: Number(p.transfer_enable || 0),
                         used: Number(p.u || 0) + Number(p.d || 0),

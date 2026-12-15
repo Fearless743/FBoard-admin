@@ -384,7 +384,6 @@ interface MultiBaseValues {
 
 interface PlanRowState {
   key: string;
-  id?: number;
   plan_id: number | null;
   expired_at: string; // datetime-local, 空=永久
   speed_limit: string; // 空=跟随
@@ -434,8 +433,7 @@ function MultiPlanEditDialog({ open, onOpenChange, user, onSaved }: UserEditDial
         is_staff: !!user.is_staff,
       });
       setRows(((user.plan_list || []) as PlanListItem[]).map((p, i) => ({
-        key: `row-${p.id ?? "new"}-${i}`,
-        id: p.id,
+        key: `row-${p.plan_id ?? "new"}-${i}`,
         plan_id: p.plan_id ?? null,
         expired_at: p.expired_at ? toLocalInput(p.expired_at) : "",
         speed_limit: p.speed_limit == null ? "" : String(p.speed_limit),
@@ -478,7 +476,6 @@ function MultiPlanEditDialog({ open, onOpenChange, user, onSaved }: UserEditDial
 
   const buildPlans = () =>
     rows.map((r) => ({
-      ...(r.id ? { id: r.id } : {}),
       plan_id: r.plan_id as number,
       expired_at: r.expired_at
         ? Math.floor(new Date(r.expired_at).getTime() / 1000)
@@ -716,7 +713,7 @@ function MultiPlanEditDialog({ open, onOpenChange, user, onSaved }: UserEditDial
                         type="number"
                         min={0}
                         step="any"
-                        placeholder={r.id ? undefined : t("user.edit.form.multi.transfer_enable_placeholder")}
+                        placeholder={r.is_active !== undefined ? undefined : t("user.edit.form.multi.transfer_enable_placeholder")}
                         value={r.transfer_enable}
                         onChange={(e) => setRow(r.key, { transfer_enable: e.target.value })}
                       />

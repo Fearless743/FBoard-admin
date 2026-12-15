@@ -40,15 +40,14 @@ export interface UserListItem {
 
 /** 套餐实例行（后端 plan_list 项） */
 export interface PlanListItem {
-  id: number;
   plan_id: number;
-  kind: number; // 1=周期 2=流量包
   name: string;
   transfer_enable: number;
   u: number;
   d: number;
   remaining: number;
   expired_at: number | null;
+  last_reset_at?: number | null;
   speed_limit: number | null;
   device_limit: number | null;
   group_id: number;
@@ -60,7 +59,6 @@ export interface PlanListItem {
 
 /** 管理端提交的实例 diff 行 */
 export interface PlanEditItem {
-  id?: number;
   plan_id: number;
   expired_at?: number | null;
   speed_limit?: number | null;
