@@ -67,7 +67,6 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -107,16 +106,6 @@ import { UserAssignOrderDialog } from "./user-assign-order-dialog";
 import { UserLoginHistoryDialog } from "./user-login-history-dialog";
 
 const COL_COUNT = 12;
-
-function emailInitial(email?: string) {
-  const ch = (email || "?").trim().charAt(0).toUpperCase();
-  return ch || "?";
-}
-
-function avatarTone(_email?: string) {
-  // 统一强调色，避免头像形成彩虹色板（见 DESIGN.md）
-  return "bg-primary/10 text-primary";
-}
 
 /** 用户列表可排序字段（与后端 applySorting 的 id 对齐） */
 const USER_SORT_FIELDS = [
@@ -583,17 +572,7 @@ export function UserListPage() {
                       <IdBadge id={u.id} compact />
                     </TableCell>
                     <TableCell className="min-w-0 align-top sm:align-middle">
-                      <div className="flex min-w-0 items-start gap-2 sm:items-center sm:gap-3">
-                        <Avatar className="mt-1 h-8 w-8 shrink-0 sm:mt-0">
-                          <AvatarFallback
-                            className={cn(
-                              "text-sm font-semibold",
-                              avatarTone(u.email),
-                            )}
-                          >
-                            {emailInitial(u.email)}
-                          </AvatarFallback>
-                        </Avatar>
+                      <div className="flex min-w-0 items-center gap-2 sm:gap-3">
                         <div className="min-w-0 space-y-1">
                           <div className="flex min-w-0 items-center gap-1">
                             <span
