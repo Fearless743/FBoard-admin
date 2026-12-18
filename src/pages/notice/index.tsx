@@ -406,7 +406,7 @@ function NoticeFormDialog({
                     {tag}
                     <button
                       type="button"
-                      className="ml-1 rounded-sm p-1 hover:bg-muted-foreground/20"
+                      className="ml-1 rounded-md p-1 hover:bg-muted-foreground/20"
                       onClick={() => removeTag(i)}
                     >
                       <X className="h-3 w-3" />

@@ -99,7 +99,7 @@ export function Header({ onMobileMenu }: { onMobileMenu: () => void }) {
       >
         <Search className="h-4 w-4" />
         <span className="flex-1 text-left">{t("search.placeholder")}</span>
-        <kbd className="rounded border bg-muted px-2 py-1 text-sm font-medium">
+        <kbd className="rounded-md border bg-muted px-2 py-1 text-sm font-medium">
           ⌘K
         </kbd>
       </button>

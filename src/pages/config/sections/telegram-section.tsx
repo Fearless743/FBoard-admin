@@ -79,7 +79,7 @@ function TelegramSectionBody({ data }: { data: Record<string, unknown> }) {
           <FieldRow key={f.key} field={f} value={values[f.key]} onChange={(v) => set(f.key, v)} />
         ))}
       </div>
-      <div className="rounded-lg border bg-muted/30 p-4">
+      <div className="rounded-md border bg-muted/30 p-4">
         <p className="text-sm font-medium">{t("settings.telegram.webhook.title")}</p>
         <p className="mt-1 text-sm text-muted-foreground">
           {isCustom
@@ -91,7 +91,7 @@ function TelegramSectionBody({ data }: { data: Record<string, unknown> }) {
           {setting ? t("settings.telegram.webhook.setting") : t("settings.telegram.webhook.button")}
         </Button>
         {debug && (
-          <div className="mt-3 rounded border bg-background p-3 text-sm">
+          <div className="mt-3 rounded-md border bg-background p-3 text-sm">
             <p className="mb-1 font-medium">{t("settings.telegram.webhook.debug.title")}</p>
             <div className="space-y-1 font-mono text-muted-foreground">
               <p>

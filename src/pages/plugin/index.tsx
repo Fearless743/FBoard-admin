@@ -1100,23 +1100,23 @@ function PluginReadmeDialog({
               .markdown-body ul > li { list-style-type: disc; }
               .markdown-body ol > li { list-style-type: decimal; }
               .markdown-body li > ul, .markdown-body li > ol { margin-bottom: 0; }
-              .markdown-body code:not(pre code) { background: hsl(var(--muted)); padding: 0.15rem 0.35rem; border-radius: 0.25rem; font-size: 0.875em; font-weight: 500; }
+              .markdown-body code:not(pre code) { background: hsl(var(--muted)); padding: 0.15rem 0.35rem; border-radius: 0.5rem; font-size: 0.875em; font-weight: 500; }
               .markdown-body pre { background: hsl(var(--muted)); padding: 1rem; border-radius: 0.5rem; overflow-x: auto; margin-bottom: 1rem; border: 1px solid hsl(var(--border)); }
               .markdown-body pre code { background: none; padding: 0; border-radius: 0; font-size: 0.875em; line-height: 1.5; }
               .markdown-body a { color: hsl(var(--primary)); text-decoration: underline; text-underline-offset: 2px; }
               .markdown-body a:hover { opacity: 0.8; }
-              .markdown-body blockquote { border-left: 4px solid hsl(var(--primary)); padding: 0.5rem 1rem; margin: 0 0 1rem; background: hsl(var(--muted)/0.3); border-radius: 0 0.375rem 0.375rem 0; }
+              .markdown-body blockquote { border-left: 4px solid hsl(var(--primary)); padding: 0.5rem 1rem; margin: 0 0 1rem; background: hsl(var(--muted)/0.3); border-radius: 0 0.5rem 0.5rem 0; }
               .markdown-body blockquote p:last-child { margin-bottom: 0; }
               .markdown-body table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; display: block; overflow-x: auto; }
               .markdown-body th, .markdown-body td { border: 1px solid hsl(var(--border)); padding: 0.5rem 0.75rem; text-align: left; font-size: 0.875rem; }
               .markdown-body th { background: hsl(var(--muted)); font-weight: 600; }
               .markdown-body tr:nth-child(even) { background: hsl(var(--muted)/0.3); }
               .markdown-body hr { border: none; border-top: 1px solid hsl(var(--border)); margin: 1.5rem 0; }
-              .markdown-body img { max-width: 100%; border-radius: 0.375rem; margin: 0.5rem 0; }
+              .markdown-body img { max-width: 100%; border-radius: 0.5rem; margin: 0.5rem 0; }
               .markdown-body strong { font-weight: 600; }
               .markdown-body input[type="checkbox"] { margin-right: 0.375rem; accent-color: hsl(var(--primary)); }
               .markdown-body ::-webkit-scrollbar { height: 6px; }
-              .markdown-body ::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 3px; }
+              .markdown-body ::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 4px; }
             `}</style>
             <Suspense fallback={null}>
               <ReadmeMarkdown content={content} />

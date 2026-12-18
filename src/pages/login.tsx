@@ -118,7 +118,7 @@ export default function LoginPage() {
           className="sidebar-dark relative hidden flex-col justify-between bg-sidebar p-10 text-sidebar-foreground md:flex"
         >
           <div className="flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-sidebar-accent ring-1 ring-sidebar-border">
+            <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-sidebar-accent ring-1 ring-sidebar-border">
               {logo ? (
                 <img src={logo} alt="logo" className="h-8 w-8 object-contain" />
               ) : (

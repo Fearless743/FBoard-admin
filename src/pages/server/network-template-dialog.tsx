@@ -53,7 +53,7 @@ export function NetworkTemplateDialog({ open, onOpenChange, protocol, onApply }:
           {templates.map((tmpl) => (
             <label
               key={tmpl.id}
-              className="block cursor-pointer rounded-lg border bg-card p-3 transition-colors hover:bg-accent"
+              className="block cursor-pointer rounded-md border bg-card p-3 transition-colors hover:bg-accent"
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="space-y-1 min-w-0">

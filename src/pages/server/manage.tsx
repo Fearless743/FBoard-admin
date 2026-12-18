@@ -619,7 +619,7 @@ export function ServerListPage() {
                     </TableCell>
                     <TableCell className="max-w-[200px]">
                       <div className="flex items-center gap-1">
-                        <code className="truncate rounded bg-muted px-2 py-1 text-sm font-mono">
+                        <code className="truncate rounded-md bg-muted px-2 py-1 text-sm font-mono">
                           {n.host}:{n.port}
                         </code>
                         <Button

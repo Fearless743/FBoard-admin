@@ -47,7 +47,7 @@ export function StatCard({
         {icon && (
           <div
             className={cn(
-              "rounded-md p-2",
+              "rounded-lg p-2",
               iconClassName ?? "bg-primary/10 text-primary",
             )}
           >

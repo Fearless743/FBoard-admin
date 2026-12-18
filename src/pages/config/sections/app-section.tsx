@@ -48,7 +48,7 @@ function AppSectionBody({ data }: { data: Record<string, unknown> }) {
     >
       <div className="grid gap-6 md:grid-cols-3">
         {(["windows", "macos", "android"] as const).map((os) => (
-          <div key={os} className="space-y-4 rounded-lg border bg-card/50 p-4">
+          <div key={os} className="space-y-4 rounded-md border bg-card/50 p-4">
             <h4 className="text-sm font-semibold capitalize">{os}</h4>
             {section.fields
               .filter((f) => osOf(f.key) === os)

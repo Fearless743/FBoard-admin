@@ -182,7 +182,7 @@ export function VirtualNodeList({
   }, [deleteNode, invalidate, t]);
 
   return (
-    <div className="space-y-3 sm:col-span-2 rounded-lg border bg-card p-4">
+    <div className="space-y-3 sm:col-span-2 rounded-md border bg-card p-4">
       <div className="flex items-start justify-between gap-3">
         <div className="space-y-1 min-w-0">
           <div className="flex items-center gap-2">

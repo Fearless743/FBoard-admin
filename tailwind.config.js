@@ -68,7 +68,8 @@ export default {
           border: "hsl(var(--sidebar-border))",
         },
       },
-      // 设计规格：圆角统一落在 8–40px，按组件层级递增（见 DESIGN.md）
+      // 设计规格：圆角按组件层级统一为 8 / 12 / 16 / 24px（见 DESIGN.md）
+      // sm / DEFAULT 仅为兼容旧代码保留，新代码统一用 md
       borderRadius: {
         DEFAULT: "8px",
         sm: "8px",

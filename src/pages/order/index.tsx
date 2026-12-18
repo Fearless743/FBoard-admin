@@ -462,7 +462,7 @@ export function OrderListPage() {
             <button
               type="button"
               onClick={clearUserFilter}
-              className="ml-1 rounded-sm p-1 outline-none ring-offset-background hover:bg-muted focus:ring-1 focus:ring-ring"
+              className="ml-1 rounded-md p-1 outline-none ring-offset-background hover:bg-muted focus:ring-1 focus:ring-ring"
               title={t("order.filter.clear")}
             >
               <X className="h-3 w-3" />
@@ -676,7 +676,7 @@ export function OrderListPage() {
                 const userCell = email ? (
                   <button
                     type="button"
-                    className="max-w-full truncate text-left text-sm text-primary underline-offset-2 hover:underline focus:outline-none focus:ring-1 focus:ring-ring rounded"
+                    className="max-w-full truncate text-left text-sm text-primary underline-offset-2 hover:underline focus:outline-none focus:ring-1 focus:ring-ring rounded-md"
                     title={email}
                     onClick={() =>
                       navigate(
@@ -715,7 +715,7 @@ export function OrderListPage() {
                         <div className="flex min-w-0 items-center gap-1">
                           <button
                             type="button"
-                            className="max-w-[11rem] truncate font-mono text-sm text-primary underline-offset-2 hover:underline focus:outline-none focus:ring-1 focus:ring-ring rounded sm:max-w-none sm:whitespace-nowrap"
+                            className="max-w-[11rem] truncate font-mono text-sm text-primary underline-offset-2 hover:underline focus:outline-none focus:ring-1 focus:ring-ring rounded-md sm:max-w-none sm:whitespace-nowrap"
                             title={o.trade_no}
                             onClick={() => openDetail(o)}
                           >
@@ -1251,7 +1251,7 @@ function OrderDetailDialog({
       value: email ? (
         <button
           type="button"
-          className="cursor-pointer text-primary underline-offset-2 hover:underline focus:outline-none focus:ring-1 focus:ring-ring rounded"
+          className="cursor-pointer text-primary underline-offset-2 hover:underline focus:outline-none focus:ring-1 focus:ring-ring rounded-md"
           onClick={() =>
             navigate(
               `${adminPath("user")}?email=${encodeURIComponent(email)}`,

@@ -21,7 +21,13 @@
 - 字号字重：标题 18px / 600–700（页面大标题可更大）；正文 16px 或 14px / 400–500。禁止 `text-xs`（12px）、`text-[10px]`、`text-[11px]`，图表轴标签与 tooltip 同样不低于 14px。
 - 文字色：主文本 #181818，次文本 #6A6A6A（由 `--foreground` / `--muted-foreground` 提供）。
 - 间距网格：所有间距均为 4px 的整数倍，不允许 0.5 步进（2/6/10/14px 等）。
-- 圆角：8–40px，按组件层级递增（Tailwind `sm/md` = 8px，`lg` = 12px，`xl` = 16px，`2xl` = 24px）。
+- 圆角统一按组件层级取值（8 / 12 / 16 / 24px），新代码不再使用 bare `rounded` 或 `rounded-sm`：
+  - `rounded-full`：头像、开关、进度条、状态圆点等圆形元素。
+  - `rounded-md`（8px）：按钮、输入框、文本域、下拉触发器、徽章、菜单项、Tab 项、行内代码与 kbd、卡片/弹窗内的分组小块、消息气泡尾角。
+  - `rounded-lg`（12px）：卡片、页面表格/列表面板、Popover/Select/Dropdown/Command/Tooltip 浮层、TabsList/分页/分段控件容器、36–48px 图标底。
+  - `rounded-xl`（16px）：桌面端 Dialog 模态框、聊天消息气泡主体。
+  - `rounded-2xl`（24px）：登录页品牌大卡片。
+  - 移动端全屏 Dialog 用 `rounded-none`；骨架屏圆角与所替代元素保持一致。
 - 图标：规范建议使用 Reicon（18px 字形、1.5px 描边、24×24 透明框）；本项目沿用 lucide-react，但描边统一为 1.5px（见 `index.css`），尺寸收敛到 8/12/16/20/28px。
 
 ## 4. 交互与桌面菜单

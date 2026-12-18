@@ -72,7 +72,7 @@ function EmailSectionBody({ data }: { data: Record<string, unknown> }) {
           <FieldRow key={f.key} field={f} value={values[f.key]} onChange={(v) => set(f.key, v)} />
         ))}
       </div>
-      <div className="rounded-lg border bg-muted/30 p-4">
+      <div className="rounded-md border bg-muted/30 p-4">
         <div className="mb-3">
           <p className="text-sm font-medium">{t("settings.email.test.title")}</p>
           <p className="text-sm text-muted-foreground">{t("settings.email.test.description")}</p>

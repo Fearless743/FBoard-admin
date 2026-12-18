@@ -697,7 +697,7 @@ function StatusSwitch({
       control={control}
       name={name}
       render={({ field }) => (
-        <div className="flex items-start justify-between gap-3 rounded-lg border p-4 bg-muted/20">
+        <div className="flex items-start justify-between gap-3 rounded-md border p-4 bg-muted/20">
           <div className="min-w-0 space-y-1">
             <Label className="text-sm font-medium">{label}</Label>
             <p className="text-sm text-muted-foreground leading-relaxed">

@@ -394,7 +394,7 @@ function BanField({
         return (
           <div
             className={cn(
-              "rounded-lg border p-4 transition-colors",
+              "rounded-md border p-4 transition-colors",
               banned
                 ? "border-destructive/40 bg-destructive/5"
                 : "border-border bg-muted/30",

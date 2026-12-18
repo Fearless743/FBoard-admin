@@ -21,7 +21,7 @@ interface FailedJobsDialogProps {
 function FailedJobCard({ job }: { job: FailedJobItem }) {
   const { t } = useTranslation();
   return (
-    <div className="rounded-lg border p-4 transition-colors hover:bg-muted/30">
+    <div className="rounded-md border p-4 transition-colors hover:bg-muted/30">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
@@ -42,7 +42,7 @@ function FailedJobCard({ job }: { job: FailedJobItem }) {
           </div>
         </div>
       </div>
-      <div className="mt-2 rounded bg-muted/50 p-2">
+      <div className="mt-2 rounded-md bg-muted/50 p-2">
         <p className="text-sm text-muted-foreground leading-relaxed break-all max-h-20 overflow-hidden relative">
           {job.exception?.split("\n")[0] ||
             t("dashboard.queue.details.noException")}
@@ -84,7 +84,7 @@ export function FailedJobsDialog({ open, onOpenChange }: FailedJobsDialogProps) 
           {isLoading ? (
             <div className="space-y-3">
               {Array.from({ length: 3 }).map((_, i) => (
-                <Skeleton key={i} className="h-[100px] rounded-lg" />
+                <Skeleton key={i} className="h-[100px] rounded-md" />
               ))}
             </div>
           ) : jobs.length === 0 ? (

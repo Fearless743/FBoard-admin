@@ -313,7 +313,7 @@ export function UserListPage() {
           />
         </div>
         {selected.length > 0 ? (
-          <div className="flex w-full flex-wrap items-center gap-2 rounded-lg border bg-muted/40 px-3 py-2">
+          <div className="flex w-full flex-wrap items-center gap-2 rounded-md border bg-muted/40 px-3 py-2">
             <Badge variant="secondary" className="h-7 gap-2 px-3 font-normal">
               <Users className="h-4 w-4" />
               {t("user.filter.selected", { count: selected.length })}
@@ -1215,7 +1215,7 @@ function CreateUserDialog({
           )}
 
           {result?.ok && (
-            <div className="space-y-3 rounded-lg border border-emerald-500/20 bg-emerald-500/5 p-3">
+            <div className="space-y-3 rounded-md border border-emerald-500/20 bg-emerald-500/5 p-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 text-sm font-medium text-emerald-700 dark:text-emerald-400">
                   <CheckCircle2 className="h-4 w-4" />
@@ -1256,7 +1256,7 @@ function CreateUserDialog({
                   {result.users.map((u) => (
                     <div
                       key={u.email}
-                      className="rounded-lg bg-muted/30 p-3 text-sm"
+                      className="rounded-md bg-muted/30 p-3 text-sm"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0 space-y-1">

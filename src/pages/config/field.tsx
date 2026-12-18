@@ -251,7 +251,7 @@ function TagsField({ value, placeholder, disabled, onChange }: TagsFieldProps) {
               {!disabled && (
                 <button
                   type="button"
-                  className="ml-1 rounded-sm p-1 hover:bg-muted-foreground/20"
+                  className="ml-1 rounded-md p-1 hover:bg-muted-foreground/20"
                   onClick={() => remove(i)}
                 >
                   <X className="h-3 w-3" />

@@ -239,7 +239,7 @@ export function Dashboard() {
       <div data-anim="stats" className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {isLoading ? (
           Array.from({ length: 8 }).map((_, i) => (
-            <Skeleton key={i} className="h-[130px] rounded-xl" />
+            <Skeleton key={i} className="h-[130px] rounded-lg" />
           ))
         ) : (
           <>
@@ -352,7 +352,7 @@ export function Dashboard() {
           </CardHeader>
           <CardContent>
             {orderLoading ? (
-              <Skeleton className="h-[300px] rounded-lg" />
+              <Skeleton className="h-[300px] rounded-md" />
             ) : chartData.length === 0 ? (
               <p className="py-12 text-center text-sm text-muted-foreground">
                 {t("common.table.noData")}
@@ -398,7 +398,7 @@ export function Dashboard() {
           </CardHeader>
           <CardContent>
             {nodeRankLoading && topNodeRank.length === 0 ? (
-              <Skeleton className="h-[200px] rounded-lg" />
+              <Skeleton className="h-[200px] rounded-md" />
             ) : topNodeRank.length === 0 ? (
               <p className="py-8 text-center text-sm text-muted-foreground">
                 {t("dashboard.queue.empty")}
@@ -437,7 +437,7 @@ export function Dashboard() {
           </CardHeader>
           <CardContent>
             {userRankLoading && topUserRank.length === 0 ? (
-              <Skeleton className="h-[200px] rounded-lg" />
+              <Skeleton className="h-[200px] rounded-md" />
             ) : topUserRank.length === 0 ? (
               <p className="py-8 text-center text-sm text-muted-foreground">
                 {t("dashboard.queue.empty")}
@@ -510,7 +510,7 @@ export function Dashboard() {
             {queueStatsLoading ? (
               <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
                 {Array.from({ length: 4 }).map((_, i) => (
-                  <Skeleton key={i} className="h-[88px] rounded-xl" />
+                  <Skeleton key={i} className="h-[88px] rounded-md" />
                 ))}
               </div>
             ) : (
@@ -609,11 +609,11 @@ export function Dashboard() {
               {workloadLoading && workloads.length === 0 ? (
                 <div className="space-y-2">
                   {Array.from({ length: 4 }).map((_, i) => (
-                    <Skeleton key={i} className="h-14 rounded-lg" />
+                    <Skeleton key={i} className="h-14 rounded-md" />
                   ))}
                 </div>
               ) : workloads.length === 0 ? (
-                <div className="rounded-lg border border-dashed py-10 text-center text-sm text-muted-foreground">
+                <div className="rounded-md border border-dashed py-10 text-center text-sm text-muted-foreground">
                   {t("dashboard.queue.empty")}
                 </div>
               ) : (
@@ -629,7 +629,7 @@ export function Dashboard() {
                       <div
                         key={q.name}
                         className={cn(
-                          "rounded-xl bg-muted/20 px-4 py-3 transition-colors",
+                          "rounded-md bg-muted/20 px-4 py-3 transition-colors",
                           overloaded && "bg-amber-500/10",
                         )}
                       >
@@ -741,7 +741,7 @@ function QueueMetric({
   return (
     <div
       className={cn(
-        "rounded-xl bg-muted/20 p-4 transition-colors",
+        "rounded-md bg-muted/20 p-4 transition-colors",
         tone === "danger" && "bg-destructive/10",
         onClick && "cursor-pointer hover:bg-muted/40",
       )}

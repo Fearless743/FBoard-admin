@@ -299,7 +299,7 @@ function CurrentLoadSummary({ load }: { load?: MachineLoadStatus | null }) {
   const { t } = useTranslation();
   if (!load) {
     return (
-      <div className="rounded-lg border border-dashed p-3 text-sm text-muted-foreground">
+      <div className="rounded-md border border-dashed p-3 text-sm text-muted-foreground">
         {t("machine.columns.noData")}
       </div>
     );
@@ -355,7 +355,7 @@ function CurrentLoadSummary({ load }: { load?: MachineLoadStatus | null }) {
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
       {items.map((item) => (
-        <div key={item.key} className="rounded-lg border bg-muted/20 p-3">
+        <div key={item.key} className="rounded-md border bg-muted/20 p-3">
           <div className="mb-2 flex items-center justify-between text-sm text-muted-foreground">
             <span>{item.label}</span>
             <span className="tabular-nums font-medium text-foreground">
@@ -372,7 +372,7 @@ function CurrentLoadSummary({ load }: { load?: MachineLoadStatus | null }) {
         </div>
       ))}
       {load.net && (
-        <div className="col-span-2 rounded-lg border bg-muted/20 p-3 sm:col-span-4">
+        <div className="col-span-2 rounded-md border bg-muted/20 p-3 sm:col-span-4">
           <div className="mb-1 text-sm text-muted-foreground">Network</div>
           <p className="text-sm tabular-nums">
             ↓ {formatBytes(load.net.in_speed || 0)}/s · ↑ {formatBytes(load.net.out_speed || 0)}/s
@@ -1019,7 +1019,7 @@ function MultiSeriesChart({
   if (loading) {
     return (
       <div ref={containerRef} className="flex h-[224px] items-center justify-center">
-        <Skeleton className="h-full w-full rounded-lg" />
+        <Skeleton className="h-full w-full rounded-md" />
       </div>
     );
   }
@@ -1070,7 +1070,7 @@ function MultiSeriesChart({
             key={key}
             type="button"
             className={cn(
-              "inline-flex items-center gap-1 rounded px-1 py-1 transition-opacity hover:bg-muted",
+              "inline-flex items-center gap-1 rounded-md px-1 py-1 transition-opacity hover:bg-muted",
               visible[key] ? "opacity-100" : "opacity-40",
             )}
             onClick={() => setVisible((v) => ({ ...v, [key]: !v[key] }))}
@@ -1088,7 +1088,7 @@ function MultiSeriesChart({
             key={key}
             type="button"
             className={cn(
-              "inline-flex items-center gap-1 rounded px-1 py-1 transition-opacity hover:bg-muted",
+              "inline-flex items-center gap-1 rounded-md px-1 py-1 transition-opacity hover:bg-muted",
               visible[key] ? "opacity-100" : "opacity-40",
             )}
             onClick={() => setVisible((v) => ({ ...v, [key]: !v[key] }))}
@@ -1609,13 +1609,13 @@ function MachineDetailDialog({
                   <Activity className="h-4 w-4" />
                   {t("machine.detail.loadTrend")}
                 </CardTitle>
-                <div className="flex gap-1 rounded-md border bg-muted/40 p-1">
+                <div className="flex gap-1 rounded-lg border bg-muted/40 p-1">
                   {RANGES.map((r, i) => (
                     <button
                       key={r.hours}
                       type="button"
                       className={cn(
-                        "rounded-sm px-2 py-1 text-sm transition-colors",
+                        "rounded-md px-2 py-1 text-sm transition-colors",
                         i === rangeIdx
                           ? "bg-background text-foreground"
                           : "text-muted-foreground hover:text-foreground",
@@ -1718,7 +1718,7 @@ function MachineDetailDialog({
               <p className="text-sm text-muted-foreground">
                 {t("machine.install.description")}
               </p>
-              <div className="group relative rounded-lg border bg-muted/50 p-3">
+              <div className="group relative rounded-md border bg-muted/50 p-3">
                 <code className="block whitespace-pre-wrap break-all pr-8 font-mono text-sm">
                   {installCmd || t("machine.install.loading")}
                 </code>
@@ -1817,9 +1817,9 @@ function MachineDetailDialog({
             </CardHeader>
             <CardContent className="pt-0">
               {nodesLoading ? (
-                <Skeleton className="h-[120px] rounded-lg" />
+                <Skeleton className="h-[120px] rounded-md" />
               ) : !nodes || nodes.length === 0 ? (
-                <div className="rounded-lg border bg-muted/20 py-8">
+                <div className="rounded-md border bg-muted/20 py-8">
                   <EmptyState
                     icon={<Server className="h-8 w-8" />}
                   />
@@ -2125,7 +2125,7 @@ function BindNodesDialog({
                     >
                       <span
                         className={cn(
-                          "flex h-4 w-4 shrink-0 items-center justify-center rounded border",
+                          "flex h-4 w-4 shrink-0 items-center justify-center rounded-md border",
                           active
                             ? "border-primary bg-primary text-primary-foreground"
                             : "border-muted-foreground/40",

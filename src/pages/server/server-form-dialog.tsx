@@ -949,7 +949,7 @@ export function ServerFormDialog({
             </div>
 
             {selectedType && (
-              <div className="space-y-3 rounded-lg border bg-card p-4">
+              <div className="space-y-3 rounded-md border bg-card p-4">
                 <div className="flex items-center justify-between gap-2">
                   <h4 className="text-sm font-medium">
                     {t("server.form.protocolSection")}
@@ -2037,7 +2037,7 @@ function MultiSelect({
                     >
                       <div
                         className={cn(
-                          "mr-2 flex h-4 w-4 items-center justify-center rounded-sm border border-primary",
+                          "mr-2 flex h-4 w-4 items-center justify-center rounded-md border border-primary",
                           isSelected
                             ? "bg-primary text-primary-foreground"
                             : "opacity-50",

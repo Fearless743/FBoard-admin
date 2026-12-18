@@ -135,12 +135,12 @@
   flex: 1;
   overflow: auto;
   font-size: 0.875rem;
-  border-bottom-left-radius: 0.375rem;
-  border-bottom-right-radius: 0.375rem;
+  border-bottom-left-radius: 0.5rem;
+  border-bottom-right-radius: 0.5rem;
 }
 .knowledge-editor .ql-toolbar {
-  border-top-left-radius: 0.375rem;
-  border-top-right-radius: 0.375rem;
+  border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem;
   background: hsl(var(--muted));
 }
 .knowledge-editor .ql-editor {
@@ -159,4 +159,12 @@
 [data-sonner-toast] [data-close-button],
 [data-sonner-toast] [data-button] {
   pointer-events: auto !important;
+}
+
+/* 提示浮层圆角跟随全局浮层层级（12px），内部操作按钮 8px */
+[data-sonner-toaster] {
+  --border-radius: 12px;
+}
+[data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-button] {
+  border-radius: 8px;
 }

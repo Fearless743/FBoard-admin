@@ -361,7 +361,7 @@ export function WithdrawalListPage() {
           if (!v) closeChat();
         }}
       >
-        <DialogContent className="flex h-[min(92dvh,900px)] w-[calc(100%-1rem)] max-w-5xl flex-col gap-0 overflow-hidden p-0 sm:w-[calc(100%-2rem)] sm:rounded-xl max-md:h-[100dvh] max-md:max-h-[100dvh] max-md:w-full max-md:max-w-none max-md:rounded-none">
+        <DialogContent className="flex h-[min(92dvh,900px)] w-[calc(100%-1rem)] max-w-5xl flex-col gap-0 overflow-hidden p-0 sm:w-[calc(100%-2rem)] max-md:h-[100dvh] max-md:max-h-[100dvh] max-md:w-full max-md:max-w-none max-md:rounded-none">
           <div className="relative flex min-h-0 flex-1">
             {/* 手机端列表遮罩 */}
             {sidebarOpen ? (
@@ -750,13 +750,13 @@ export function WithdrawalListPage() {
                 {messagesLoading ? (
                   <div className="space-y-4 py-2">
                     <div className="flex justify-start">
-                      <Skeleton className="h-16 w-[70%] max-w-md rounded-2xl rounded-tl-sm" />
+                      <Skeleton className="h-16 w-[70%] max-w-md rounded-xl rounded-tl-md" />
                     </div>
                     <div className="flex justify-end">
-                      <Skeleton className="h-20 w-[55%] max-w-sm rounded-2xl rounded-tr-sm" />
+                      <Skeleton className="h-20 w-[55%] max-w-sm rounded-xl rounded-tr-md" />
                     </div>
                     <div className="flex justify-start">
-                      <Skeleton className="h-12 w-[60%] max-w-md rounded-2xl rounded-tl-sm" />
+                      <Skeleton className="h-12 w-[60%] max-w-md rounded-xl rounded-tl-md" />
                     </div>
                   </div>
                 ) : messages.length > 0 ? (
@@ -779,8 +779,8 @@ export function WithdrawalListPage() {
                           className={cn(
                             "max-w-[min(85%,36rem)] px-4 py-3 text-sm",
                             isAdmin
-                              ? "rounded-2xl rounded-tr-sm bg-primary text-primary-foreground"
-                              : "rounded-2xl rounded-tl-sm border bg-card text-card-foreground",
+                              ? "rounded-xl rounded-tr-md bg-primary text-primary-foreground"
+                              : "rounded-xl rounded-tl-md border bg-card text-card-foreground",
                           )}
                         >
                           {!isAdmin && (
