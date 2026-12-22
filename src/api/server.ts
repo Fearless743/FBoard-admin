@@ -343,6 +343,8 @@ export interface ProtocolDefinition {
   config_fields: Record<string, ProtocolConfigField>;
   /** Laravel 校验规则字符串 map，键为 protocol_settings 相对路径，如 tls / tls_settings.server_name */
   validation_rules?: Record<string, string | string[]>;
+  /** 历史别名（如 v2ray → vmess、hysteria2 → hysteria） */
+  aliases?: string[];
 }
 
 export interface ProtocolType {

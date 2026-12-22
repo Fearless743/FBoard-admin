@@ -57,6 +57,7 @@ import {
   getNodes,
   type Server,
   type ServerRoute,
+  type ProtocolType,
   type ProtocolConfigField,
   type ProtocolDefinition,
 } from "@/api/server";
@@ -69,6 +70,25 @@ import { VirtualNodeList } from "./virtual-node-list";
 
 /** Radix Select 不允许 SelectItem value 为空字符串，用哨兵表示「无」 */
 const SELECT_NONE = "__none__";
+
+/** 将历史协议别名（如 v2ray / hysteria2）解析为当前规范协议类型 */
+function resolveProtocolType(
+  raw: string | undefined | null,
+  defs: ProtocolDefinition[],
+  types: ProtocolType[] = [],
+): string {
+  const value = raw || "";
+  if (!value) return value;
+  const lower = value.toLowerCase();
+  const directDef = defs.find((d) => String(d.type).toLowerCase() === lower);
+  if (directDef) return directDef.type;
+  const directType = types.find((p) => String(p.type).toLowerCase() === lower);
+  if (directType) return directType.type;
+  const aliased = defs.find((d) =>
+    (d.aliases || []).some((a) => String(a).toLowerCase() === lower),
+  );
+  return aliased?.type ?? value;
+}
 
 /** 判断 Laravel 规则字符串是否含无条件 required（required_if / required_with 不算星号） */
 function isUnconditionallyRequired(rule: string | string[] | undefined | null): boolean {
@@ -177,14 +197,21 @@ export function ServerFormDialog({
   const { data: protocolTypes = [] } = useQuery({
     queryKey: ["server", "protocol-types"],
     queryFn: fetchProtocolTypes,
-    staleTime: 300000,
+    // 打开弹窗时以最新协议列表为准（插件启停后会变化）
+    staleTime: 0,
     enabled: open,
   });
 
-  const { data: protocolDefs = [] } = useQuery({
+  const {
+    data: protocolDefs = [],
+    isPending: protocolDefsPending,
+    isError: protocolDefsError,
+    refetch: refetchProtocolDefs,
+  } = useQuery({
     queryKey: ["server", "protocol-definitions"],
     queryFn: fetchProtocolDefinitions,
-    staleTime: 300000,
+    // 禁止长缓存：避免启用新协议插件后弹窗仍用旧定义导致类型/配置加载为空
+    staleTime: 0,
     enabled: open,
   });
 
@@ -231,6 +258,7 @@ export function ServerFormDialog({
     reset,
     control,
     watch,
+    getValues,
     setValue,
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({
@@ -257,7 +285,13 @@ export function ServerFormDialog({
   });
 
   const selectedType = watch("type");
-  const currentDef = protocolDefs.find((d) => d.type === selectedType);
+  // 历史节点可能保存别名（v2ray / hysteria2），按协议定义解析成规范类型
+  const resolvedType = resolveProtocolType(
+    selectedType,
+    protocolDefs,
+    protocolTypes,
+  );
+  const currentDef = protocolDefs.find((d) => d.type === resolvedType);
   const selectedProto = protocolTypes.find((p) => p.type === selectedType);
 
   /** 从协议定义递归收集 default，仅填充当前 protocol_settings 中缺失的键 */
@@ -381,7 +415,9 @@ export function ServerFormDialog({
   useEffect(() => {
     if (open) {
       setMachineSearch("");
-      const serverType = server?.type || "";
+      const serverType = server
+        ? resolveProtocolType(server.type, protocolDefs, protocolTypes)
+        : "";
       const protocolSettings = server?.protocol_settings || {};
       const initialTags = (server?.tags || []).filter(Boolean);
       setTags(initialTags);
@@ -417,7 +453,20 @@ export function ServerFormDialog({
         route_ids: (server?.route_ids || []).map(Number),
       });
     }
+    // 不把 protocolDefs / protocolTypes 列入依赖：异步加载完成不应重新 reset 覆盖用户已编辑内容
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, server, initialMachineId, reset]);
+
+  // 协议定义异步到达后再把历史别名类型校正为规范类型（只改 type，不重置其他字段）
+  useEffect(() => {
+    if (!open || !server || protocolDefs.length === 0) return;
+    const current = getValues("type");
+    if (!current) return;
+    const resolved = resolveProtocolType(current, protocolDefs, protocolTypes);
+    if (resolved !== current) {
+      setValue("type", resolved, { shouldValidate: true });
+    }
+  }, [open, server, protocolDefs, protocolTypes, getValues, setValue]);
 
   const onSubmit = async (values: FormValues) => {
     try {
@@ -493,6 +542,13 @@ export function ServerFormDialog({
                           {p.name}
                         </SelectItem>
                       ))}
+                      {/* 列表未返回当前节点类型（历史别名/插件停用/加载中）时保留可选项，避免触发器空白 */}
+                      {selectedType &&
+                        !protocolTypes.some((p) => p.type === selectedType) && (
+                          <SelectItem value={selectedType}>
+                            {currentDef?.name || selectedType}
+                          </SelectItem>
+                        )}
                     </SelectContent>
                   </Select>
                 )}
@@ -970,6 +1026,26 @@ export function ServerFormDialog({
                     errors={errors}
                     validationRules={currentDef?.validation_rules || {}}
                   />
+                ) : open && protocolDefsPending ? (
+                  <p className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    {t("common.loading")}
+                  </p>
+                ) : protocolDefsError ? (
+                  <div className="flex items-center gap-2">
+                    <p className="text-sm text-destructive">
+                      {t("common.http.requestFailed")}
+                    </p>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => refetchProtocolDefs()}
+                    >
+                      <RefreshCw className="h-3.5 w-3.5" />
+                      {t("common.refresh")}
+                    </Button>
+                  </div>
                 ) : (
                   <p className="text-sm text-muted-foreground">
                     {t("server.form.type.configHint")}
