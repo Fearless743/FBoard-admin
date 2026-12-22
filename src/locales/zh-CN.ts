@@ -3068,6 +3068,10 @@ const translations: Translations = {
         "kcp-basic": {
           "name": "KCP 基础",
           "description": "mtu / tti 默认"
+        },
+        "faketcp-basic": {
+          "name": "KCP-over-FakeTCP 基础",
+          "description": "PSK + TLS 伪装 + Brutal KCP 默认值"
         }
       }},
     "common": {

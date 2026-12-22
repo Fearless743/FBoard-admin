@@ -3094,6 +3094,10 @@ const translations: Translations = {
         "kcp-basic": {
           "name": "KCP Basic",
           "description": "default mtu / tti"
+        },
+        "faketcp-basic": {
+          "name": "KCP-over-FakeTCP Basic",
+          "description": "PSK + TLS camouflage + Brutal KCP defaults"
         }
       }},
     "common": {
