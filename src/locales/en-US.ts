@@ -1109,15 +1109,6 @@ const translations: Translations = {
         "title": "Disable Withdrawals",
         "description": "When enabled, users will be prohibited from requesting withdrawals, and invitation commissions will go directly to user balance."
       },
-      "commission_distribution": {
-        "title": "Three-level Distribution",
-        "description": "When enabled, commission will be split according to the three set ratios, total should not exceed 100%.",
-        "l1": "Level 1 Inviter Ratio",
-        "l2": "Level 2 Inviter Ratio",
-        "l3": "Level 3 Inviter Ratio",
-        "placeholder": "Enter ratio e.g. 50"
-      },
-      "distribution_total": "Current distribution total: {{total}}% (should not exceed 100%)",
       "saving": "Saving..."
     },
     "site": {

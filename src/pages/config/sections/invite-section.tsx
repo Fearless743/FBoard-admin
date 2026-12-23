@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { FieldRow, SwitchGroup } from "../field";
+import { FieldRow } from "../field";
 import { SectionCard } from "../section-card";
 import { SectionSkeleton } from "../section-skeleton";
 import { useConfigSection } from "../use-config-section";
@@ -21,7 +21,6 @@ const I18N_OVERRIDE: Record<string, string> = {
 };
 
 const NUMBER_FIELDS = ["invite_commission", "invite_gen_limit", "commission_withdraw_limit"];
-const DISTRIBUTION_FIELDS = ["commission_distribution_l1", "commission_distribution_l2", "commission_distribution_l3"];
 
 export function InviteSection() {
   const { data, isLoading } = useSectionData("invite");
@@ -58,18 +57,6 @@ function InviteSectionBody({ data }: { data: Record<string, unknown> }) {
     };
   });
 
-  const distributionFields: FieldDef[] = DISTRIBUTION_FIELDS.map((k) => {
-    const level = k.slice(-2);
-    return {
-      key: k,
-      type: "number",
-      label: t(`settings.invite.commission_distribution.${level}`),
-      description: "",
-      placeholder: switchMeta("commission_distribution").placeholder,
-      min: 0,
-    };
-  });
-
   const withdrawMethodField: FieldDef = {
     key: "commission_withdraw_method",
     type: "tags",
@@ -78,34 +65,14 @@ function InviteSectionBody({ data }: { data: Record<string, unknown> }) {
     placeholder: switchMeta("commission_withdraw_method").placeholder,
   };
 
-  const distributionEnableField: FieldDef = {
-    key: "commission_distribution_enable",
-    type: "switch",
-    label: switchMeta("commission_distribution").label,
-    description: switchMeta("commission_distribution").description,
-  };
-
   const section = {
     key: "invite",
     title: t("settings.invite.title"),
     description: t("settings.invite.description"),
-    fields: [
-      ...switchFields,
-      distributionEnableField,
-      ...distributionFields,
-      ...numberFields,
-      withdrawMethodField,
-    ],
+    fields: [...switchFields, ...numberFields, withdrawMethodField],
   };
 
   const { values, set, dirty, saving, reset } = useConfigSection(section, data, { autoSave: true });
-
-  const distributionEnabled = !!values.commission_distribution_enable;
-  const l1 = Number(values.commission_distribution_l1 ?? 0);
-  const l2 = Number(values.commission_distribution_l2 ?? 0);
-  const l3 = Number(values.commission_distribution_l3 ?? 0);
-  const total = l1 + l2 + l3;
-  const overLimit = distributionEnabled && total > 100;
 
   const renderNumberField = (key: string, placeholder?: string) => {
     const meta = switchMeta(key);
@@ -147,37 +114,6 @@ function InviteSectionBody({ data }: { data: Record<string, unknown> }) {
             />
           );
         })}
-
-        <SwitchGroup
-          label={switchMeta("commission_distribution").label}
-          description={switchMeta("commission_distribution").description}
-          checked={distributionEnabled}
-          onChange={(v) => set("commission_distribution_enable", v)}
-        >
-          <div className="grid gap-4 sm:grid-cols-3">
-            {DISTRIBUTION_FIELDS.map((k) => {
-              const level = k.slice(-2);
-              return (
-                <FieldRow
-                  key={k}
-                  field={{
-                    key: k,
-                    type: "number",
-                    label: t(`settings.invite.commission_distribution.${level}`),
-                    description: "",
-                    placeholder: switchMeta("commission_distribution").placeholder,
-                    min: 0,
-                  }}
-                  value={values[k]}
-                  onChange={(v) => set(k, v)}
-                />
-              );
-            })}
-          </div>
-          <div className={overLimit ? "text-sm text-destructive" : "text-sm text-muted-foreground"}>
-            {t("settings.invite.distribution_total", { total })}
-          </div>
-        </SwitchGroup>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">

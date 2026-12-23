@@ -1626,15 +1626,6 @@ const translations: Translations = {
         "title": "關閉提現",
         "description": "關閉後將禁止用戶申請提現，且邀請佣金將會直接進入用戶餘額。"
       },
-      "commission_distribution": {
-        "title": "三級分銷",
-        "description": "開啟後將佣金將按照設置的3成比例進行分成，三成比例合計請不要大於100%。",
-        "l1": "一級邀請人比例",
-        "l2": "二級邀請人比例",
-        "l3": "三級邀請人比例",
-        "placeholder": "請輸入比例，如：50"
-      },
-      "distribution_total": "當前分銷比例合計：{{total}}%（不應超過 100%）",
       "saving": "保存中..."
     },
     "server": {

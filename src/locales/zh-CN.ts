@@ -1626,15 +1626,6 @@ const translations: Translations = {
         "title": "关闭提现",
         "description": "关闭后将禁止用户申请提现，且邀请佣金将会直接进入用户余额。"
       },
-      "commission_distribution": {
-        "title": "三级分销",
-        "description": "开启后将佣金将按照设置的3成比例进行分成，三成比例合计请不要大于100%。",
-        "l1": "一级邀请人比例",
-        "l2": "二级邀请人比例",
-        "l3": "三级邀请人比例",
-        "placeholder": "请输入比例，如：50"
-      },
-      "distribution_total": "当前分销比例合计：{{total}}%（不应超过 100%）",
       "saving": "保存中..."
     },
     "server": {
